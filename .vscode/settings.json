@@ -1,0 +1,7 @@
+{
+    "chat.tools.terminal.autoApprove": {
+        "go": true,
+        "docker compose": true,
+        "6m": true
+    }
+}

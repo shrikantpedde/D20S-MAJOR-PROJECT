@@ -1,0 +1,56 @@
+syntax = "proto3";
+package task;
+option go_package = "github.com/d2os/d2os/gen/task";
+
+message Task {
+  string task_id = 1;
+  string node_id = 2;
+  bytes payload = 3;
+  int64 ttl_seconds = 4;
+}
+
+message TaskReceipt {
+  string task_id = 1;
+  string node_id = 2;
+  string owner_node_id = 3;
+  int64 lease_expires_unix_ms = 4;
+  uint64 nonce = 5;
+}
+
+message TransferRequest {
+  string node_id = 1;
+  string task_id = 2;
+  string from_node_id = 3;
+  string to_node_id = 4;
+  uint64 nonce = 5;
+  int64 lease_expires_unix_ms = 6;
+}
+
+message TransferAck {
+  string node_id = 1;
+  string task_id = 2;
+  bool accepted = 3;
+}
+
+message ClusterStateRequest { string node_id = 1; }
+
+message NodeInfo {
+  string node_id = 1;
+  string address = 2;
+  string status = 3;
+  double phi_value = 4;
+  int32 task_count = 5;
+}
+
+message ClusterStateResponse {
+  string node_id = 1;
+  repeated NodeInfo nodes = 2;
+}
+
+message Empty { string node_id = 1; }
+
+service TaskService {
+  rpc SubmitTask(Task) returns (TaskReceipt);
+  rpc TransferTask(TransferRequest) returns (TransferAck);
+  rpc GetClusterState(ClusterStateRequest) returns (ClusterStateResponse);
+}

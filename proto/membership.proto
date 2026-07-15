@@ -1,0 +1,31 @@
+syntax = "proto3";
+package membership;
+option go_package = "github.com/d2os/d2os/gen/membership";
+
+enum MembershipEvent { JOIN = 0; LEAVE = 1; DEAD = 2; }
+
+message MembershipEntry {
+  string node_id = 1;
+  string address = 2;
+  MembershipEvent event = 3;
+  int64 timestamp_unix_ms = 4;
+}
+
+message Ack {
+  string node_id = 1;
+  bool committed = 2;
+}
+
+message RaftEnvelope {
+  bytes data = 1;
+}
+
+message RaftAck {
+  string node_id = 1;
+  bool accepted = 2;
+}
+
+service MembershipService {
+  rpc CommitMembership(MembershipEntry) returns (Ack);
+  rpc SendRaft(RaftEnvelope) returns (RaftAck);
+}

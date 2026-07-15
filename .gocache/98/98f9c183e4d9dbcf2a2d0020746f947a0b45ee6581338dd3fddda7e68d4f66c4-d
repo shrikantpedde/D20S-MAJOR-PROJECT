@@ -1,0 +1,35 @@
+=== RUN   TestProposeAndApply
+raft2026/04/13 00:49:29 INFO: 1 switched to configuration voters=()
+raft2026/04/13 00:49:29 INFO: 1 became follower at term 0
+raft2026/04/13 00:49:29 INFO: newRaft 1 [peers: [], term: 0, commit: 0, applied: 0, lastindex: 0, lastterm: 0]
+raft2026/04/13 00:49:29 INFO: 1 became follower at term 1
+raft2026/04/13 00:49:29 INFO: 1 switched to configuration voters=(1)
+raft2026/04/13 00:49:29 INFO: 1 is starting a new election at term 1
+raft2026/04/13 00:49:29 INFO: 1 became candidate at term 2
+raft2026/04/13 00:49:29 INFO: 1 received MsgVoteResp from 1 at term 2
+raft2026/04/13 00:49:29 INFO: 1 became leader at term 2
+raft2026/04/13 00:49:29 INFO: raft.node: 1 elected leader 1 at term 2
+--- PASS: TestProposeAndApply (0.51s)
+=== RUN   TestMemoryStorageUsed
+raft2026/04/13 00:49:29 INFO: 1 switched to configuration voters=()
+raft2026/04/13 00:49:29 INFO: 1 became follower at term 0
+raft2026/04/13 00:49:29 INFO: newRaft 1 [peers: [], term: 0, commit: 0, applied: 0, lastindex: 0, lastterm: 0]
+raft2026/04/13 00:49:29 INFO: 1 became follower at term 1
+raft2026/04/13 00:49:29 INFO: 1 switched to configuration voters=(1)
+--- PASS: TestMemoryStorageUsed (0.00s)
+=== RUN   TestHandleRaftMessageRejectsInvalidPayload
+raft2026/04/13 00:49:29 INFO: 1 switched to configuration voters=()
+raft2026/04/13 00:49:29 INFO: 1 became follower at term 0
+raft2026/04/13 00:49:29 INFO: newRaft 1 [peers: [], term: 0, commit: 0, applied: 0, lastindex: 0, lastterm: 0]
+raft2026/04/13 00:49:29 INFO: 1 became follower at term 1
+raft2026/04/13 00:49:29 INFO: 1 switched to configuration voters=(1)
+--- PASS: TestHandleRaftMessageRejectsInvalidPayload (0.00s)
+=== RUN   TestHandleRaftMessageRejectsWrongTarget
+raft2026/04/13 00:49:29 INFO: 1 switched to configuration voters=()
+raft2026/04/13 00:49:29 INFO: 1 became follower at term 0
+raft2026/04/13 00:49:29 INFO: newRaft 1 [peers: [], term: 0, commit: 0, applied: 0, lastindex: 0, lastterm: 0]
+raft2026/04/13 00:49:29 INFO: 1 became follower at term 1
+raft2026/04/13 00:49:29 INFO: 1 switched to configuration voters=(1)
+--- PASS: TestHandleRaftMessageRejectsWrongTarget (0.00s)
+PASS
+ok  	github.com/d2os/d2os/internal/raft	2.267s

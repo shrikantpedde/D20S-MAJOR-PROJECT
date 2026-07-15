@@ -1,0 +1,12 @@
+=== RUN   TestHandleClusterSelfOnlyReturnsSingleSelfNode
+--- PASS: TestHandleClusterSelfOnlyReturnsSingleSelfNode (0.00s)
+=== RUN   TestHandleTasksValidationAndSubmit
+--- PASS: TestHandleTasksValidationAndSubmit (0.00s)
+=== RUN   TestHandleEventsReturnsNewestFirst
+--- PASS: TestHandleEventsReturnsNewestFirst (0.00s)
+=== RUN   TestHandleClusterIncludesUnreachableConfiguredPeer
+--- PASS: TestHandleClusterIncludesUnreachableConfiguredPeer (2.02s)
+=== RUN   TestHandleClusterShowsDeadWhenDetectorDeadAndPeerUnreachable
+--- PASS: TestHandleClusterShowsDeadWhenDetectorDeadAndPeerUnreachable (0.70s)
+PASS
+ok  	github.com/d2os/d2os/internal/apihandler	5.096s

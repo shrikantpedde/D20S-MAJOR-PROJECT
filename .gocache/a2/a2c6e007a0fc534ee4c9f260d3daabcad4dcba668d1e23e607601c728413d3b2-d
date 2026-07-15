@@ -1,0 +1,864 @@
+# test log
+getenv HTTP_PROXY
+getenv http_proxy
+getenv HTTPS_PROXY
+getenv https_proxy
+getenv NO_PROXY
+getenv no_proxy
+getenv REQUEST_METHOD
+getenv PATHEXT
+getenv NoDefaultCurrentDirectoryInExePath
+stat docker.com
+stat docker.exe
+stat docker.bat
+stat docker.cmd
+stat docker.vbs
+stat docker.vbe
+stat docker.js
+stat docker.jse
+stat docker.wsf
+stat docker.wsh
+stat docker.msc
+stat docker.cpl
+getenv path
+stat C:\Program Files\Go\bin\docker.com
+stat C:\Program Files\Go\bin\docker.exe
+stat C:\Program Files\Go\bin\docker.bat
+stat C:\Program Files\Go\bin\docker.cmd
+stat C:\Program Files\Go\bin\docker.vbs
+stat C:\Program Files\Go\bin\docker.vbe
+stat C:\Program Files\Go\bin\docker.js
+stat C:\Program Files\Go\bin\docker.jse
+stat C:\Program Files\Go\bin\docker.wsf
+stat C:\Program Files\Go\bin\docker.wsh
+stat C:\Program Files\Go\bin\docker.msc
+stat C:\Program Files\Go\bin\docker.cpl
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\debugCommand\docker.com
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\debugCommand\docker.exe
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\debugCommand\docker.bat
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\debugCommand\docker.cmd
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\debugCommand\docker.vbs
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\debugCommand\docker.vbe
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\debugCommand\docker.js
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\debugCommand\docker.jse
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\debugCommand\docker.wsf
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\debugCommand\docker.wsh
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\debugCommand\docker.msc
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\debugCommand\docker.cpl
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\copilotCli\docker.com
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\copilotCli\docker.exe
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\copilotCli\docker.bat
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\copilotCli\docker.cmd
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\copilotCli\docker.vbs
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\copilotCli\docker.vbe
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\copilotCli\docker.js
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\copilotCli\docker.jse
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\copilotCli\docker.wsf
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\copilotCli\docker.wsh
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\copilotCli\docker.msc
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\copilotCli\docker.cpl
+stat C:\Users\USER\AppData\Local\Programs\Microsoft VS Code\docker.com
+stat C:\Users\USER\AppData\Local\Programs\Microsoft VS Code\docker.exe
+stat C:\Users\USER\AppData\Local\Programs\Microsoft VS Code\docker.bat
+stat C:\Users\USER\AppData\Local\Programs\Microsoft VS Code\docker.cmd
+stat C:\Users\USER\AppData\Local\Programs\Microsoft VS Code\docker.vbs
+stat C:\Users\USER\AppData\Local\Programs\Microsoft VS Code\docker.vbe
+stat C:\Users\USER\AppData\Local\Programs\Microsoft VS Code\docker.js
+stat C:\Users\USER\AppData\Local\Programs\Microsoft VS Code\docker.jse
+stat C:\Users\USER\AppData\Local\Programs\Microsoft VS Code\docker.wsf
+stat C:\Users\USER\AppData\Local\Programs\Microsoft VS Code\docker.wsh
+stat C:\Users\USER\AppData\Local\Programs\Microsoft VS Code\docker.msc
+stat C:\Users\USER\AppData\Local\Programs\Microsoft VS Code\docker.cpl
+stat C:\Program Files\Common Files\Oracle\Java\javapath\docker.com
+stat C:\Program Files\Common Files\Oracle\Java\javapath\docker.exe
+stat C:\Program Files\Common Files\Oracle\Java\javapath\docker.bat
+stat C:\Program Files\Common Files\Oracle\Java\javapath\docker.cmd
+stat C:\Program Files\Common Files\Oracle\Java\javapath\docker.vbs
+stat C:\Program Files\Common Files\Oracle\Java\javapath\docker.vbe
+stat C:\Program Files\Common Files\Oracle\Java\javapath\docker.js
+stat C:\Program Files\Common Files\Oracle\Java\javapath\docker.jse
+stat C:\Program Files\Common Files\Oracle\Java\javapath\docker.wsf
+stat C:\Program Files\Common Files\Oracle\Java\javapath\docker.wsh
+stat C:\Program Files\Common Files\Oracle\Java\javapath\docker.msc
+stat C:\Program Files\Common Files\Oracle\Java\javapath\docker.cpl
+stat C:\Program Files\nodejs\docker.com
+stat C:\Program Files\nodejs\docker.exe
+stat C:\Program Files\nodejs\docker.bat
+stat C:\Program Files\nodejs\docker.cmd
+stat C:\Program Files\nodejs\docker.vbs
+stat C:\Program Files\nodejs\docker.vbe
+stat C:\Program Files\nodejs\docker.js
+stat C:\Program Files\nodejs\docker.jse
+stat C:\Program Files\nodejs\docker.wsf
+stat C:\Program Files\nodejs\docker.wsh
+stat C:\Program Files\nodejs\docker.msc
+stat C:\Program Files\nodejs\docker.cpl
+stat C:\WINDOWS\system32\docker.com
+stat C:\WINDOWS\system32\docker.exe
+stat C:\WINDOWS\system32\docker.bat
+stat C:\WINDOWS\system32\docker.cmd
+stat C:\WINDOWS\system32\docker.vbs
+stat C:\WINDOWS\system32\docker.vbe
+stat C:\WINDOWS\system32\docker.js
+stat C:\WINDOWS\system32\docker.jse
+stat C:\WINDOWS\system32\docker.wsf
+stat C:\WINDOWS\system32\docker.wsh
+stat C:\WINDOWS\system32\docker.msc
+stat C:\WINDOWS\system32\docker.cpl
+stat C:\WINDOWS\docker.com
+stat C:\WINDOWS\docker.exe
+stat C:\WINDOWS\docker.bat
+stat C:\WINDOWS\docker.cmd
+stat C:\WINDOWS\docker.vbs
+stat C:\WINDOWS\docker.vbe
+stat C:\WINDOWS\docker.js
+stat C:\WINDOWS\docker.jse
+stat C:\WINDOWS\docker.wsf
+stat C:\WINDOWS\docker.wsh
+stat C:\WINDOWS\docker.msc
+stat C:\WINDOWS\docker.cpl
+stat C:\WINDOWS\System32\Wbem\docker.com
+stat C:\WINDOWS\System32\Wbem\docker.exe
+stat C:\WINDOWS\System32\Wbem\docker.bat
+stat C:\WINDOWS\System32\Wbem\docker.cmd
+stat C:\WINDOWS\System32\Wbem\docker.vbs
+stat C:\WINDOWS\System32\Wbem\docker.vbe
+stat C:\WINDOWS\System32\Wbem\docker.js
+stat C:\WINDOWS\System32\Wbem\docker.jse
+stat C:\WINDOWS\System32\Wbem\docker.wsf
+stat C:\WINDOWS\System32\Wbem\docker.wsh
+stat C:\WINDOWS\System32\Wbem\docker.msc
+stat C:\WINDOWS\System32\Wbem\docker.cpl
+stat C:\WINDOWS\System32\WindowsPowerShell\v1.0\docker.com
+stat C:\WINDOWS\System32\WindowsPowerShell\v1.0\docker.exe
+stat C:\WINDOWS\System32\WindowsPowerShell\v1.0\docker.bat
+stat C:\WINDOWS\System32\WindowsPowerShell\v1.0\docker.cmd
+stat C:\WINDOWS\System32\WindowsPowerShell\v1.0\docker.vbs
+stat C:\WINDOWS\System32\WindowsPowerShell\v1.0\docker.vbe
+stat C:\WINDOWS\System32\WindowsPowerShell\v1.0\docker.js
+stat C:\WINDOWS\System32\WindowsPowerShell\v1.0\docker.jse
+stat C:\WINDOWS\System32\WindowsPowerShell\v1.0\docker.wsf
+stat C:\WINDOWS\System32\WindowsPowerShell\v1.0\docker.wsh
+stat C:\WINDOWS\System32\WindowsPowerShell\v1.0\docker.msc
+stat C:\WINDOWS\System32\WindowsPowerShell\v1.0\docker.cpl
+stat C:\WINDOWS\System32\OpenSSH\docker.com
+stat C:\WINDOWS\System32\OpenSSH\docker.exe
+stat C:\WINDOWS\System32\OpenSSH\docker.bat
+stat C:\WINDOWS\System32\OpenSSH\docker.cmd
+stat C:\WINDOWS\System32\OpenSSH\docker.vbs
+stat C:\WINDOWS\System32\OpenSSH\docker.vbe
+stat C:\WINDOWS\System32\OpenSSH\docker.js
+stat C:\WINDOWS\System32\OpenSSH\docker.jse
+stat C:\WINDOWS\System32\OpenSSH\docker.wsf
+stat C:\WINDOWS\System32\OpenSSH\docker.wsh
+stat C:\WINDOWS\System32\OpenSSH\docker.msc
+stat C:\WINDOWS\System32\OpenSSH\docker.cpl
+stat C:\Program Files\dotnet\docker.com
+stat C:\Program Files\dotnet\docker.exe
+stat C:\Program Files\dotnet\docker.bat
+stat C:\Program Files\dotnet\docker.cmd
+stat C:\Program Files\dotnet\docker.vbs
+stat C:\Program Files\dotnet\docker.vbe
+stat C:\Program Files\dotnet\docker.js
+stat C:\Program Files\dotnet\docker.jse
+stat C:\Program Files\dotnet\docker.wsf
+stat C:\Program Files\dotnet\docker.wsh
+stat C:\Program Files\dotnet\docker.msc
+stat C:\Program Files\dotnet\docker.cpl
+stat C:\ProgramData\chocolatey\bin\docker.com
+stat C:\ProgramData\chocolatey\bin\docker.exe
+stat C:\ProgramData\chocolatey\bin\docker.bat
+stat C:\ProgramData\chocolatey\bin\docker.cmd
+stat C:\ProgramData\chocolatey\bin\docker.vbs
+stat C:\ProgramData\chocolatey\bin\docker.vbe
+stat C:\ProgramData\chocolatey\bin\docker.js
+stat C:\ProgramData\chocolatey\bin\docker.jse
+stat C:\ProgramData\chocolatey\bin\docker.wsf
+stat C:\ProgramData\chocolatey\bin\docker.wsh
+stat C:\ProgramData\chocolatey\bin\docker.msc
+stat C:\ProgramData\chocolatey\bin\docker.cpl
+stat C:\Program Files\MySQL\MySQL Server 8.0\bin\docker.com
+stat C:\Program Files\MySQL\MySQL Server 8.0\bin\docker.exe
+stat C:\Program Files\MySQL\MySQL Server 8.0\bin\docker.bat
+stat C:\Program Files\MySQL\MySQL Server 8.0\bin\docker.cmd
+stat C:\Program Files\MySQL\MySQL Server 8.0\bin\docker.vbs
+stat C:\Program Files\MySQL\MySQL Server 8.0\bin\docker.vbe
+stat C:\Program Files\MySQL\MySQL Server 8.0\bin\docker.js
+stat C:\Program Files\MySQL\MySQL Server 8.0\bin\docker.jse
+stat C:\Program Files\MySQL\MySQL Server 8.0\bin\docker.wsf
+stat C:\Program Files\MySQL\MySQL Server 8.0\bin\docker.wsh
+stat C:\Program Files\MySQL\MySQL Server 8.0\bin\docker.msc
+stat C:\Program Files\MySQL\MySQL Server 8.0\bin\docker.cpl
+stat C:\Program Files\Git\cmd\docker.com
+stat C:\Program Files\Git\cmd\docker.exe
+stat C:\Program Files\Git\cmd\docker.bat
+stat C:\Program Files\Git\cmd\docker.cmd
+stat C:\Program Files\Git\cmd\docker.vbs
+stat C:\Program Files\Git\cmd\docker.vbe
+stat C:\Program Files\Git\cmd\docker.js
+stat C:\Program Files\Git\cmd\docker.jse
+stat C:\Program Files\Git\cmd\docker.wsf
+stat C:\Program Files\Git\cmd\docker.wsh
+stat C:\Program Files\Git\cmd\docker.msc
+stat C:\Program Files\Git\cmd\docker.cpl
+stat C:\Program Files\Go\bin\docker.com
+stat C:\Program Files\Go\bin\docker.exe
+stat C:\Program Files\Go\bin\docker.bat
+stat C:\Program Files\Go\bin\docker.cmd
+stat C:\Program Files\Go\bin\docker.vbs
+stat C:\Program Files\Go\bin\docker.vbe
+stat C:\Program Files\Go\bin\docker.js
+stat C:\Program Files\Go\bin\docker.jse
+stat C:\Program Files\Go\bin\docker.wsf
+stat C:\Program Files\Go\bin\docker.wsh
+stat C:\Program Files\Go\bin\docker.msc
+stat C:\Program Files\Go\bin\docker.cpl
+stat C:\Program Files\Docker\Docker\resources\bin\docker.com
+stat C:\Program Files\Docker\Docker\resources\bin\docker.exe
+getenv PATHEXT
+getenv NoDefaultCurrentDirectoryInExePath
+stat docker.com
+stat docker.exe
+stat docker.bat
+stat docker.cmd
+stat docker.vbs
+stat docker.vbe
+stat docker.js
+stat docker.jse
+stat docker.wsf
+stat docker.wsh
+stat docker.msc
+stat docker.cpl
+getenv path
+stat C:\Program Files\Go\bin\docker.com
+stat C:\Program Files\Go\bin\docker.exe
+stat C:\Program Files\Go\bin\docker.bat
+stat C:\Program Files\Go\bin\docker.cmd
+stat C:\Program Files\Go\bin\docker.vbs
+stat C:\Program Files\Go\bin\docker.vbe
+stat C:\Program Files\Go\bin\docker.js
+stat C:\Program Files\Go\bin\docker.jse
+stat C:\Program Files\Go\bin\docker.wsf
+stat C:\Program Files\Go\bin\docker.wsh
+stat C:\Program Files\Go\bin\docker.msc
+stat C:\Program Files\Go\bin\docker.cpl
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\debugCommand\docker.com
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\debugCommand\docker.exe
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\debugCommand\docker.bat
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\debugCommand\docker.cmd
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\debugCommand\docker.vbs
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\debugCommand\docker.vbe
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\debugCommand\docker.js
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\debugCommand\docker.jse
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\debugCommand\docker.wsf
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\debugCommand\docker.wsh
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\debugCommand\docker.msc
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\debugCommand\docker.cpl
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\copilotCli\docker.com
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\copilotCli\docker.exe
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\copilotCli\docker.bat
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\copilotCli\docker.cmd
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\copilotCli\docker.vbs
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\copilotCli\docker.vbe
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\copilotCli\docker.js
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\copilotCli\docker.jse
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\copilotCli\docker.wsf
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\copilotCli\docker.wsh
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\copilotCli\docker.msc
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\copilotCli\docker.cpl
+stat C:\Users\USER\AppData\Local\Programs\Microsoft VS Code\docker.com
+stat C:\Users\USER\AppData\Local\Programs\Microsoft VS Code\docker.exe
+stat C:\Users\USER\AppData\Local\Programs\Microsoft VS Code\docker.bat
+stat C:\Users\USER\AppData\Local\Programs\Microsoft VS Code\docker.cmd
+stat C:\Users\USER\AppData\Local\Programs\Microsoft VS Code\docker.vbs
+stat C:\Users\USER\AppData\Local\Programs\Microsoft VS Code\docker.vbe
+stat C:\Users\USER\AppData\Local\Programs\Microsoft VS Code\docker.js
+stat C:\Users\USER\AppData\Local\Programs\Microsoft VS Code\docker.jse
+stat C:\Users\USER\AppData\Local\Programs\Microsoft VS Code\docker.wsf
+stat C:\Users\USER\AppData\Local\Programs\Microsoft VS Code\docker.wsh
+stat C:\Users\USER\AppData\Local\Programs\Microsoft VS Code\docker.msc
+stat C:\Users\USER\AppData\Local\Programs\Microsoft VS Code\docker.cpl
+stat C:\Program Files\Common Files\Oracle\Java\javapath\docker.com
+stat C:\Program Files\Common Files\Oracle\Java\javapath\docker.exe
+stat C:\Program Files\Common Files\Oracle\Java\javapath\docker.bat
+stat C:\Program Files\Common Files\Oracle\Java\javapath\docker.cmd
+stat C:\Program Files\Common Files\Oracle\Java\javapath\docker.vbs
+stat C:\Program Files\Common Files\Oracle\Java\javapath\docker.vbe
+stat C:\Program Files\Common Files\Oracle\Java\javapath\docker.js
+stat C:\Program Files\Common Files\Oracle\Java\javapath\docker.jse
+stat C:\Program Files\Common Files\Oracle\Java\javapath\docker.wsf
+stat C:\Program Files\Common Files\Oracle\Java\javapath\docker.wsh
+stat C:\Program Files\Common Files\Oracle\Java\javapath\docker.msc
+stat C:\Program Files\Common Files\Oracle\Java\javapath\docker.cpl
+stat C:\Program Files\nodejs\docker.com
+stat C:\Program Files\nodejs\docker.exe
+stat C:\Program Files\nodejs\docker.bat
+stat C:\Program Files\nodejs\docker.cmd
+stat C:\Program Files\nodejs\docker.vbs
+stat C:\Program Files\nodejs\docker.vbe
+stat C:\Program Files\nodejs\docker.js
+stat C:\Program Files\nodejs\docker.jse
+stat C:\Program Files\nodejs\docker.wsf
+stat C:\Program Files\nodejs\docker.wsh
+stat C:\Program Files\nodejs\docker.msc
+stat C:\Program Files\nodejs\docker.cpl
+stat C:\WINDOWS\system32\docker.com
+stat C:\WINDOWS\system32\docker.exe
+stat C:\WINDOWS\system32\docker.bat
+stat C:\WINDOWS\system32\docker.cmd
+stat C:\WINDOWS\system32\docker.vbs
+stat C:\WINDOWS\system32\docker.vbe
+stat C:\WINDOWS\system32\docker.js
+stat C:\WINDOWS\system32\docker.jse
+stat C:\WINDOWS\system32\docker.wsf
+stat C:\WINDOWS\system32\docker.wsh
+stat C:\WINDOWS\system32\docker.msc
+stat C:\WINDOWS\system32\docker.cpl
+stat C:\WINDOWS\docker.com
+stat C:\WINDOWS\docker.exe
+stat C:\WINDOWS\docker.bat
+stat C:\WINDOWS\docker.cmd
+stat C:\WINDOWS\docker.vbs
+stat C:\WINDOWS\docker.vbe
+stat C:\WINDOWS\docker.js
+stat C:\WINDOWS\docker.jse
+stat C:\WINDOWS\docker.wsf
+stat C:\WINDOWS\docker.wsh
+stat C:\WINDOWS\docker.msc
+stat C:\WINDOWS\docker.cpl
+stat C:\WINDOWS\System32\Wbem\docker.com
+stat C:\WINDOWS\System32\Wbem\docker.exe
+stat C:\WINDOWS\System32\Wbem\docker.bat
+stat C:\WINDOWS\System32\Wbem\docker.cmd
+stat C:\WINDOWS\System32\Wbem\docker.vbs
+stat C:\WINDOWS\System32\Wbem\docker.vbe
+stat C:\WINDOWS\System32\Wbem\docker.js
+stat C:\WINDOWS\System32\Wbem\docker.jse
+stat C:\WINDOWS\System32\Wbem\docker.wsf
+stat C:\WINDOWS\System32\Wbem\docker.wsh
+stat C:\WINDOWS\System32\Wbem\docker.msc
+stat C:\WINDOWS\System32\Wbem\docker.cpl
+stat C:\WINDOWS\System32\WindowsPowerShell\v1.0\docker.com
+stat C:\WINDOWS\System32\WindowsPowerShell\v1.0\docker.exe
+stat C:\WINDOWS\System32\WindowsPowerShell\v1.0\docker.bat
+stat C:\WINDOWS\System32\WindowsPowerShell\v1.0\docker.cmd
+stat C:\WINDOWS\System32\WindowsPowerShell\v1.0\docker.vbs
+stat C:\WINDOWS\System32\WindowsPowerShell\v1.0\docker.vbe
+stat C:\WINDOWS\System32\WindowsPowerShell\v1.0\docker.js
+stat C:\WINDOWS\System32\WindowsPowerShell\v1.0\docker.jse
+stat C:\WINDOWS\System32\WindowsPowerShell\v1.0\docker.wsf
+stat C:\WINDOWS\System32\WindowsPowerShell\v1.0\docker.wsh
+stat C:\WINDOWS\System32\WindowsPowerShell\v1.0\docker.msc
+stat C:\WINDOWS\System32\WindowsPowerShell\v1.0\docker.cpl
+stat C:\WINDOWS\System32\OpenSSH\docker.com
+stat C:\WINDOWS\System32\OpenSSH\docker.exe
+stat C:\WINDOWS\System32\OpenSSH\docker.bat
+stat C:\WINDOWS\System32\OpenSSH\docker.cmd
+stat C:\WINDOWS\System32\OpenSSH\docker.vbs
+stat C:\WINDOWS\System32\OpenSSH\docker.vbe
+stat C:\WINDOWS\System32\OpenSSH\docker.js
+stat C:\WINDOWS\System32\OpenSSH\docker.jse
+stat C:\WINDOWS\System32\OpenSSH\docker.wsf
+stat C:\WINDOWS\System32\OpenSSH\docker.wsh
+stat C:\WINDOWS\System32\OpenSSH\docker.msc
+stat C:\WINDOWS\System32\OpenSSH\docker.cpl
+stat C:\Program Files\dotnet\docker.com
+stat C:\Program Files\dotnet\docker.exe
+stat C:\Program Files\dotnet\docker.bat
+stat C:\Program Files\dotnet\docker.cmd
+stat C:\Program Files\dotnet\docker.vbs
+stat C:\Program Files\dotnet\docker.vbe
+stat C:\Program Files\dotnet\docker.js
+stat C:\Program Files\dotnet\docker.jse
+stat C:\Program Files\dotnet\docker.wsf
+stat C:\Program Files\dotnet\docker.wsh
+stat C:\Program Files\dotnet\docker.msc
+stat C:\Program Files\dotnet\docker.cpl
+stat C:\ProgramData\chocolatey\bin\docker.com
+stat C:\ProgramData\chocolatey\bin\docker.exe
+stat C:\ProgramData\chocolatey\bin\docker.bat
+stat C:\ProgramData\chocolatey\bin\docker.cmd
+stat C:\ProgramData\chocolatey\bin\docker.vbs
+stat C:\ProgramData\chocolatey\bin\docker.vbe
+stat C:\ProgramData\chocolatey\bin\docker.js
+stat C:\ProgramData\chocolatey\bin\docker.jse
+stat C:\ProgramData\chocolatey\bin\docker.wsf
+stat C:\ProgramData\chocolatey\bin\docker.wsh
+stat C:\ProgramData\chocolatey\bin\docker.msc
+stat C:\ProgramData\chocolatey\bin\docker.cpl
+stat C:\Program Files\MySQL\MySQL Server 8.0\bin\docker.com
+stat C:\Program Files\MySQL\MySQL Server 8.0\bin\docker.exe
+stat C:\Program Files\MySQL\MySQL Server 8.0\bin\docker.bat
+stat C:\Program Files\MySQL\MySQL Server 8.0\bin\docker.cmd
+stat C:\Program Files\MySQL\MySQL Server 8.0\bin\docker.vbs
+stat C:\Program Files\MySQL\MySQL Server 8.0\bin\docker.vbe
+stat C:\Program Files\MySQL\MySQL Server 8.0\bin\docker.js
+stat C:\Program Files\MySQL\MySQL Server 8.0\bin\docker.jse
+stat C:\Program Files\MySQL\MySQL Server 8.0\bin\docker.wsf
+stat C:\Program Files\MySQL\MySQL Server 8.0\bin\docker.wsh
+stat C:\Program Files\MySQL\MySQL Server 8.0\bin\docker.msc
+stat C:\Program Files\MySQL\MySQL Server 8.0\bin\docker.cpl
+stat C:\Program Files\Git\cmd\docker.com
+stat C:\Program Files\Git\cmd\docker.exe
+stat C:\Program Files\Git\cmd\docker.bat
+stat C:\Program Files\Git\cmd\docker.cmd
+stat C:\Program Files\Git\cmd\docker.vbs
+stat C:\Program Files\Git\cmd\docker.vbe
+stat C:\Program Files\Git\cmd\docker.js
+stat C:\Program Files\Git\cmd\docker.jse
+stat C:\Program Files\Git\cmd\docker.wsf
+stat C:\Program Files\Git\cmd\docker.wsh
+stat C:\Program Files\Git\cmd\docker.msc
+stat C:\Program Files\Git\cmd\docker.cpl
+stat C:\Program Files\Go\bin\docker.com
+stat C:\Program Files\Go\bin\docker.exe
+stat C:\Program Files\Go\bin\docker.bat
+stat C:\Program Files\Go\bin\docker.cmd
+stat C:\Program Files\Go\bin\docker.vbs
+stat C:\Program Files\Go\bin\docker.vbe
+stat C:\Program Files\Go\bin\docker.js
+stat C:\Program Files\Go\bin\docker.jse
+stat C:\Program Files\Go\bin\docker.wsf
+stat C:\Program Files\Go\bin\docker.wsh
+stat C:\Program Files\Go\bin\docker.msc
+stat C:\Program Files\Go\bin\docker.cpl
+stat C:\Program Files\Docker\Docker\resources\bin\docker.com
+stat C:\Program Files\Docker\Docker\resources\bin\docker.exe
+getenv PATHEXT
+open NUL
+open NUL
+open NUL
+open C:\Program Files\Docker\Docker\resources\bin\docker.exe
+getenv PATHEXT
+open NUL
+open NUL
+open NUL
+open C:\Program Files\Docker\Docker\resources\bin\docker.exe
+getenv PATHEXT
+getenv NoDefaultCurrentDirectoryInExePath
+stat docker.com
+stat docker.exe
+stat docker.bat
+stat docker.cmd
+stat docker.vbs
+stat docker.vbe
+stat docker.js
+stat docker.jse
+stat docker.wsf
+stat docker.wsh
+stat docker.msc
+stat docker.cpl
+getenv path
+stat C:\Program Files\Go\bin\docker.com
+stat C:\Program Files\Go\bin\docker.exe
+stat C:\Program Files\Go\bin\docker.bat
+stat C:\Program Files\Go\bin\docker.cmd
+stat C:\Program Files\Go\bin\docker.vbs
+stat C:\Program Files\Go\bin\docker.vbe
+stat C:\Program Files\Go\bin\docker.js
+stat C:\Program Files\Go\bin\docker.jse
+stat C:\Program Files\Go\bin\docker.wsf
+stat C:\Program Files\Go\bin\docker.wsh
+stat C:\Program Files\Go\bin\docker.msc
+stat C:\Program Files\Go\bin\docker.cpl
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\debugCommand\docker.com
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\debugCommand\docker.exe
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\debugCommand\docker.bat
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\debugCommand\docker.cmd
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\debugCommand\docker.vbs
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\debugCommand\docker.vbe
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\debugCommand\docker.js
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\debugCommand\docker.jse
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\debugCommand\docker.wsf
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\debugCommand\docker.wsh
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\debugCommand\docker.msc
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\debugCommand\docker.cpl
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\copilotCli\docker.com
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\copilotCli\docker.exe
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\copilotCli\docker.bat
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\copilotCli\docker.cmd
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\copilotCli\docker.vbs
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\copilotCli\docker.vbe
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\copilotCli\docker.js
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\copilotCli\docker.jse
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\copilotCli\docker.wsf
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\copilotCli\docker.wsh
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\copilotCli\docker.msc
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\copilotCli\docker.cpl
+stat C:\Users\USER\AppData\Local\Programs\Microsoft VS Code\docker.com
+stat C:\Users\USER\AppData\Local\Programs\Microsoft VS Code\docker.exe
+stat C:\Users\USER\AppData\Local\Programs\Microsoft VS Code\docker.bat
+stat C:\Users\USER\AppData\Local\Programs\Microsoft VS Code\docker.cmd
+stat C:\Users\USER\AppData\Local\Programs\Microsoft VS Code\docker.vbs
+stat C:\Users\USER\AppData\Local\Programs\Microsoft VS Code\docker.vbe
+stat C:\Users\USER\AppData\Local\Programs\Microsoft VS Code\docker.js
+stat C:\Users\USER\AppData\Local\Programs\Microsoft VS Code\docker.jse
+stat C:\Users\USER\AppData\Local\Programs\Microsoft VS Code\docker.wsf
+stat C:\Users\USER\AppData\Local\Programs\Microsoft VS Code\docker.wsh
+stat C:\Users\USER\AppData\Local\Programs\Microsoft VS Code\docker.msc
+stat C:\Users\USER\AppData\Local\Programs\Microsoft VS Code\docker.cpl
+stat C:\Program Files\Common Files\Oracle\Java\javapath\docker.com
+stat C:\Program Files\Common Files\Oracle\Java\javapath\docker.exe
+stat C:\Program Files\Common Files\Oracle\Java\javapath\docker.bat
+stat C:\Program Files\Common Files\Oracle\Java\javapath\docker.cmd
+stat C:\Program Files\Common Files\Oracle\Java\javapath\docker.vbs
+stat C:\Program Files\Common Files\Oracle\Java\javapath\docker.vbe
+stat C:\Program Files\Common Files\Oracle\Java\javapath\docker.js
+stat C:\Program Files\Common Files\Oracle\Java\javapath\docker.jse
+stat C:\Program Files\Common Files\Oracle\Java\javapath\docker.wsf
+stat C:\Program Files\Common Files\Oracle\Java\javapath\docker.wsh
+stat C:\Program Files\Common Files\Oracle\Java\javapath\docker.msc
+stat C:\Program Files\Common Files\Oracle\Java\javapath\docker.cpl
+stat C:\Program Files\nodejs\docker.com
+stat C:\Program Files\nodejs\docker.exe
+stat C:\Program Files\nodejs\docker.bat
+stat C:\Program Files\nodejs\docker.cmd
+stat C:\Program Files\nodejs\docker.vbs
+stat C:\Program Files\nodejs\docker.vbe
+stat C:\Program Files\nodejs\docker.js
+stat C:\Program Files\nodejs\docker.jse
+stat C:\Program Files\nodejs\docker.wsf
+stat C:\Program Files\nodejs\docker.wsh
+stat C:\Program Files\nodejs\docker.msc
+stat C:\Program Files\nodejs\docker.cpl
+stat C:\WINDOWS\system32\docker.com
+stat C:\WINDOWS\system32\docker.exe
+stat C:\WINDOWS\system32\docker.bat
+stat C:\WINDOWS\system32\docker.cmd
+stat C:\WINDOWS\system32\docker.vbs
+stat C:\WINDOWS\system32\docker.vbe
+stat C:\WINDOWS\system32\docker.js
+stat C:\WINDOWS\system32\docker.jse
+stat C:\WINDOWS\system32\docker.wsf
+stat C:\WINDOWS\system32\docker.wsh
+stat C:\WINDOWS\system32\docker.msc
+stat C:\WINDOWS\system32\docker.cpl
+stat C:\WINDOWS\docker.com
+stat C:\WINDOWS\docker.exe
+stat C:\WINDOWS\docker.bat
+stat C:\WINDOWS\docker.cmd
+stat C:\WINDOWS\docker.vbs
+stat C:\WINDOWS\docker.vbe
+stat C:\WINDOWS\docker.js
+stat C:\WINDOWS\docker.jse
+stat C:\WINDOWS\docker.wsf
+stat C:\WINDOWS\docker.wsh
+stat C:\WINDOWS\docker.msc
+stat C:\WINDOWS\docker.cpl
+stat C:\WINDOWS\System32\Wbem\docker.com
+stat C:\WINDOWS\System32\Wbem\docker.exe
+stat C:\WINDOWS\System32\Wbem\docker.bat
+stat C:\WINDOWS\System32\Wbem\docker.cmd
+stat C:\WINDOWS\System32\Wbem\docker.vbs
+stat C:\WINDOWS\System32\Wbem\docker.vbe
+stat C:\WINDOWS\System32\Wbem\docker.js
+stat C:\WINDOWS\System32\Wbem\docker.jse
+stat C:\WINDOWS\System32\Wbem\docker.wsf
+stat C:\WINDOWS\System32\Wbem\docker.wsh
+stat C:\WINDOWS\System32\Wbem\docker.msc
+stat C:\WINDOWS\System32\Wbem\docker.cpl
+stat C:\WINDOWS\System32\WindowsPowerShell\v1.0\docker.com
+stat C:\WINDOWS\System32\WindowsPowerShell\v1.0\docker.exe
+stat C:\WINDOWS\System32\WindowsPowerShell\v1.0\docker.bat
+stat C:\WINDOWS\System32\WindowsPowerShell\v1.0\docker.cmd
+stat C:\WINDOWS\System32\WindowsPowerShell\v1.0\docker.vbs
+stat C:\WINDOWS\System32\WindowsPowerShell\v1.0\docker.vbe
+stat C:\WINDOWS\System32\WindowsPowerShell\v1.0\docker.js
+stat C:\WINDOWS\System32\WindowsPowerShell\v1.0\docker.jse
+stat C:\WINDOWS\System32\WindowsPowerShell\v1.0\docker.wsf
+stat C:\WINDOWS\System32\WindowsPowerShell\v1.0\docker.wsh
+stat C:\WINDOWS\System32\WindowsPowerShell\v1.0\docker.msc
+stat C:\WINDOWS\System32\WindowsPowerShell\v1.0\docker.cpl
+stat C:\WINDOWS\System32\OpenSSH\docker.com
+stat C:\WINDOWS\System32\OpenSSH\docker.exe
+stat C:\WINDOWS\System32\OpenSSH\docker.bat
+stat C:\WINDOWS\System32\OpenSSH\docker.cmd
+stat C:\WINDOWS\System32\OpenSSH\docker.vbs
+stat C:\WINDOWS\System32\OpenSSH\docker.vbe
+stat C:\WINDOWS\System32\OpenSSH\docker.js
+stat C:\WINDOWS\System32\OpenSSH\docker.jse
+stat C:\WINDOWS\System32\OpenSSH\docker.wsf
+stat C:\WINDOWS\System32\OpenSSH\docker.wsh
+stat C:\WINDOWS\System32\OpenSSH\docker.msc
+stat C:\WINDOWS\System32\OpenSSH\docker.cpl
+stat C:\Program Files\dotnet\docker.com
+stat C:\Program Files\dotnet\docker.exe
+stat C:\Program Files\dotnet\docker.bat
+stat C:\Program Files\dotnet\docker.cmd
+stat C:\Program Files\dotnet\docker.vbs
+stat C:\Program Files\dotnet\docker.vbe
+stat C:\Program Files\dotnet\docker.js
+stat C:\Program Files\dotnet\docker.jse
+stat C:\Program Files\dotnet\docker.wsf
+stat C:\Program Files\dotnet\docker.wsh
+stat C:\Program Files\dotnet\docker.msc
+stat C:\Program Files\dotnet\docker.cpl
+stat C:\ProgramData\chocolatey\bin\docker.com
+stat C:\ProgramData\chocolatey\bin\docker.exe
+stat C:\ProgramData\chocolatey\bin\docker.bat
+stat C:\ProgramData\chocolatey\bin\docker.cmd
+stat C:\ProgramData\chocolatey\bin\docker.vbs
+stat C:\ProgramData\chocolatey\bin\docker.vbe
+stat C:\ProgramData\chocolatey\bin\docker.js
+stat C:\ProgramData\chocolatey\bin\docker.jse
+stat C:\ProgramData\chocolatey\bin\docker.wsf
+stat C:\ProgramData\chocolatey\bin\docker.wsh
+stat C:\ProgramData\chocolatey\bin\docker.msc
+stat C:\ProgramData\chocolatey\bin\docker.cpl
+stat C:\Program Files\MySQL\MySQL Server 8.0\bin\docker.com
+stat C:\Program Files\MySQL\MySQL Server 8.0\bin\docker.exe
+stat C:\Program Files\MySQL\MySQL Server 8.0\bin\docker.bat
+stat C:\Program Files\MySQL\MySQL Server 8.0\bin\docker.cmd
+stat C:\Program Files\MySQL\MySQL Server 8.0\bin\docker.vbs
+stat C:\Program Files\MySQL\MySQL Server 8.0\bin\docker.vbe
+stat C:\Program Files\MySQL\MySQL Server 8.0\bin\docker.js
+stat C:\Program Files\MySQL\MySQL Server 8.0\bin\docker.jse
+stat C:\Program Files\MySQL\MySQL Server 8.0\bin\docker.wsf
+stat C:\Program Files\MySQL\MySQL Server 8.0\bin\docker.wsh
+stat C:\Program Files\MySQL\MySQL Server 8.0\bin\docker.msc
+stat C:\Program Files\MySQL\MySQL Server 8.0\bin\docker.cpl
+stat C:\Program Files\Git\cmd\docker.com
+stat C:\Program Files\Git\cmd\docker.exe
+stat C:\Program Files\Git\cmd\docker.bat
+stat C:\Program Files\Git\cmd\docker.cmd
+stat C:\Program Files\Git\cmd\docker.vbs
+stat C:\Program Files\Git\cmd\docker.vbe
+stat C:\Program Files\Git\cmd\docker.js
+stat C:\Program Files\Git\cmd\docker.jse
+stat C:\Program Files\Git\cmd\docker.wsf
+stat C:\Program Files\Git\cmd\docker.wsh
+stat C:\Program Files\Git\cmd\docker.msc
+stat C:\Program Files\Git\cmd\docker.cpl
+stat C:\Program Files\Go\bin\docker.com
+stat C:\Program Files\Go\bin\docker.exe
+stat C:\Program Files\Go\bin\docker.bat
+stat C:\Program Files\Go\bin\docker.cmd
+stat C:\Program Files\Go\bin\docker.vbs
+stat C:\Program Files\Go\bin\docker.vbe
+stat C:\Program Files\Go\bin\docker.js
+stat C:\Program Files\Go\bin\docker.jse
+stat C:\Program Files\Go\bin\docker.wsf
+stat C:\Program Files\Go\bin\docker.wsh
+stat C:\Program Files\Go\bin\docker.msc
+stat C:\Program Files\Go\bin\docker.cpl
+stat C:\Program Files\Docker\Docker\resources\bin\docker.com
+stat C:\Program Files\Docker\Docker\resources\bin\docker.exe
+getenv PATHEXT
+open NUL
+open NUL
+open NUL
+open C:\Program Files\Docker\Docker\resources\bin\docker.exe
+getenv PATHEXT
+getenv NoDefaultCurrentDirectoryInExePath
+stat docker.com
+stat docker.exe
+stat docker.bat
+stat docker.cmd
+stat docker.vbs
+stat docker.vbe
+stat docker.js
+stat docker.jse
+stat docker.wsf
+stat docker.wsh
+stat docker.msc
+stat docker.cpl
+getenv path
+stat C:\Program Files\Go\bin\docker.com
+stat C:\Program Files\Go\bin\docker.exe
+stat C:\Program Files\Go\bin\docker.bat
+stat C:\Program Files\Go\bin\docker.cmd
+stat C:\Program Files\Go\bin\docker.vbs
+stat C:\Program Files\Go\bin\docker.vbe
+stat C:\Program Files\Go\bin\docker.js
+stat C:\Program Files\Go\bin\docker.jse
+stat C:\Program Files\Go\bin\docker.wsf
+stat C:\Program Files\Go\bin\docker.wsh
+stat C:\Program Files\Go\bin\docker.msc
+stat C:\Program Files\Go\bin\docker.cpl
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\debugCommand\docker.com
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\debugCommand\docker.exe
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\debugCommand\docker.bat
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\debugCommand\docker.cmd
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\debugCommand\docker.vbs
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\debugCommand\docker.vbe
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\debugCommand\docker.js
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\debugCommand\docker.jse
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\debugCommand\docker.wsf
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\debugCommand\docker.wsh
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\debugCommand\docker.msc
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\debugCommand\docker.cpl
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\copilotCli\docker.com
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\copilotCli\docker.exe
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\copilotCli\docker.bat
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\copilotCli\docker.cmd
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\copilotCli\docker.vbs
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\copilotCli\docker.vbe
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\copilotCli\docker.js
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\copilotCli\docker.jse
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\copilotCli\docker.wsf
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\copilotCli\docker.wsh
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\copilotCli\docker.msc
+stat c:\Users\USER\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\copilotCli\docker.cpl
+stat C:\Users\USER\AppData\Local\Programs\Microsoft VS Code\docker.com
+stat C:\Users\USER\AppData\Local\Programs\Microsoft VS Code\docker.exe
+stat C:\Users\USER\AppData\Local\Programs\Microsoft VS Code\docker.bat
+stat C:\Users\USER\AppData\Local\Programs\Microsoft VS Code\docker.cmd
+stat C:\Users\USER\AppData\Local\Programs\Microsoft VS Code\docker.vbs
+stat C:\Users\USER\AppData\Local\Programs\Microsoft VS Code\docker.vbe
+stat C:\Users\USER\AppData\Local\Programs\Microsoft VS Code\docker.js
+stat C:\Users\USER\AppData\Local\Programs\Microsoft VS Code\docker.jse
+stat C:\Users\USER\AppData\Local\Programs\Microsoft VS Code\docker.wsf
+stat C:\Users\USER\AppData\Local\Programs\Microsoft VS Code\docker.wsh
+stat C:\Users\USER\AppData\Local\Programs\Microsoft VS Code\docker.msc
+stat C:\Users\USER\AppData\Local\Programs\Microsoft VS Code\docker.cpl
+stat C:\Program Files\Common Files\Oracle\Java\javapath\docker.com
+stat C:\Program Files\Common Files\Oracle\Java\javapath\docker.exe
+stat C:\Program Files\Common Files\Oracle\Java\javapath\docker.bat
+stat C:\Program Files\Common Files\Oracle\Java\javapath\docker.cmd
+stat C:\Program Files\Common Files\Oracle\Java\javapath\docker.vbs
+stat C:\Program Files\Common Files\Oracle\Java\javapath\docker.vbe
+stat C:\Program Files\Common Files\Oracle\Java\javapath\docker.js
+stat C:\Program Files\Common Files\Oracle\Java\javapath\docker.jse
+stat C:\Program Files\Common Files\Oracle\Java\javapath\docker.wsf
+stat C:\Program Files\Common Files\Oracle\Java\javapath\docker.wsh
+stat C:\Program Files\Common Files\Oracle\Java\javapath\docker.msc
+stat C:\Program Files\Common Files\Oracle\Java\javapath\docker.cpl
+stat C:\Program Files\nodejs\docker.com
+stat C:\Program Files\nodejs\docker.exe
+stat C:\Program Files\nodejs\docker.bat
+stat C:\Program Files\nodejs\docker.cmd
+stat C:\Program Files\nodejs\docker.vbs
+stat C:\Program Files\nodejs\docker.vbe
+stat C:\Program Files\nodejs\docker.js
+stat C:\Program Files\nodejs\docker.jse
+stat C:\Program Files\nodejs\docker.wsf
+stat C:\Program Files\nodejs\docker.wsh
+stat C:\Program Files\nodejs\docker.msc
+stat C:\Program Files\nodejs\docker.cpl
+stat C:\WINDOWS\system32\docker.com
+stat C:\WINDOWS\system32\docker.exe
+stat C:\WINDOWS\system32\docker.bat
+stat C:\WINDOWS\system32\docker.cmd
+stat C:\WINDOWS\system32\docker.vbs
+stat C:\WINDOWS\system32\docker.vbe
+stat C:\WINDOWS\system32\docker.js
+stat C:\WINDOWS\system32\docker.jse
+stat C:\WINDOWS\system32\docker.wsf
+stat C:\WINDOWS\system32\docker.wsh
+stat C:\WINDOWS\system32\docker.msc
+stat C:\WINDOWS\system32\docker.cpl
+stat C:\WINDOWS\docker.com
+stat C:\WINDOWS\docker.exe
+stat C:\WINDOWS\docker.bat
+stat C:\WINDOWS\docker.cmd
+stat C:\WINDOWS\docker.vbs
+stat C:\WINDOWS\docker.vbe
+stat C:\WINDOWS\docker.js
+stat C:\WINDOWS\docker.jse
+stat C:\WINDOWS\docker.wsf
+stat C:\WINDOWS\docker.wsh
+stat C:\WINDOWS\docker.msc
+stat C:\WINDOWS\docker.cpl
+stat C:\WINDOWS\System32\Wbem\docker.com
+stat C:\WINDOWS\System32\Wbem\docker.exe
+stat C:\WINDOWS\System32\Wbem\docker.bat
+stat C:\WINDOWS\System32\Wbem\docker.cmd
+stat C:\WINDOWS\System32\Wbem\docker.vbs
+stat C:\WINDOWS\System32\Wbem\docker.vbe
+stat C:\WINDOWS\System32\Wbem\docker.js
+stat C:\WINDOWS\System32\Wbem\docker.jse
+stat C:\WINDOWS\System32\Wbem\docker.wsf
+stat C:\WINDOWS\System32\Wbem\docker.wsh
+stat C:\WINDOWS\System32\Wbem\docker.msc
+stat C:\WINDOWS\System32\Wbem\docker.cpl
+stat C:\WINDOWS\System32\WindowsPowerShell\v1.0\docker.com
+stat C:\WINDOWS\System32\WindowsPowerShell\v1.0\docker.exe
+stat C:\WINDOWS\System32\WindowsPowerShell\v1.0\docker.bat
+stat C:\WINDOWS\System32\WindowsPowerShell\v1.0\docker.cmd
+stat C:\WINDOWS\System32\WindowsPowerShell\v1.0\docker.vbs
+stat C:\WINDOWS\System32\WindowsPowerShell\v1.0\docker.vbe
+stat C:\WINDOWS\System32\WindowsPowerShell\v1.0\docker.js
+stat C:\WINDOWS\System32\WindowsPowerShell\v1.0\docker.jse
+stat C:\WINDOWS\System32\WindowsPowerShell\v1.0\docker.wsf
+stat C:\WINDOWS\System32\WindowsPowerShell\v1.0\docker.wsh
+stat C:\WINDOWS\System32\WindowsPowerShell\v1.0\docker.msc
+stat C:\WINDOWS\System32\WindowsPowerShell\v1.0\docker.cpl
+stat C:\WINDOWS\System32\OpenSSH\docker.com
+stat C:\WINDOWS\System32\OpenSSH\docker.exe
+stat C:\WINDOWS\System32\OpenSSH\docker.bat
+stat C:\WINDOWS\System32\OpenSSH\docker.cmd
+stat C:\WINDOWS\System32\OpenSSH\docker.vbs
+stat C:\WINDOWS\System32\OpenSSH\docker.vbe
+stat C:\WINDOWS\System32\OpenSSH\docker.js
+stat C:\WINDOWS\System32\OpenSSH\docker.jse
+stat C:\WINDOWS\System32\OpenSSH\docker.wsf
+stat C:\WINDOWS\System32\OpenSSH\docker.wsh
+stat C:\WINDOWS\System32\OpenSSH\docker.msc
+stat C:\WINDOWS\System32\OpenSSH\docker.cpl
+stat C:\Program Files\dotnet\docker.com
+stat C:\Program Files\dotnet\docker.exe
+stat C:\Program Files\dotnet\docker.bat
+stat C:\Program Files\dotnet\docker.cmd
+stat C:\Program Files\dotnet\docker.vbs
+stat C:\Program Files\dotnet\docker.vbe
+stat C:\Program Files\dotnet\docker.js
+stat C:\Program Files\dotnet\docker.jse
+stat C:\Program Files\dotnet\docker.wsf
+stat C:\Program Files\dotnet\docker.wsh
+stat C:\Program Files\dotnet\docker.msc
+stat C:\Program Files\dotnet\docker.cpl
+stat C:\ProgramData\chocolatey\bin\docker.com
+stat C:\ProgramData\chocolatey\bin\docker.exe
+stat C:\ProgramData\chocolatey\bin\docker.bat
+stat C:\ProgramData\chocolatey\bin\docker.cmd
+stat C:\ProgramData\chocolatey\bin\docker.vbs
+stat C:\ProgramData\chocolatey\bin\docker.vbe
+stat C:\ProgramData\chocolatey\bin\docker.js
+stat C:\ProgramData\chocolatey\bin\docker.jse
+stat C:\ProgramData\chocolatey\bin\docker.wsf
+stat C:\ProgramData\chocolatey\bin\docker.wsh
+stat C:\ProgramData\chocolatey\bin\docker.msc
+stat C:\ProgramData\chocolatey\bin\docker.cpl
+stat C:\Program Files\MySQL\MySQL Server 8.0\bin\docker.com
+stat C:\Program Files\MySQL\MySQL Server 8.0\bin\docker.exe
+stat C:\Program Files\MySQL\MySQL Server 8.0\bin\docker.bat
+stat C:\Program Files\MySQL\MySQL Server 8.0\bin\docker.cmd
+stat C:\Program Files\MySQL\MySQL Server 8.0\bin\docker.vbs
+stat C:\Program Files\MySQL\MySQL Server 8.0\bin\docker.vbe
+stat C:\Program Files\MySQL\MySQL Server 8.0\bin\docker.js
+stat C:\Program Files\MySQL\MySQL Server 8.0\bin\docker.jse
+stat C:\Program Files\MySQL\MySQL Server 8.0\bin\docker.wsf
+stat C:\Program Files\MySQL\MySQL Server 8.0\bin\docker.wsh
+stat C:\Program Files\MySQL\MySQL Server 8.0\bin\docker.msc
+stat C:\Program Files\MySQL\MySQL Server 8.0\bin\docker.cpl
+stat C:\Program Files\Git\cmd\docker.com
+stat C:\Program Files\Git\cmd\docker.exe
+stat C:\Program Files\Git\cmd\docker.bat
+stat C:\Program Files\Git\cmd\docker.cmd
+stat C:\Program Files\Git\cmd\docker.vbs
+stat C:\Program Files\Git\cmd\docker.vbe
+stat C:\Program Files\Git\cmd\docker.js
+stat C:\Program Files\Git\cmd\docker.jse
+stat C:\Program Files\Git\cmd\docker.wsf
+stat C:\Program Files\Git\cmd\docker.wsh
+stat C:\Program Files\Git\cmd\docker.msc
+stat C:\Program Files\Git\cmd\docker.cpl
+stat C:\Program Files\Go\bin\docker.com
+stat C:\Program Files\Go\bin\docker.exe
+stat C:\Program Files\Go\bin\docker.bat
+stat C:\Program Files\Go\bin\docker.cmd
+stat C:\Program Files\Go\bin\docker.vbs
+stat C:\Program Files\Go\bin\docker.vbe
+stat C:\Program Files\Go\bin\docker.js
+stat C:\Program Files\Go\bin\docker.jse
+stat C:\Program Files\Go\bin\docker.wsf
+stat C:\Program Files\Go\bin\docker.wsh
+stat C:\Program Files\Go\bin\docker.msc
+stat C:\Program Files\Go\bin\docker.cpl
+stat C:\Program Files\Docker\Docker\resources\bin\docker.com
+stat C:\Program Files\Docker\Docker\resources\bin\docker.exe
+getenv PATHEXT
+open NUL
+open NUL
+open NUL
+open C:\Program Files\Docker\Docker\resources\bin\docker.exe

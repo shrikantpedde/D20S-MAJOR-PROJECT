@@ -1,0 +1,35 @@
+syntax = "proto3";
+package gossip;
+option go_package = "github.com/d2os/d2os/gen/gossip";
+
+enum NodeStatus { ALIVE = 0; SUSPECTED = 1; DEAD = 2; }
+
+message NodeState {
+  string node_id = 1;
+  string address = 2;
+  NodeStatus status = 3;
+  uint64 version = 4;
+  int64 last_seen_unix_ms = 5;
+}
+
+message GossipMessage {
+  string node_id = 1;
+  repeated NodeState states = 2;
+  map<string, uint64> vector_clock = 3;
+}
+
+message AntiEntropyRequest {
+  string node_id = 1;
+  bytes digest = 2;
+}
+
+message AntiEntropyResponse {
+  string node_id = 1;
+  repeated NodeState states = 2;
+  bool full_sync_needed = 3;
+}
+
+service GossipService {
+  rpc ExchangeState(stream GossipMessage) returns (stream GossipMessage);
+  rpc AntiEntropy(AntiEntropyRequest) returns (AntiEntropyResponse);
+}

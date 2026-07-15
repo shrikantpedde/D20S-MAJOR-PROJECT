@@ -1,0 +1,8 @@
+=== RUN   TestHandleClusterSelfOnlyReturnsSingleSelfNode
+--- PASS: TestHandleClusterSelfOnlyReturnsSingleSelfNode (0.00s)
+=== RUN   TestHandleTasksValidationAndSubmit
+--- PASS: TestHandleTasksValidationAndSubmit (0.00s)
+=== RUN   TestHandleEventsReturnsNewestFirst
+--- PASS: TestHandleEventsReturnsNewestFirst (0.40s)
+PASS
+ok  	github.com/d2os/d2os/internal/apihandler	2.746s

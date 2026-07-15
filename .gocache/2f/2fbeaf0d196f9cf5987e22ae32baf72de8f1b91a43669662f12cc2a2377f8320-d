@@ -1,0 +1,5 @@
+./fault_multi_node_test.go
+./fault_partition_test.go
+./fault_reassignment_proof_test.go
+./fault_single_node_test.go
+./phi_adaptive_test.go

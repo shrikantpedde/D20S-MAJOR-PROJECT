@@ -1,0 +1,12 @@
+=== RUN   TestPhiRisesWhenHeartbeatStops
+--- PASS: TestPhiRisesWhenHeartbeatStops (4.09s)
+=== RUN   TestAdaptiveThresholdAlwaysAboveBase
+--- PASS: TestAdaptiveThresholdAlwaysAboveBase (0.00s)
+=== RUN   TestNoFalsePositiveUnderJitter
+--- PASS: TestNoFalsePositiveUnderJitter (20.73s)
+=== RUN   TestReinstatement
+--- PASS: TestReinstatement (2.02s)
+=== RUN   TestDeadOnlyViaMarkDead
+--- PASS: TestDeadOnlyViaMarkDead (1.60s)
+PASS
+ok  	github.com/d2os/d2os/internal/failuredetector	30.285s

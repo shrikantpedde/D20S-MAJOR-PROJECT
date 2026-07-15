@@ -1,0 +1,2 @@
+./gossip.pb.go
+./gossip_grpc.pb.go

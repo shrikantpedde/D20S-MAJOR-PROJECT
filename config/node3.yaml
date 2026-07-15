@@ -1,0 +1,39 @@
+node:
+  id: node-3
+  address: 0.0.0.0:50051
+  peers:
+    - d2os-node-1:50051
+    - d2os-node-2:50051
+    - d2os-node-4:50051
+    - d2os-node-5:50051
+
+gossip:
+  interval: 500ms
+  fanout: 3
+  antientropy_interval: 10s
+  dedup_window: 5
+
+failure_detector:
+  window_size: 20
+  base_threshold: 8.0
+  sensitivity_k: 1.0
+
+hash_ring:
+  virtual_nodes: 150
+  load_threshold: 0.8
+
+lease:
+  ttl: 30s
+  clock_skew_tolerance: 500ms
+
+raft:
+  heartbeat_tick: 1
+  election_timeout_ticks: 10
+
+ports:
+  grpc: 50051
+  metrics: 9090
+  dashboard: 8080
+
+log:
+  level: info

@@ -1,0 +1,12 @@
+=== RUN   TestDeterministicAssignment
+--- PASS: TestDeterministicAssignment (0.00s)
+=== RUN   TestValidLeaseAccepted
+--- PASS: TestValidLeaseAccepted (0.00s)
+=== RUN   TestExpiredLeaseRejected
+--- PASS: TestExpiredLeaseRejected (0.05s)
+=== RUN   TestWrongOwnerRejected
+--- PASS: TestWrongOwnerRejected (0.04s)
+=== RUN   TestTransferReassignsAllTasks
+--- PASS: TestTransferReassignsAllTasks (0.00s)
+PASS
+ok  	github.com/d2os/d2os/internal/taskmanager	1.091s

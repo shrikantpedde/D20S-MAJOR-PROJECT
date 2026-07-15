@@ -1,0 +1,24 @@
+=== RUN   TestTaskHandlerSubmitTaskValidation
+--- PASS: TestTaskHandlerSubmitTaskValidation (0.00s)
+=== RUN   TestTaskHandlerSubmitTaskLocalSuccess
+--- PASS: TestTaskHandlerSubmitTaskLocalSuccess (0.00s)
+=== RUN   TestTaskHandlerSubmitTaskOwnerUnknownReturnsFailedPrecondition
+--- PASS: TestTaskHandlerSubmitTaskOwnerUnknownReturnsFailedPrecondition (0.00s)
+=== RUN   TestTaskHandlerTransferTaskNilRequest
+--- PASS: TestTaskHandlerTransferTaskNilRequest (0.00s)
+=== RUN   TestTaskHandlerGetClusterStateDetectorOverrideDead
+--- PASS: TestTaskHandlerGetClusterStateDetectorOverrideDead (0.00s)
+=== RUN   TestGossipHandlerAntiEntropyValidationAndSyncDecision
+--- PASS: TestGossipHandlerAntiEntropyValidationAndSyncDecision (0.00s)
+=== RUN   TestCommitMembershipJoin
+--- PASS: TestCommitMembershipJoin (0.00s)
+=== RUN   TestCommitMembershipLeave
+--- PASS: TestCommitMembershipLeave (0.00s)
+=== RUN   TestCommitMembershipDead
+--- PASS: TestCommitMembershipDead (0.00s)
+=== RUN   TestCommitMembershipValidation
+--- PASS: TestCommitMembershipValidation (0.00s)
+=== RUN   TestCommitMembershipManagerFailure
+--- PASS: TestCommitMembershipManagerFailure (0.00s)
+PASS
+ok  	github.com/d2os/d2os/internal/grpchandlers	0.233s

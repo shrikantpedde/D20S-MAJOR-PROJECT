@@ -1,0 +1,6 @@
+=== RUN   TestRegistryCollectorsTrackValues
+--- PASS: TestRegistryCollectorsTrackValues (0.00s)
+=== RUN   TestHandlerExposesMetricsEndpoint
+--- PASS: TestHandlerExposesMetricsEndpoint (0.00s)
+PASS
+ok  	github.com/d2os/d2os/internal/metrics	1.719s

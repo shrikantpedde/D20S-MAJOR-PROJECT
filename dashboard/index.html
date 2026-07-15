@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>D²OS — Cluster Dashboard</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0b0f14;
+    --panel: #121823;
+    --panel-2: #0f141d;
+    --border: #223046;
+    --text: #e6edf5;
+    --muted: #8a9bb4;
+    --accent: #2dd4bf;
+    --accent-2: #f59e0b;
+    --danger: #f97316;
+    --ok: #22c55e;
+    --warn: #f59e0b;
+    --dead: #ef4444;
+  }
+  body {
+    font-family: 'IBM Plex Sans', 'Segoe UI', sans-serif;
+    background: radial-gradient(1200px 600px at 80% -20%, #12253a 0%, transparent 60%),
+      radial-gradient(900px 500px at 0% 20%, #14212b 0%, transparent 55%),
+      var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding-bottom: 32px;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: linear-gradient(transparent 97%, rgba(255,255,255,0.02) 98%),
+      linear-gradient(90deg, transparent 97%, rgba(255,255,255,0.02) 98%);
+    background-size: 22px 22px, 22px 22px;
+    pointer-events: none;
+    opacity: 0.4;
+  }
+  header {
+    background: linear-gradient(90deg, rgba(18,24,35,0.98), rgba(14,20,30,0.9));
+    border-bottom: 1px solid var(--border);
+    padding: 20px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    backdrop-filter: blur(8px);
+  }
+  header h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #d8f3f0;
+    letter-spacing: 0.6px;
+  }
+  header .meta { font-size: 13px; color: var(--muted); }
+  #self-id { color: #cbd5f5; font-weight: 600; }
+  main { padding: 24px 32px; display: grid; gap: 24px; }
+  .card {
+    background: linear-gradient(180deg, rgba(18,24,35,0.98), rgba(15,20,29,0.98));
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(2, 6, 23, 0.35);
+    animation: fadeUp 0.6s ease both;
+  }
+  .card-header {
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-header .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px rgba(45,212,191,0.6); }
+
+  .hero {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 20px;
+    padding: 20px;
+    align-items: center;
+  }
+  .hero-title { font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700; margin-bottom: 6px; }
+  .hero-sub { color: var(--muted); font-size: 14px; line-height: 1.6; }
+  .hero-kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .kpi {
+    background: rgba(9, 15, 23, 0.7);
+    border: 1px solid rgba(34, 48, 70, 0.9);
+    padding: 14px;
+    border-radius: 12px;
+  }
+  .kpi .label { font-size: 11px; letter-spacing: 0.8px; color: var(--muted); text-transform: uppercase; }
+  .kpi .value { font-family: 'Space Grotesk', sans-serif; font-size: 22px; margin-top: 6px; color: #e6fff7; }
+  .legend { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+  .legend span { font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); }
+  .legend .ok { border-color: rgba(34,197,94,0.5); color: #9ef0b4; }
+  .legend .warn { border-color: rgba(245,158,11,0.5); color: #ffd28a; }
+  .legend .dead { border-color: rgba(239,68,68,0.5); color: #ffb1b1; }
+
+  .grid-2 { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 20px; }
+  .task-form { display: grid; gap: 12px; padding: 18px 20px 22px; }
+  .task-form label { font-size: 12px; color: var(--muted); letter-spacing: 0.5px; text-transform: uppercase; }
+  .task-form input, .task-form textarea {
+    background: rgba(9, 15, 23, 0.85);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-family: 'IBM Plex Sans', sans-serif;
+  }
+  .task-form textarea { min-height: 90px; resize: vertical; }
+  .task-actions { display: flex; gap: 12px; align-items: center; }
+  .btn {
+    background: linear-gradient(120deg, #2dd4bf, #22c55e);
+    border: none;
+    color: #052b26;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 13px;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+  }
+  .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+  .hint { font-size: 12px; color: var(--muted); }
+  .submit-result {
+    background: rgba(9, 15, 23, 0.75);
+    border: 1px dashed rgba(34, 48, 70, 0.9);
+    padding: 16px;
+    border-radius: 12px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .submit-result strong { color: #e6fff7; }
+  .submit-result .ok { color: #9ef0b4; }
+  .submit-result .err { color: #ffb1b1; }
+
+  /* Node table */
+  table { width: 100%; border-collapse: collapse; }
+  th { padding: 10px 20px; text-align: left; font-size: 12px; color: #64748b; font-weight: 500; border-bottom: 1px solid #2d3148; }
+  td { padding: 12px 20px; font-size: 14px; border-bottom: 1px solid #1e2235; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #1e2235; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+  .badge-alive { background: rgba(34,197,94,0.15); color: #9ef0b4; border: 1px solid rgba(34,197,94,0.5); }
+  .badge-suspected { background: rgba(245,158,11,0.15); color: #ffd28a; border: 1px solid rgba(245,158,11,0.5); }
+  .badge-dead { background: rgba(239,68,68,0.15); color: #ffb1b1; border: 1px solid rgba(239,68,68,0.5); }
+  .phi-bar { display: flex; align-items: center; gap: 8px; }
+  .phi-track { width: 90px; height: 6px; background: #223046; border-radius: 3px; overflow: hidden; }
+  .phi-fill { height: 100%; border-radius: 3px; transition: width 0.3s; }
+  .phi-low { background: #22c55e; }
+  .phi-mid { background: #f59e0b; }
+  .phi-high { background: #ef4444; }
+
+  /* Ring visualization */
+  .ring-wrap { padding: 20px; display: flex; justify-content: center; }
+  svg text { font-family: 'IBM Plex Sans', sans-serif; }
+
+  /* Event log */
+  .events { max-height: 280px; overflow-y: auto; }
+  .event-row { display: grid; grid-template-columns: 160px 140px 120px 1fr; gap: 12px; padding: 10px 20px; border-bottom: 1px solid #1e2235; font-size: 13px; align-items: center; }
+  .event-row:last-child { border-bottom: none; }
+  .event-row:hover { background: #1e2235; }
+  .event-time { color: #64748b; font-variant-numeric: tabular-nums; }
+  .event-type { font-weight: 600; font-size: 11px; padding: 2px 8px; border-radius: 4px; text-align: center; }
+  .type-NODE_START { background: rgba(34,197,94,0.2); color: #9ef0b4; }
+  .type-NODE_JOIN { background: rgba(34,197,94,0.2); color: #9ef0b4; }
+  .type-NODE_LEAVE { background: rgba(245,158,11,0.2); color: #ffd28a; }
+  .type-NODE_SUSPECTED { background: rgba(245,158,11,0.2); color: #ffd28a; }
+  .type-NODE_DEAD { background: rgba(239,68,68,0.2); color: #ffb1b1; }
+  .type-NODE_RECOVERED { background: rgba(34,197,94,0.2); color: #9ef0b4; }
+  .type-TASK_SUBMIT { background: rgba(59,130,246,0.2); color: #bfdbfe; }
+  .type-TASK_REASSIGN { background: rgba(45,212,191,0.2); color: #8af3e6; }
+  .type-TASK_REASSIGN_SUMMARY { background: rgba(45,212,191,0.2); color: #8af3e6; }
+  .type-default { background: #1e2235; color: #94a3b8; }
+  .event-node { color: #7dd3fc; font-family: monospace; }
+  .event-details { color: #94a3b8; }
+
+  .empty { padding: 32px; text-align: center; color: #64748b; font-size: 14px; }
+
+  .stagger-1 { animation-delay: 0.05s; }
+  .stagger-2 { animation-delay: 0.12s; }
+  .stagger-3 { animation-delay: 0.18s; }
+  .stagger-4 { animation-delay: 0.24s; }
+
+  @keyframes fadeUp {
+    from { transform: translateY(12px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .grid-2 { grid-template-columns: 1fr; }
+    .event-row { grid-template-columns: 1fr; gap: 6px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>D²OS Cluster Dashboard</h1>
+  <div class="meta">Node: <span id="self-id">—</span> &nbsp;|&nbsp; Last updated: <span id="last-updated">—</span></div>
+</header>
+
+<main>
+  <div class="card stagger-1">
+    <div class="hero">
+      <div>
+        <div class="hero-title">Cluster Telemetry</div>
+        <div class="hero-sub">Live membership, failure detection, and task ownership across the peer-to-peer ring. This view updates every 3 seconds.</div>
+        <div class="legend">
+          <span class="ok">Alive</span>
+          <span class="warn">Suspected</span>
+          <span class="dead">Dead</span>
+        </div>
+      </div>
+      <div class="hero-kpis">
+        <div class="kpi">
+          <div class="label">Nodes</div>
+          <div class="value" id="sb-nodes">—</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Alive</div>
+          <div class="value" id="sb-alive">—</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Total Tasks</div>
+          <div class="value" id="sb-tasks">—</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Refresh</div>
+          <div class="value">3s</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <!-- Node table -->
+    <div class="card stagger-2">
+      <div class="card-header"><div class="dot"></div>Cluster Nodes</div>
+      <div id="node-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Node ID</th>
+              <th>Address</th>
+              <th>Status</th>
+              <th>φ Value</th>
+              <th>Tasks</th>
+            </tr>
+          </thead>
+          <tbody id="node-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Task submit -->
+    <div class="card stagger-2">
+      <div class="card-header"><div class="dot"></div>Submit Task</div>
+      <form class="task-form" id="task-form">
+        <div>
+          <label for="task-id">Task ID</label>
+          <input id="task-id" name="task-id" placeholder="demo-1" required />
+        </div>
+        <div>
+          <label for="task-payload">Payload (plain text)</label>
+          <textarea id="task-payload" name="task-payload" placeholder="hello from dashboard"></textarea>
+        </div>
+        <div class="task-actions">
+          <button class="btn" id="task-submit" type="submit">Submit Task</button>
+          <span class="hint">POST /api/tasks</span>
+        </div>
+        <div class="submit-result" id="task-result">Awaiting submission.</div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Hash ring -->
+  <div class="card stagger-3">
+    <div class="card-header"><div class="dot"></div>Hash Ring</div>
+    <div class="ring-wrap">
+      <svg id="ring-svg" width="320" height="320" viewBox="0 0 320 320"></svg>
+    </div>
+  </div>
+
+  <!-- Event log -->
+  <div class="card stagger-4">
+    <div class="card-header"><div class="dot"></div>Event Log</div>
+    <div class="events">
+      <div class="event-row" style="font-weight:600;font-size:12px;color:#64748b;border-bottom:1px solid #2d3148;">
+        <div>Timestamp</div><div>Type</div><div>Node</div><div>Details</div>
+      </div>
+      <div id="event-list"></div>
+    </div>
+  </div>
+</main>
+
+<script>
+const API = '';
+
+function statusBadge(status) {
+  const cls = status === 'alive' ? 'badge-alive' : status === 'suspected' ? 'badge-suspected' : 'badge-dead';
+  return `<span class="badge ${cls}">${status}</span>`;
+}
+
+function phiBar(phi) {
+  const pct = Math.min(phi / 20 * 100, 100);
+  const cls = phi < 4 ? 'phi-low' : phi < 8 ? 'phi-mid' : 'phi-high';
+  return `<div class="phi-bar">
+    <div class="phi-track"><div class="phi-fill ${cls}" style="width:${pct}%"></div></div>
+    <span style="font-size:12px;color:#94a3b8;font-variant-numeric:tabular-nums;">${phi.toFixed(2)}</span>
+  </div>`;
+}
+
+function drawRing(nodes) {
+  const svg = document.getElementById('ring-svg');
+  svg.innerHTML = '';
+  const cx = 160, cy = 160, r = 120;
+
+  // Ring circle
+  const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+  circle.setAttribute('cx', cx); circle.setAttribute('cy', cy);
+  circle.setAttribute('r', r); circle.setAttribute('fill', 'none');
+  circle.setAttribute('stroke', '#2d3148'); circle.setAttribute('stroke-width', '1.5');
+  svg.appendChild(circle);
+
+  if (!nodes || nodes.length === 0) return;
+
+  const colors = { alive: '#4ade80', suspected: '#fb923c', dead: '#f87171' };
+  nodes.forEach((n, i) => {
+    const angle = (i / nodes.length) * 2 * Math.PI - Math.PI / 2;
+    const x = cx + r * Math.cos(angle);
+    const y = cy + r * Math.sin(angle);
+    const color = colors[n.status] || '#64748b';
+
+    // Node dot
+    const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    dot.setAttribute('cx', x); dot.setAttribute('cy', y);
+    dot.setAttribute('r', 10); dot.setAttribute('fill', color);
+    dot.setAttribute('fill-opacity', '0.15');
+    dot.setAttribute('stroke', color); dot.setAttribute('stroke-width', '2');
+    svg.appendChild(dot);
+
+    // Label
+    const lx = cx + (r + 24) * Math.cos(angle);
+    const ly = cy + (r + 24) * Math.sin(angle);
+    const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    label.setAttribute('x', lx); label.setAttribute('y', ly);
+    label.setAttribute('text-anchor', 'middle');
+    label.setAttribute('dominant-baseline', 'central');
+    label.setAttribute('fill', color);
+    label.setAttribute('font-size', '11');
+    label.setAttribute('font-weight', '600');
+    label.textContent = n.node_id;
+    svg.appendChild(label);
+
+    // Line from center
+    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    line.setAttribute('x1', cx); line.setAttribute('y1', cy);
+    line.setAttribute('x2', x); line.setAttribute('y2', y);
+    line.setAttribute('stroke', color); line.setAttribute('stroke-opacity', '0.15');
+    line.setAttribute('stroke-width', '1');
+    svg.insertBefore(line, dot);
+  });
+
+  // Center label
+  const center = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+  center.setAttribute('x', cx); center.setAttribute('y', cy);
+  center.setAttribute('text-anchor', 'middle');
+  center.setAttribute('dominant-baseline', 'central');
+  center.setAttribute('fill', '#64748b');
+  center.setAttribute('font-size', '12');
+  center.textContent = `${nodes.length} node${nodes.length !== 1 ? 's' : ''}`;
+  svg.appendChild(center);
+}
+
+function formatTime(ts) {
+  const d = new Date(ts);
+  return d.toLocaleTimeString('en-GB', { hour12: false }) + '.' + String(d.getMilliseconds()).padStart(3, '0');
+}
+
+function eventTypeClass(type) {
+  const map = {
+    NODE_START: 'type-NODE_START',
+    NODE_JOIN: 'type-NODE_JOIN',
+    NODE_LEAVE: 'type-NODE_LEAVE',
+    NODE_SUSPECTED: 'type-NODE_SUSPECTED',
+    NODE_DEAD: 'type-NODE_DEAD',
+    NODE_RECOVERED: 'type-NODE_RECOVERED',
+    TASK_SUBMIT: 'type-TASK_SUBMIT',
+    TASK_REASSIGN: 'type-TASK_REASSIGN',
+  };
+  return map[type] || 'type-default';
+}
+
+async function fetchCluster() {
+  try {
+    const res = await fetch(`${API}/api/cluster`);
+    const data = await res.json();
+    document.getElementById('self-id').textContent = data.self_id || '—';
+
+    const tbody = document.getElementById('node-tbody');
+    tbody.innerHTML = '';
+    let alive = 0, tasks = 0;
+    (data.nodes || []).forEach(n => {
+      if (n.status === 'alive') alive++;
+      tasks += n.task_count || 0;
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td style="font-family:monospace;color:#7c9ef8;">${n.node_id}</td>
+        <td style="color:#64748b;font-size:13px;">${n.address}</td>
+        <td>${statusBadge(n.status)}</td>
+        <td>${phiBar(n.phi_value || 0)}</td>
+        <td style="color:#94a3b8;">${n.task_count || 0}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+
+    drawRing(data.nodes || []);
+    document.getElementById('sb-nodes').textContent = (data.nodes || []).length;
+    document.getElementById('sb-alive').textContent = alive;
+    document.getElementById('sb-tasks').textContent = tasks;
+    document.getElementById('last-updated').textContent = new Date().toLocaleTimeString();
+  } catch(e) {
+    console.error('cluster fetch failed', e);
+  }
+}
+
+async function fetchEvents() {
+  try {
+    const res = await fetch(`${API}/api/events`);
+    const events = await res.json();
+    const list = document.getElementById('event-list');
+    list.innerHTML = '';
+    if (!events || events.length === 0) {
+      list.innerHTML = '<div class="empty">No events yet</div>';
+      return;
+    }
+    events.forEach(e => {
+      const row = document.createElement('div');
+      row.className = 'event-row';
+      row.innerHTML = `
+        <div class="event-time">${formatTime(e.timestamp)}</div>
+        <div><span class="event-type ${eventTypeClass(e.type)}">${e.type}</span></div>
+        <div class="event-node">${e.node_id}</div>
+        <div class="event-details">${e.details}</div>
+      `;
+      list.appendChild(row);
+    });
+  } catch(e) {
+    console.error('events fetch failed', e);
+  }
+}
+
+function refresh() {
+  fetchCluster();
+  fetchEvents();
+}
+
+function setResult(message, ok) {
+  const el = document.getElementById('task-result');
+  el.innerHTML = ok
+    ? `<span class="ok">${message}</span>`
+    : `<span class="err">${message}</span>`;
+}
+
+async function postTask(taskId, payload) {
+  const res = await fetch(`${API}/api/tasks`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ task_id: taskId, payload: payload }),
+  });
+  if (!res.ok) {
+    return { ok: false, errorText: await res.text() };
+  }
+  return { ok: true, data: await res.json() };
+}
+
+async function submitTask(e) {
+  e.preventDefault();
+  const submitBtn = document.getElementById('task-submit');
+  const taskId = document.getElementById('task-id').value.trim();
+  const payload = document.getElementById('task-payload').value.trim();
+  if (!taskId) {
+    setResult('Task ID is required.', false);
+    return;
+  }
+
+  submitBtn.disabled = true;
+  setResult('Submitting task...', true);
+  try {
+    const baseId = taskId;
+    const maxRetries = 12;
+    let attemptId = baseId;
+    for (let i = 0; i <= maxRetries; i++) {
+      if (i > 0) {
+        setResult(`Owner mismatch, retrying with ${attemptId}...`, true);
+      }
+      const result = await postTask(attemptId, payload);
+      if (result.ok) {
+        const data = result.data;
+        setResult(
+          `Task <strong>${data.task_id}</strong> assigned to <strong>${data.owner_node_id}</strong>. Lease: ${data.lease_expires_unix_ms}`,
+          true,
+        );
+        document.getElementById('task-id').value = '';
+        document.getElementById('task-payload').value = '';
+        refresh();
+        return;
+      }
+
+      if (result.errorText && result.errorText.includes('submit failed: node-') && i < maxRetries) {
+        const rand = Math.random().toString(36).slice(2, 6);
+        attemptId = `${baseId}-${rand}`;
+        continue;
+      }
+
+      setResult(`Submit failed: ${result.errorText || 'unknown error'}`, false);
+      return;
+    }
+  } catch (err) {
+    setResult(`Submit failed: ${err}`, false);
+  } finally {
+    submitBtn.disabled = false;
+  }
+}
+
+refresh();
+setInterval(refresh, 3000);
+document.getElementById('task-form').addEventListener('submit', submitTask);
+</script>
+</body>
+</html>

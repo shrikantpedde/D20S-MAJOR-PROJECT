@@ -1,0 +1,5 @@
+=== RUN   TestNetworkPartition
+    fault_partition_test.go:10: TODO: implement
+--- SKIP: TestNetworkPartition (0.00s)
+PASS
+ok  	github.com/d2os/d2os/test	0.256s

@@ -1,0 +1,35 @@
+node:
+  id: ""              # required — unique node identifier (string)
+  address: ""         # required — host:port this node listens on (string)
+  peers: []           # list of known peer addresses for bootstrap ([]string)
+
+gossip:
+  interval: 500ms         # how often each gossip round fires (duration)
+  fanout: 3               # number of peers contacted per round (int)
+  antientropy_interval: 10s  # full-state reconciliation interval (duration)
+  dedup_window: 5         # rounds before a seen message can be rebroadcast (int)
+
+failure_detector:
+  window_size: 20         # number of heartbeat samples in sliding window (int)
+  base_threshold: 8.0     # minimum phi value to suspect a node (float64)
+  sensitivity_k: 1.0      # multiplier on stddev for adaptive threshold (float64)
+
+hash_ring:
+  virtual_nodes: 150      # virtual node replicas per physical node (int)
+  load_threshold: 0.8     # nodes with weight <= 0.2 are skipped (float64)
+
+lease:
+  ttl: 30s                # task lease time-to-live (duration)
+  clock_skew_tolerance: 500ms  # tolerance added to expiry comparison (duration)
+
+raft:
+  heartbeat_tick: 1       # raft heartbeat tick count (int)
+  election_timeout_ticks: 10  # election timeout in ticks (int)
+
+ports:
+  grpc: 50051             # gRPC server port (int)
+  metrics: 9090           # Prometheus metrics HTTP port (int)
+  dashboard: 8080         # Observability dashboard HTTP port (int)
+
+log:
+  level: info             # log level: debug | info | warn | error (string)

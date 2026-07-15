@@ -1,0 +1,18 @@
+=== RUN   TestMultiNodeFailure
+    fault_multi_node_test.go:21: submitting 20 tasks...
+    fault_multi_node_test.go:39: cluster before kills: 5 nodes
+    fault_multi_node_test.go:42: killing d2os-node-3 and d2os-node-4 simultaneously...
+    fault_multi_node_test.go:49: both nodes stopped
+    fault_multi_node_test.go:52: waiting 5 seconds for failure detection...
+    fault_multi_node_test.go:60: cluster after kills: 5 nodes
+    fault_multi_node_test.go:62:   node node-4 status=dead phi=20.00 tasks=0
+    fault_multi_node_test.go:62:   node node-5 status=alive phi=0.39 tasks=0
+    fault_multi_node_test.go:62:   node node-2 status=alive phi=0.29 tasks=0
+    fault_multi_node_test.go:62:   node node-3 status=dead phi=20.00 tasks=0
+    fault_multi_node_test.go:62:   node node-1 status=alive phi=0.00 tasks=0
+    fault_multi_node_test.go:75: cluster operational with 3 alive nodes after 2-node failure
+    fault_multi_node_test.go:86: post-failure task assigned to node-2
+    fault_multi_node_test.go:90: restarting killed nodes...
+--- PASS: TestMultiNodeFailure (64.58s)
+PASS
+ok  	github.com/d2os/d2os/test	65.007s

@@ -1,0 +1,14 @@
+=== RUN   TestMergeVectorClockHigherVersionWins
+--- PASS: TestMergeVectorClockHigherVersionWins (0.00s)
+=== RUN   TestDedupSuppressesRebroadcast
+--- PASS: TestDedupSuppressesRebroadcast (0.00s)
+=== RUN   TestSelectPeersNeverReturnsSelf
+--- PASS: TestSelectPeersNeverReturnsSelf (0.00s)
+=== RUN   TestSelectPeersNoDuplicates
+--- PASS: TestSelectPeersNoDuplicates (0.00s)
+=== RUN   TestGossipRoundExchangesAndMerges
+--- PASS: TestGossipRoundExchangesAndMerges (0.00s)
+=== RUN   TestGossipRoundPeerFailureDoesNotPanic
+--- PASS: TestGossipRoundPeerFailureDoesNotPanic (0.00s)
+PASS
+ok  	github.com/d2os/d2os/internal/gossip	0.391s

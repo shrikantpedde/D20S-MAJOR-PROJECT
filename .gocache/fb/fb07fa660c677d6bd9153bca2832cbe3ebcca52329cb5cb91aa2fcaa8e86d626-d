@@ -1,0 +1,14 @@
+=== RUN   TestAddNodeOnlyAfterRaftCommit
+--- PASS: TestAddNodeOnlyAfterRaftCommit (0.00s)
+=== RUN   TestMarkDeadRemovesFromAliveList
+--- PASS: TestMarkDeadRemovesFromAliveList (0.00s)
+=== RUN   TestMarkDeadProposalFailureDoesNotMarkDetectorDead
+--- PASS: TestMarkDeadProposalFailureDoesNotMarkDetectorDead (0.00s)
+=== RUN   TestGetNodeNotFound
+--- PASS: TestGetNodeNotFound (0.00s)
+=== RUN   TestAddNodeIdempotentWhenAlreadyAlive
+--- PASS: TestAddNodeIdempotentWhenAlreadyAlive (0.00s)
+=== RUN   TestMarkDeadIdempotentWhenAlreadyDead
+--- PASS: TestMarkDeadIdempotentWhenAlreadyDead (0.00s)
+PASS
+ok  	github.com/d2os/d2os/internal/membership	1.492s

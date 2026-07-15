@@ -1,0 +1,47 @@
+services:
+  d2os-node-1:
+    build: .
+    container_name: d2os-node-1
+    volumes:
+      - ./config/node1.yaml:/config.yaml:ro
+    ports:
+      - "25051:50051"
+      - "29090:9090"
+      - "28080:8080"
+    networks: [d2os-net]
+
+  d2os-node-2:
+    build: .
+    container_name: d2os-node-2
+    volumes:
+      - ./config/node2.yaml:/config.yaml:ro
+    ports:
+      - "25052:50051"
+      - "19091:9090"
+      - "18081:8080"
+    networks: [d2os-net]
+
+  d2os-node-3:
+    build: .
+    container_name: d2os-node-3
+    volumes:
+      - ./config/node3.yaml:/config.yaml:ro
+    networks: [d2os-net]
+
+  d2os-node-4:
+    build: .
+    container_name: d2os-node-4
+    volumes:
+      - ./config/node4.yaml:/config.yaml:ro
+    networks: [d2os-net]
+
+  d2os-node-5:
+    build: .
+    container_name: d2os-node-5
+    volumes:
+      - ./config/node5.yaml:/config.yaml:ro
+    networks: [d2os-net]
+
+networks:
+  d2os-net:
+    driver: bridge

@@ -1,0 +1,8 @@
+=== RUN   TestAddEvictsOldestAndAllReturnsNewestFirst
+--- PASS: TestAddEvictsOldestAndAllReturnsNewestFirst (0.00s)
+=== RUN   TestNewDefaultCapacityWhenInvalid
+--- PASS: TestNewDefaultCapacityWhenInvalid (0.00s)
+=== RUN   TestAllReturnsCopy
+--- PASS: TestAllReturnsCopy (0.00s)
+PASS
+ok  	github.com/d2os/d2os/internal/eventstore	2.899s
