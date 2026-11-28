@@ -1,0 +1,461 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-28T11:51:26Z",
+  "title": "Design System: D²OS Dashboard",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Patchbay Teal",
+        "tonalRamp": [
+          "#000f0d",
+          "#002b28",
+          "#004a46",
+          "#007069",
+          "#2f958d",
+          "#57b7af",
+          "#7fded6",
+          "#b6fff7"
+        ]
+      },
+      "secondary": {
+        "role": "secondary",
+        "displayName": "Signal Mint",
+        "tonalRamp": [
+          "#000f0c",
+          "#002b25",
+          "#004b42",
+          "#007064",
+          "#009888",
+          "#2bbdaa",
+          "#5fe4d0",
+          "#b9fff2"
+        ]
+      },
+      "success": {
+        "role": "tertiary",
+        "displayName": "Alive Green",
+        "tonalRamp": [
+          "#000f07",
+          "#002c1c",
+          "#004c33",
+          "#00734e",
+          "#31986f",
+          "#58bb90",
+          "#80e2b5",
+          "#c1ffe0"
+        ]
+      },
+      "caution": {
+        "role": "tertiary",
+        "displayName": "Caution Amber",
+        "tonalRamp": [
+          "#130900",
+          "#341f00",
+          "#593800",
+          "#845500",
+          "#af761f",
+          "#d39747",
+          "#fbbe6e",
+          "#ffebd3"
+        ]
+      },
+      "failure": {
+        "role": "tertiary",
+        "displayName": "Failure Coral",
+        "tonalRamp": [
+          "#1f0001",
+          "#4b0005",
+          "#790c12",
+          "#a13734",
+          "#ca5c56",
+          "#f07e76",
+          "#ffb5ad",
+          "#ffe9e6"
+        ]
+      },
+      "mineral-canvas": {
+        "role": "neutral",
+        "displayName": "Warm Mineral Canvas",
+        "tonalRamp": [
+          "#0c0b08",
+          "#252420",
+          "#41403b",
+          "#61615b",
+          "#84837e",
+          "#a6a59f",
+          "#cccbc5",
+          "#f0efe9"
+        ]
+      },
+      "mineral-surface": {
+        "role": "neutral",
+        "displayName": "Mineral Paper",
+        "tonalRamp": [
+          "#0c0b09",
+          "#252421",
+          "#40403d",
+          "#61605d",
+          "#848380",
+          "#a5a5a1",
+          "#cbcac7",
+          "#efeeea"
+        ]
+      },
+      "mineral-surface-quiet": {
+        "role": "neutral",
+        "displayName": "Quiet Mineral Surface",
+        "tonalRamp": [
+          "#0b0b08",
+          "#242421",
+          "#40403c",
+          "#61615c",
+          "#83837f",
+          "#a5a5a0",
+          "#cbcbc6",
+          "#efefea"
+        ]
+      },
+      "graphite-rule": {
+        "role": "neutral",
+        "displayName": "Graphite Rule",
+        "tonalRamp": [
+          "#080c0b",
+          "#202524",
+          "#3b4140",
+          "#5c6260",
+          "#7e8583",
+          "#a0a6a4",
+          "#c5ccca",
+          "#e9f0ee"
+        ]
+      },
+      "mineral-ink": {
+        "role": "neutral",
+        "displayName": "Mineral Ink",
+        "tonalRamp": [
+          "#020d15",
+          "#172630",
+          "#32424d",
+          "#52636f",
+          "#748692",
+          "#95a8b4",
+          "#bbcedb",
+          "#dff2ff"
+        ]
+      },
+      "mineral-muted": {
+        "role": "neutral",
+        "displayName": "Mineral Muted",
+        "tonalRamp": [
+          "#020d14",
+          "#17262f",
+          "#33424b",
+          "#53636d",
+          "#758690",
+          "#96a8b2",
+          "#bbced9",
+          "#dff2fd"
+        ]
+      },
+      "routing-field": {
+        "role": "neutral",
+        "displayName": "Routing Field",
+        "tonalRamp": [
+          "#020c16",
+          "#172631",
+          "#33424e",
+          "#536370",
+          "#758694",
+          "#96a7b6",
+          "#bbcddd",
+          "#e0f1ff"
+        ]
+      },
+      "routing-shell": {
+        "role": "neutral",
+        "displayName": "Ink Shell",
+        "tonalRamp": [
+          "#030c15",
+          "#1a2530",
+          "#35414d",
+          "#55626e",
+          "#778592",
+          "#98a7b4",
+          "#becddb",
+          "#e1f1ff"
+        ]
+      },
+      "routing-summary": {
+        "role": "neutral",
+        "displayName": "Ink Summary",
+        "tonalRamp": [
+          "#010d16",
+          "#162630",
+          "#31424d",
+          "#51636f",
+          "#738693",
+          "#94a8b5",
+          "#bacedb",
+          "#def2ff"
+        ]
+      },
+      "routing-text": {
+        "role": "neutral",
+        "displayName": "Routing Text",
+        "tonalRamp": [
+          "#070c0b",
+          "#202524",
+          "#3b4140",
+          "#5b6260",
+          "#7e8583",
+          "#9fa6a5",
+          "#c5cccb",
+          "#e9f0ee"
+        ]
+      },
+      "path-mint": {
+        "role": "secondary",
+        "displayName": "Ownership Path Mint",
+        "tonalRamp": [
+          "#000f0b",
+          "#002b24",
+          "#004b40",
+          "#007161",
+          "#009885",
+          "#21bea6",
+          "#5ae5cc",
+          "#baffef"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Exchange Headline",
+        "purpose": "Overview and section titles; Space Grotesk carries the compact technical voice."
+      },
+      "title": {
+        "displayName": "Panel Title",
+        "purpose": "Small card headings and selected controls."
+      },
+      "body": {
+        "displayName": "Operational Copy",
+        "purpose": "Supporting copy and form text; IBM Plex Sans with system fallback."
+      },
+      "label": {
+        "displayName": "Data Label",
+        "purpose": "Compact labels, status metadata, and control text."
+      },
+      "identifier": {
+        "displayName": "System Identifier",
+        "purpose": "Node IDs and terse technical markers only."
+      }
+    },
+    "shadows": [
+      {
+        "name": "mineral-panel",
+        "value": "0 6px 18px rgba(26, 43, 48, .055)",
+        "purpose": "A light ambient edge that lifts operator panels from the mineral canvas."
+      },
+      {
+        "name": "routing-panel",
+        "value": "0 12px 28px rgba(11, 28, 37, .16)",
+        "purpose": "Structural separation for the dark topology field."
+      },
+      {
+        "name": "header-separation",
+        "value": "0 8px 22px rgba(15, 29, 39, .14)",
+        "purpose": "Anchors the sticky ink header above the page."
+      }
+    ],
+    "motion": [
+      {
+        "name": "entry-rise",
+        "value": "fadeUp, .34s ease",
+        "purpose": "Short entrance movement for the primary panels."
+      },
+      {
+        "name": "ownership-transfer",
+        "value": "SVG animateMotion along origin-to-destination paths",
+        "purpose": "Shows ownership movement while exact counts remain visible and API-derived."
+      },
+      {
+        "name": "live-refresh",
+        "value": "3000ms refresh cadence",
+        "purpose": "Updates the dashboard's cluster, event, and ownership view."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "prefers-reduced-motion: reduce pauses topology animation",
+        "purpose": "Starts the topology paused when reduced motion is requested."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "workspace-stack",
+        "value": "1240px",
+        "purpose": "Switches to topology, roster, and control-rail order in one column."
+      },
+      {
+        "name": "compact-header",
+        "value": "900px",
+        "purpose": "Tightens header and event layout for narrower screens."
+      },
+      {
+        "name": "mobile-ledger",
+        "value": "620px",
+        "purpose": "Shows the two-column exact-count node ledger."
+      }
+    ],
+    "sourceScope": {
+      "surface": "dashboard/index.html",
+      "productContext": "PRODUCT.md",
+      "surfaceBrief": ".impeccable/surfaces/dashboard-index-html.md",
+      "selectedDirection": "Patchbay Exchange",
+      "selectedReference": ".impeccable/mocks/decision/model-pick.png",
+      "referenceAssetPolicy": "Reference only; no raster artwork is shipped.",
+      "recordScope": "Visual tokens and implemented dashboard presentation. This redesign pass changed the dashboard UI and design documentation only; existing backend/API work in the worktree was left untouched and its behavior was not independently certified.",
+      "reviewCaveats": [
+        "API behavior was not independently certified.",
+        "No workload or node mutation actions were exercised during review.",
+        "The live cluster was left untouched."
+      ]
+    }
+  },
+  "components": [
+    {
+      "name": "Sticky Control Header",
+      "kind": "nav",
+      "refersTo": "nav-header",
+      "description": "Ink header for product identity, section navigation, connection status, and manual refresh.",
+      "html": "<header class=\"ds-nav\"><div class=\"ds-brand\"><strong>D2OS</strong><span>Control Plane</span><small>Distributed systems / live monitor</small></div><nav aria-label=\"Dashboard sections\"><a href=\"#overview\">Overview</a><a href=\"#nodes\">Nodes</a><a href=\"#workloads\">Workloads</a><a href=\"#topology\">Topology</a><a href=\"#activity\">Activity</a></nav><span class=\"ds-live\">● Connected</span><button class=\"ds-refresh\" type=\"button\">Refresh</button></header>",
+      "css": ".ds-nav { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 72px; padding: 12px 24px; background: #101b25; border-bottom: 1px solid #243440; box-shadow: 0 8px 22px rgba(15,29,39,.14); color: #f4f8f6; font: 11px 'IBM Plex Sans','Segoe UI',sans-serif; } .ds-brand { display: grid; grid-template-columns: auto auto; gap: 0 8px; align-items: baseline; } .ds-brand strong { font: 700 17px 'Space Grotesk','IBM Plex Sans',sans-serif; } .ds-brand span { color: #72d8c7; } .ds-brand small { grid-column: 1 / -1; color: #8b9ba2; font: 9px 'IBM Plex Sans','Segoe UI',sans-serif; letter-spacing: .16em; text-transform: uppercase; } .ds-nav nav { display: flex; gap: 2px; } .ds-nav a { padding: 8px 9px; border: 1px solid transparent; border-radius: 9px; color: #b4c0c4; text-decoration: none; } .ds-nav a:hover, .ds-nav a:focus-visible { border-color: rgba(86,225,201,.24); background: rgba(52,196,176,.1); color: #f4fffc; } .ds-live { color: #a1f0ca; } .ds-refresh { padding: 7px 10px; border: 1px solid #41535e; border-radius: 9px; background: rgba(255,255,255,.045); color: #d7e6e3; font: inherit; cursor: pointer; } .ds-refresh:hover, .ds-refresh:focus-visible { border-color: #5ac8b7; background: rgba(46,174,157,.13); outline: 2px solid #73e8d0; outline-offset: 2px; }"
+    },
+    {
+      "name": "Cluster Summary Strip",
+      "kind": "custom",
+      "refersTo": "summary-strip",
+      "description": "Compact ink summary for known nodes, active nodes, workloads, and refresh cadence.",
+      "html": "<section class=\"ds-summary\" aria-label=\"Cluster overview\"><div><small>D2OS / CLUSTER OVERVIEW</small><h2>Workloads in motion</h2><p>Follow ownership across the live ring, then act from the same view.</p></div><div class=\"ds-metrics\"><div><span>Known nodes</span><strong>—</strong></div><div><span>Alive now</span><strong>—</strong></div><div><span>Workloads</span><strong>—</strong></div><div><span>Refresh cadence</span><strong>3 sec</strong></div></div></section>",
+      "css": ".ds-summary { display: grid; grid-template-columns: minmax(220px,1.1fr) minmax(0,1.9fr); gap: 20px; align-items: center; padding: 12px 18px; border: 1px solid #253c45; border-radius: 12px; background: #10202a; color: #eef7f4; box-shadow: 0 10px 26px rgba(11,28,37,.12); font: 11px 'IBM Plex Sans','Segoe UI',sans-serif; } .ds-summary small { color: #72c9b8; font: 600 9px ui-monospace,Consolas,monospace; letter-spacing: .17em; } .ds-summary h2 { margin-top: 4px; font: 600 clamp(17px,1.7vw,21px) 'Space Grotesk','IBM Plex Sans',sans-serif; letter-spacing: -.04em; } .ds-summary p { margin-top: 3px; color: #a1b4b7; line-height: 1.4; } .ds-metrics { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); overflow: hidden; border: 1px solid #2c424b; border-radius: 9px; background: #13252e; } .ds-metrics div { display: grid; gap: 3px; min-height: 52px; padding: 8px 11px; border-right: 1px solid #2c424b; } .ds-metrics div:last-child { border-right: 0; } .ds-metrics span { color: #90a6aa; font-size: 10px; letter-spacing: .08em; } .ds-metrics strong { color: #f1f7f4; font: 600 17px 'Space Grotesk','IBM Plex Sans',sans-serif; }"
+    },
+    {
+      "name": "Mineral Operator Panel",
+      "kind": "card",
+      "refersTo": "card-light",
+      "description": "Light panel frame for roster, workload controls, and event activity.",
+      "html": "<section class=\"ds-panel\"><header><span class=\"ds-index\">01</span><div><h2>Node roster</h2><p>Membership, health, and owned workloads</p></div></header><div class=\"ds-panel-body\">Operational content</div></section>",
+      "css": ".ds-panel { overflow: hidden; border: 1px solid var(--border); border-radius: 13px; background: var(--panel); color: var(--text); box-shadow: 0 6px 18px rgba(26,43,48,.055); font: 11px 'IBM Plex Sans','Segoe UI',sans-serif; } .ds-panel > header { display: flex; align-items: center; gap: 10px; min-height: 59px; padding: 11px 14px; border-bottom: 1px solid var(--border); } .ds-panel h2 { color: #172a34; font: 600 13px 'Space Grotesk','IBM Plex Sans',sans-serif; } .ds-panel p { margin-top: 3px; color: #58686f; font-size: 11px; line-height: 1.35; } .ds-index { display: grid; place-items: center; flex: 0 0 25px; height: 25px; border: 1px solid #d9e5e1; border-radius: 8px; background: #eff7f3; color: #0c7166; font: 600 10px ui-monospace,Consolas,monospace; } .ds-panel-body { padding: 10px; }"
+    },
+    {
+      "name": "Dark Workload Topology",
+      "kind": "card",
+      "refersTo": "card-topology",
+      "description": "Routing field for SVG ownership transfers, with a table view using the same live counts.",
+      "html": "<section class=\"ds-topology\"><header><div><h2>Workload topology</h2><p>Live ownership and task movement across active nodes</p></div><div class=\"ds-view\" role=\"group\" aria-label=\"Choose topology view\"><button aria-pressed=\"true\">Topology</button><button aria-pressed=\"false\">Table</button></div></header><div class=\"ds-flow\"><i aria-hidden=\"true\"></i><span>Exact counts remain visible when motion is paused.</span></div></section>",
+      "css": ".ds-topology { overflow: hidden; border: 1px solid #1d3440; border-radius: 13px; background: #0d1b26; color: #ecf4f2; box-shadow: 0 12px 28px rgba(11,28,37,.16); font: 11px 'IBM Plex Sans','Segoe UI',sans-serif; } .ds-topology > header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 14px; border-bottom: 1px solid #20343e; } .ds-topology h2 { color: #f1f8f6; font: 600 14px 'Space Grotesk','IBM Plex Sans',sans-serif; } .ds-topology p { margin-top: 3px; color: #aabdc0; } .ds-view { display: inline-flex; gap: 2px; padding: 2px; border: 1px solid #3a525a; border-radius: 8px; background: #0a1720; } .ds-view button { min-height: 28px; padding: 4px 9px; border: 0; border-radius: 6px; background: transparent; color: #bbccca; font: 600 11px 'Space Grotesk','IBM Plex Sans',sans-serif; cursor: pointer; } .ds-view button:hover { color: #fff; } .ds-view button:focus-visible { outline: 2px solid #73e8d0; outline-offset: 2px; } .ds-view button[aria-pressed='true'] { background: #08786e; color: #fff; } .ds-flow { display: flex; align-items: center; gap: 8px; padding: 10px; color: #d4e4e1; } .ds-flow i { width: 6px; height: 6px; border-radius: 50%; background: #5ce7ce; }"
+    },
+    {
+      "name": "Alive Status Chip",
+      "kind": "chip",
+      "refersTo": "chip-alive",
+      "description": "Text-first health chip; pair color with the explicit node state.",
+      "html": "<span class=\"ds-chip-alive\"><i aria-hidden=\"true\"></i>Alive</span>",
+      "css": ".ds-chip-alive { display: inline-flex; align-items: center; gap: 5px; padding: 3px 7px; border: 1px solid #cce9d9; border-radius: 999px; background: #ebf7f0; color: #137452; font: 600 10px 'IBM Plex Sans','Segoe UI',sans-serif; letter-spacing: .03em; } .ds-chip-alive i { width: 7px; height: 7px; border-radius: 50%; background: #16865e; }"
+    },
+    {
+      "name": "Node Search Field",
+      "kind": "input",
+      "refersTo": "input-search",
+      "description": "Compact search control with a visible focus treatment for scanning names and IDs.",
+      "html": "<label class=\"ds-search\"><span aria-hidden=\"true\">⌕</span><span class=\"ds-sr-only\">Search nodes by name or ID</span><input type=\"search\" aria-label=\"Search nodes by name or ID\" placeholder=\"Search nodes…\" /></label>",
+      "css": ".ds-search { display: flex; align-items: center; gap: 5px; min-width: 0; padding-left: 8px; border: 1px solid #d8e0de; border-radius: 8px; background: #fff; color: #6b7b83; } .ds-search input { width: 100%; min-width: 0; min-height: 33px; padding: 6px; border: 0; outline: 0; background: transparent; color: #172630; font: 11px 'IBM Plex Sans','Segoe UI',sans-serif; } .ds-search:focus-within { border-color: #178c7e; box-shadow: 0 0 0 3px rgba(18,130,117,.1); } .ds-search input::placeholder { color: #87959a; } .ds-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }"
+    },
+    {
+      "name": "Batch Quantity Presets",
+      "kind": "custom",
+      "refersTo": "button-primary",
+      "description": "Three common batch sizes with a selected state; the existing quantity control also supports custom values.",
+      "html": "<div class=\"ds-presets\" role=\"group\" aria-label=\"Choose a common workload quantity\"><button type=\"button\" aria-pressed=\"true\">10</button><button type=\"button\" aria-pressed=\"false\">50</button><button type=\"button\" aria-pressed=\"false\">100</button></div>",
+      "css": ".ds-presets { display: grid; grid-template-columns: repeat(3,1fr); gap: 5px; } .ds-presets button { min-height: 31px; border: 1px solid #cbd8d5; border-radius: 7px; background: #fff; color: #31464b; font: 600 11px 'Space Grotesk',sans-serif; cursor: pointer; transition: background .14s ease,border-color .14s ease,transform .14s ease; } .ds-presets button:hover { border-color: #138779; background: #eff8f5; transform: translateY(-1px); } .ds-presets button[aria-pressed='true'] { border-color: #0b8277; background: #e3f6f1; color: #086f66; } .ds-presets button:focus-visible { outline: 3px solid rgba(16,137,122,.34); outline-offset: 2px; }"
+    },
+    {
+      "name": "Primary Workload Submit",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Full-width teal action in the batch composer; progress and result remain adjacent to submission.",
+      "html": "<button class=\"ds-submit\" type=\"button\">Submit 10 Workloads</button>",
+      "css": ".ds-submit { width: 100%; min-height: 38px; padding: 9px 12px; border: 0; border-radius: 8px; background: linear-gradient(105deg,#08766d,#08786e); color: #fff; font: 600 11px 'IBM Plex Sans','Segoe UI',sans-serif; cursor: pointer; transition: transform .16s,filter .16s,box-shadow .16s; box-shadow: 0 5px 12px rgba(12,128,118,.16); } .ds-submit:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.05); box-shadow: 0 7px 15px rgba(12,128,118,.22); } .ds-submit:focus-visible { outline: 3px solid rgba(16,137,122,.34); outline-offset: 2px; } .ds-submit:disabled { opacity: .6; cursor: not-allowed; }"
+    },
+    {
+      "name": "Node Membership Actions",
+      "kind": "custom",
+      "refersTo": "button-primary",
+      "description": "Compact remove, sync, and rejoin actions stay adjacent to a node and retain existing action semantics.",
+      "html": "<div class=\"ds-node-actions\"><button type=\"button\" class=\"ds-remove\">Remove</button><button type=\"button\" class=\"ds-rejoin\">Sync</button><button type=\"button\" class=\"ds-rejoin\">Rejoin</button></div>",
+      "css": ".ds-node-actions { display: flex; flex-wrap: wrap; gap: 3px; } .ds-node-actions button { min-height: 24px; padding: 4px 5px; border: 1px solid; border-radius: 6px; font: 600 10px 'IBM Plex Sans','Segoe UI',sans-serif; line-height: 1.2; white-space: nowrap; cursor: pointer; } .ds-remove { border-color: #eac8c6; background: #fff3f1; color: #a94742; } .ds-rejoin { border-color: #c5e7df; background: #edf8f5; color: #0b7a70; } .ds-node-actions button:hover:not(:disabled) { transform: translateY(-1px); } .ds-node-actions button:focus-visible { outline: 3px solid rgba(16,137,122,.34); outline-offset: 2px; } .ds-node-actions button:disabled { opacity: .45; cursor: not-allowed; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Patchbay Exchange",
+    "overview": "Patchbay Exchange makes workload ownership legible as an exchange between live nodes. A dark routing field gives the topology room to lead, while warm mineral surfaces keep the roster, forms, and event log comfortable to scan. Teal paths and task pulses carry movement; small monospaced identifiers keep system details precise.\n\nThis is an operate-and-read dashboard for engineers, operators, developers, and evaluators. Cluster monitoring and management share priority: people should be able to read health and distribution, then submit workloads or manage membership from the same surface. Preserve D²OS terminology and the current node, workload, and API behavior; the interface does not imply physical network hardware.",
+    "keyCharacteristics": [
+      "A mixed light-and-dark palette: warm light operator surfaces around a dark live-routing field.",
+      "Equal visual weight for monitoring and management, and for operator and developer audiences.",
+      "A central topology that shows exact ownership counts and relative load while sampled workload movement explains transfers.",
+      "Compact operational typography, thin rules, and restrained status colors.",
+      "The selected decision image is a visual reference only; no raster artwork is shipped."
+    ],
+    "rules": [
+      {
+        "name": "The Shared Desk Rule",
+        "body": "Keep status reading and operational controls within one coherent dashboard so either audience can move between understanding and action.",
+        "section": "overview"
+      },
+      {
+        "name": "The Semantic Signal Rule",
+        "body": "Status color reinforces a text label or number; it never carries operational meaning by itself.",
+        "section": "colors"
+      },
+      {
+        "name": "The Instrument Readout Rule",
+        "body": "Give changing counts and identifiers a stable alignment and clear label so a refresh does not make the dashboard harder to compare.",
+        "section": "typography"
+      },
+      {
+        "name": "The Topology-First Rule",
+        "body": "When the workspace becomes one column, keep the routing story first, followed by the node ledger and operational controls.",
+        "section": "layout"
+      },
+      {
+        "name": "The Quiet Frame Rule",
+        "body": "Reserve stronger contrast and glow for live routing signals; keep surrounding panels calm enough for long operational scans.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Ownership Proof Rule",
+        "body": "Keep exact counts visible alongside animated samples, and derive the topology, table, and mobile ledger from the same current ownership data.",
+        "section": "components"
+      },
+      {
+        "name": "The Motion With Consent Rule",
+        "body": "Make motion pausable, respect reduced-motion preferences, and keep static counts and labels available when animation is stopped.",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "Keep current API-backed cluster, event, and task information as the visual source of truth.",
+      "Keep exact per-node workload counts distinct from animated sample pulses.",
+      "Preserve the dark routing field inside the light operator workspace.",
+      "Keep accessible labels, keyboard focus, pause controls, and reduced-motion behavior."
+    ],
+    "donts": [
+      "Invent counts, node health, ownership, or event outcomes for visual emphasis.",
+      "Treat animated samples as a substitute for exact workload counts.",
+      "Turn the selected decision PNG into a shipped raster asset.",
+      "Suggest physical networking hardware or replace the mixed palette with a uniform dark-card stack.",
+      "Present this documentation as API certification or as evidence that node or workload mutation actions were exercised."
+    ]
+  }
+}
+

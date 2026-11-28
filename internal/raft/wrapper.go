@@ -15,6 +15,7 @@ import (
 // MembershipEntry is the replicated membership command payload.
 type MembershipEntry struct {
 	NodeID      string `json:"node_id"`
+	DisplayName string `json:"display_name,omitempty"`
 	Address     string `json:"address"`
 	Event       string `json:"event"`
 	TimestampMs int64  `json:"timestamp_ms"`

@@ -47,6 +47,15 @@ type Config struct {
 	LoadThreshold      float64
 }
 
+// Reassignment is a task whose current owner differs from the current ring owner.
+type Reassignment struct {
+	TaskID         string
+	PreviousOwner  string
+	OwnerNodeID    string
+	Payload        []byte
+	RestoreOwner   bool
+}
+
 // Manager assigns, tracks, and transfers task ownership.
 type Manager struct {
 	ring       *hash.Ring
@@ -130,6 +139,119 @@ func (m *Manager) TransferTasks(deadNodeID string) map[string]string {
 		reassigned[taskID] = owner
 	}
 	return reassigned
+}
+
+// PlanRebalance returns payload-backed tasks whose owner changed with the ring,
+// plus tasks that need to be restored on a rejoining owner. It does not mutate
+// ownership; callers commit each transfer after the receiver accepts the task.
+func (m *Manager) PlanRebalance(rejoinedNodeID string) []Reassignment {
+	type taskSnapshot struct {
+		lease   Lease
+		payload []byte
+	}
+
+	m.mu.RLock()
+	snapshot := make([]taskSnapshot, 0, len(m.leases))
+	for taskID, lease := range m.leases {
+		payload, ok := m.payloads[taskID]
+		if !ok {
+			continue
+		}
+		snapshot = append(snapshot, taskSnapshot{
+			lease:   lease,
+			payload: append([]byte(nil), payload...),
+		})
+	}
+	m.mu.RUnlock()
+
+	plans := make([]Reassignment, 0)
+	for _, task := range snapshot {
+		owner, err := m.Assign(task.lease.TaskID)
+		if err != nil {
+			continue
+		}
+		restoreOwner := rejoinedNodeID != "" && owner == rejoinedNodeID
+		if owner == task.lease.OwnerNodeID && !restoreOwner {
+			continue
+		}
+		plans = append(plans, Reassignment{
+			TaskID:        task.lease.TaskID,
+			PreviousOwner: task.lease.OwnerNodeID,
+			OwnerNodeID:   owner,
+			Payload:       task.payload,
+			RestoreOwner:  restoreOwner,
+		})
+	}
+	return plans
+}
+
+// TaskRecord returns a copy of a task's lease and payload, if locally known.
+func (m *Manager) TaskRecord(taskID string) (Lease, []byte, bool) {
+	m.mu.RLock()
+	defer m.mu.RUnlock()
+	lease, ok := m.leases[taskID]
+	if !ok {
+		return Lease{}, nil, false
+	}
+	payload, ok := m.payloads[taskID]
+	if !ok {
+		return Lease{}, nil, false
+	}
+	return lease, append([]byte(nil), payload...), true
+}
+
+// StoreReplica keeps a backup payload and its latest known owner locally.
+// Older lease updates are ignored so delayed replication cannot undo a move.
+func (m *Manager) StoreReplica(taskID string, payload []byte, ownerID string, expiresAtUnixNano int64, nonce uint64) bool {
+	if taskID == "" || ownerID == "" {
+		return false
+	}
+	lease := Lease{
+		TaskID:      taskID,
+		OwnerNodeID: ownerID,
+		ExpiresAt:   time.Unix(0, expiresAtUnixNano),
+		Nonce:       nonce,
+	}
+	if expiresAtUnixNano <= 0 {
+		lease = NewLease(taskID, ownerID, m.cfg.TTL)
+	}
+
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	if current, ok := m.leases[taskID]; ok && current.ExpiresAt.After(lease.ExpiresAt) {
+		return false
+	}
+	m.leases[taskID] = lease
+	m.payloads[taskID] = append([]byte(nil), payload...)
+	return true
+}
+
+// SetTaskOwner commits a locally known task to the accepted owner/lease.
+func (m *Manager) SetTaskOwner(taskID, ownerID string, expiresAtUnixNano int64, nonce uint64) (Lease, bool) {
+	if ownerID == "" {
+		return Lease{}, false
+	}
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	if _, ok := m.payloads[taskID]; !ok {
+		return Lease{}, false
+	}
+	if expiresAtUnixNano > 0 {
+		if current, ok := m.leases[taskID]; ok && current.ExpiresAt.UnixNano() > expiresAtUnixNano {
+			return current, true
+		}
+	}
+	lease := Lease{
+		TaskID:      taskID,
+		OwnerNodeID: ownerID,
+		ExpiresAt:   time.Unix(0, expiresAtUnixNano),
+		Nonce:       nonce,
+	}
+	if expiresAtUnixNano <= 0 {
+		lease = NewLease(taskID, ownerID, m.cfg.TTL)
+	}
+	m.leases[taskID] = lease
+	return lease, true
 }
 
 // TaskCount returns number of in-memory task payloads.

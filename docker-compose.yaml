@@ -42,6 +42,41 @@ services:
       - ./config/node5.yaml:/config.yaml:ro
     networks: [d2os-net]
 
+  d2os-node-6:
+    build: .
+    container_name: d2os-node-6
+    volumes:
+      - ./config/node6.yaml:/config.yaml:ro
+    networks: [d2os-net]
+
+  d2os-node-7:
+    build: .
+    container_name: d2os-node-7
+    volumes:
+      - ./config/node7.yaml:/config.yaml:ro
+    networks: [d2os-net]
+
+  d2os-node-8:
+    build: .
+    container_name: d2os-node-8
+    volumes:
+      - ./config/node8.yaml:/config.yaml:ro
+    networks: [d2os-net]
+
+  d2os-node-9:
+    build: .
+    container_name: d2os-node-9
+    volumes:
+      - ./config/node9.yaml:/config.yaml:ro
+    networks: [d2os-net]
+
+  d2os-node-10:
+    build: .
+    container_name: d2os-node-10
+    volumes:
+      - ./config/node10.yaml:/config.yaml:ro
+    networks: [d2os-net]
+
 networks:
   d2os-net:
     driver: bridge

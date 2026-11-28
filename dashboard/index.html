@@ -136,6 +136,26 @@
     text-transform: uppercase;
   }
   .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+  .btn-remove {
+    background: rgba(239,68,68,0.12);
+    border: 1px solid rgba(239,68,68,0.45);
+    color: #ffb1b1;
+    padding: 7px 10px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-remove:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-rejoin {
+    background: rgba(45,212,191,0.12);
+    border: 1px solid rgba(45,212,191,0.45);
+    color: #8af3e6;
+    padding: 7px 10px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-rejoin:disabled { opacity: 0.45; cursor: not-allowed; }
   .hint { font-size: 12px; color: var(--muted); }
   .submit-result {
     background: rgba(9, 15, 23, 0.75);
@@ -148,6 +168,8 @@
   .submit-result strong { color: #e6fff7; }
   .submit-result .ok { color: #9ef0b4; }
   .submit-result .err { color: #ffb1b1; }
+  .submit-result.ok { color: #9ef0b4; }
+  .submit-result.err { color: #ffb1b1; }
 
   /* Node table */
   table { width: 100%; border-collapse: collapse; }
@@ -159,6 +181,7 @@
   .badge-alive { background: rgba(34,197,94,0.15); color: #9ef0b4; border: 1px solid rgba(34,197,94,0.5); }
   .badge-suspected { background: rgba(245,158,11,0.15); color: #ffd28a; border: 1px solid rgba(245,158,11,0.5); }
   .badge-dead { background: rgba(239,68,68,0.15); color: #ffb1b1; border: 1px solid rgba(239,68,68,0.5); }
+  .badge-left { background: rgba(100,116,139,0.15); color: #cbd5e1; border: 1px solid rgba(100,116,139,0.5); }
   .phi-bar { display: flex; align-items: center; gap: 8px; }
   .phi-track { width: 90px; height: 6px; background: #223046; border-radius: 3px; overflow: hidden; }
   .phi-fill { height: 100%; border-radius: 3px; transition: width 0.3s; }
@@ -168,6 +191,16 @@
 
   /* Ring visualization */
   .ring-wrap { padding: 20px; display: flex; justify-content: center; }
+  .ring-node-halo { animation: ringPulse 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .ring-orbit { animation: orbitSpin 36s linear infinite; transform-box: fill-box; transform-origin: center; }
+  .ring-task { filter: drop-shadow(0 0 5px rgba(45,212,191,0.8)); }
+  .ring-load-track, .ring-load-progress { fill: none; }
+  .ring-load-track { stroke: rgba(139,151,184,.2); stroke-width: 3; }
+  .ring-load-progress { stroke-width: 3; stroke-linecap: round; filter: drop-shadow(0 0 5px currentColor); }
+  .ring-transfer-path { fill: none; stroke: #2dd4bf; stroke-width: 1.5; stroke-dasharray: 5 5; opacity: 0.6; }
+  .ring-transfer-dot { fill: #e6fff7; filter: drop-shadow(0 0 7px #2dd4bf); }
+  @keyframes ringPulse { 0%,100% { opacity: 0.35; transform: scale(0.8); } 50% { opacity: 0.08; transform: scale(1.35); } }
+  @keyframes orbitSpin { to { transform: rotate(360deg); } }
   svg text { font-family: 'IBM Plex Sans', sans-serif; }
 
   /* Event log */
@@ -207,106 +240,732 @@
     .grid-2 { grid-template-columns: 1fr; }
     .event-row { grid-template-columns: 1fr; gap: 6px; }
   }
+
+  /* D²OS live console refresh */
+  :root {
+    --bg: #080b12;
+    --panel: rgba(17, 23, 37, 0.88);
+    --panel-2: #111827;
+    --border: rgba(143, 161, 197, 0.15);
+    --text: #f3f5ff;
+    --muted: #8e9bb8;
+    --accent: #8b7cff;
+    --accent-2: #43e2c4;
+    --ok: #4ee4a6;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    background:
+      radial-gradient(ellipse at 12% 0%, rgba(90, 74, 190, .20), transparent 35%),
+      radial-gradient(ellipse at 95% 22%, rgba(27, 184, 177, .12), transparent 32%),
+      linear-gradient(145deg, #080b12 0%, #0c1020 52%, #090d16 100%);
+    color: var(--text);
+    letter-spacing: .01em;
+  }
+  body::before {
+    opacity: .18;
+    background-size: 32px 32px, 32px 32px;
+    background-image: linear-gradient(transparent 96%, rgba(195,205,255,.14) 97%),
+      linear-gradient(90deg, transparent 96%, rgba(195,205,255,.14) 97%);
+    mask-image: linear-gradient(to bottom, black, transparent 88%);
+  }
+  header {
+    padding: 15px clamp(18px, 4vw, 56px);
+    background: rgba(8, 11, 18, .78);
+    border-bottom: 1px solid rgba(163, 174, 213, .12);
+    box-shadow: 0 12px 40px rgba(0,0,0,.18);
+  }
+  .brand-lockup, .header-right, .brand-wordmark { display: flex; align-items: center; }
+  .brand-lockup { gap: 13px; }
+  .brand-mark {
+    width: 42px; height: 42px; display: grid; place-items: center;
+    border: 1px solid rgba(156, 141, 255, .5); border-radius: 14px;
+    background: linear-gradient(145deg, rgba(139,124,255,.28), rgba(67,226,196,.12));
+    color: #e3deff; font: 700 15px 'Space Grotesk', sans-serif;
+    box-shadow: inset 0 1px rgba(255,255,255,.16), 0 0 28px rgba(139,124,255,.17);
+  }
+  .brand-wordmark { gap: 8px; }
+  .top-nav { display: flex; align-items: center; gap: 5px; }
+  .top-nav a { padding: 8px 10px; border: 1px solid transparent; border-radius: 9px; color: #8793b0; font-size: 11px; font-weight: 600; text-decoration: none; transition: color .16s, background .16s, border-color .16s; }
+  .top-nav a:hover, .top-nav a:focus-visible { color: #e8e5ff; border-color: rgba(155,140,255,.18); background: rgba(139,124,255,.08); outline: none; }
+  header h1 { color: #f2f0ff; font-size: 18px; letter-spacing: .02em; }
+  header h1 span { color: #9d91ff; font-size: 13px; font-weight: 500; }
+  .brand-caption { margin-top: 2px; color: #68748f; font-size: 9px; letter-spacing: .19em; }
+  .header-right { gap: 18px; }
+  header .meta { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+  header .meta b { color: #d9def3; font-weight: 600; }
+  .live-pill { display: inline-flex; align-items: center; gap: 8px; padding: 7px 11px; border: 1px solid rgba(78,228,166,.25); border-radius: 999px; background: rgba(78,228,166,.07); color: #9ef4ca; font-size: 11px; font-weight: 600; letter-spacing: .04em; }
+  .live-pill.offline { border-color: rgba(255,193,98,.28); background: rgba(255,193,98,.07); color: #ffd08f; }
+  .live-pill.offline .live-dot { background: #ffc162; box-shadow: 0 0 12px #ffc162; }
+  .live-dot { width: 7px; height: 7px; border-radius: 50%; background: #4ee4a6; box-shadow: 0 0 12px #4ee4a6; animation: livePulse 1.8s ease-in-out infinite; }
+  .meta-separator { height: 16px; width: 1px; background: var(--border); }
+  main { width: min(1500px, 100%); margin: 0 auto; padding: 28px clamp(16px, 3vw, 42px) 54px; gap: 20px; }
+  .card {
+    position: relative;
+    background: linear-gradient(145deg, rgba(20,27,44,.92), rgba(12,17,29,.94));
+    border: 1px solid rgba(152,165,205,.13);
+    border-radius: 18px;
+    box-shadow: 0 18px 60px rgba(0,0,0,.24), inset 0 1px rgba(255,255,255,.025);
+    backdrop-filter: blur(14px);
+    animation-duration: .48s;
+  }
+  .card::after { content: ''; position: absolute; inset: 0 18px auto; height: 1px; background: linear-gradient(90deg, transparent, rgba(169,158,255,.22), transparent); pointer-events: none; }
+  .card-header { padding: 16px 21px; color: #a8b1cc; border-bottom-color: rgba(152,165,205,.1); font-size: 10px; letter-spacing: .16em; }
+  .card-header .dot { background: #9b8cff; box-shadow: 0 0 12px rgba(155,140,255,.65); }
+  .hero { min-height: 220px; padding: clamp(22px, 4vw, 42px); gap: 34px; grid-template-columns: 1.2fr 1fr; }
+  .hero-title { max-width: 600px; font-size: clamp(30px, 4vw, 48px); line-height: 1.04; letter-spacing: -.045em; color: #f5f3ff; }
+  .hero-title em { color: #a99cff; font-style: normal; }
+  .hero-sub { max-width: 560px; margin-top: 12px; color: #9aa5c0; font-size: 14px; line-height: 1.75; }
+  .legend { margin-top: 18px; gap: 8px; }
+  .legend span { padding: 6px 10px; border-color: rgba(153,166,205,.14); background: rgba(255,255,255,.025); }
+  .hero-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .kpi { min-height: 78px; border-radius: 14px; padding: 14px 16px; background: linear-gradient(145deg, rgba(255,255,255,.045), rgba(255,255,255,.012)); border-color: rgba(153,166,205,.12); }
+  .kpi .label { color: #7e8aa7; font-size: 9px; letter-spacing: .15em; }
+  .kpi .value { margin-top: 8px; font-size: 24px; color: #f0eeff; }
+  .grid-2 { grid-template-columns: minmax(0, 1.2fr) minmax(320px, .8fr); gap: 20px; }
+  #overview, #nodes, #workloads, #add-node, #topology, #activity { scroll-margin-top: 92px; }
+  .task-form { padding: 20px 22px 22px; gap: 14px; }
+  .task-id-row { display: grid; grid-template-columns: minmax(0, 1fr) 150px; gap: 12px; align-items: end; }
+  .task-form label { display: block; margin-bottom: 7px; color: #9aa5c0; font-size: 10px; letter-spacing: .14em; }
+  .task-form input, .task-form textarea {
+    width: 100%; padding: 13px 14px; border-radius: 11px;
+    background: rgba(6, 9, 16, .56); border: 1px solid rgba(150,164,204,.2);
+    color: #f2f3ff; outline: none; transition: border-color .18s, box-shadow .18s, background .18s;
+  }
+  .task-form input:focus, .task-form textarea:focus { border-color: rgba(155,140,255,.75); box-shadow: 0 0 0 3px rgba(139,124,255,.12); background: rgba(8,11,19,.82); }
+  .task-form input::placeholder, .task-form textarea::placeholder { color: #56627d; }
+  .task-form textarea { min-height: 108px; }
+  .task-form select {
+    width: 100%; padding: 13px 14px; border-radius: 11px;
+    background: rgba(6, 9, 16, .56); border: 1px solid rgba(150,164,204,.2);
+    color: #f2f3ff; outline: none; font: inherit; transition: border-color .18s, box-shadow .18s;
+  }
+  .task-form select:focus { border-color: rgba(155,140,255,.75); box-shadow: 0 0 0 3px rgba(139,124,255,.12); }
+  .batch-progress { display: grid; gap: 8px; padding: 12px 14px; border: 1px solid rgba(150,164,204,.12); border-radius: 11px; background: rgba(3,6,12,.3); }
+  .batch-progress[hidden] { display: none; }
+  .batch-progress-head { display: flex; justify-content: space-between; gap: 12px; color: #a8b1cc; font-size: 10px; letter-spacing: .04em; }
+  .batch-progress-value { color: #c3baff; font-variant-numeric: tabular-nums; }
+  .batch-progress-track { height: 6px; overflow: hidden; border-radius: 99px; background: rgba(127,139,170,.18); }
+  .batch-progress-fill { width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #8b7cff, #52d9ca); box-shadow: 0 0 14px rgba(120,128,255,.45); transition: width .24s ease; }
+  .table-toolbar { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid rgba(152,165,205,.08); }
+  .node-search { flex: 1 1 180px; min-width: 120px; }
+  .node-search input, .toolbar-select, .header-select {
+    width: 100%; min-height: 36px; padding: 8px 11px; border: 1px solid rgba(150,164,204,.16); border-radius: 9px;
+    outline: none; background: rgba(6,9,16,.56); color: #dfe3f5; font: inherit; font-size: 11px; transition: border-color .18s, box-shadow .18s;
+  }
+  .node-search input:focus, .toolbar-select:focus, .header-select:focus { border-color: rgba(155,140,255,.68); box-shadow: 0 0 0 3px rgba(139,124,255,.1); }
+  .toolbar-select { flex: 0 0 145px; }
+  .table-result-count, .event-result-count { color: #75819e; font-size: 10px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .filter-empty { padding: 22px; color: #75819e; text-align: center; font-size: 12px; }
+  .filter-empty[hidden] { display: none; }
+  .icon-button { display: inline-flex; justify-content: center; align-items: center; gap: 7px; min-height: 34px; padding: 7px 10px; border: 1px solid rgba(150,164,204,.15); border-radius: 9px; background: rgba(255,255,255,.025); color: #b6b1e6; font: inherit; font-size: 10px; font-weight: 600; cursor: pointer; transition: border-color .18s, background .18s, transform .18s; }
+  .icon-button:hover:not(:disabled) { transform: translateY(-1px); border-color: rgba(155,140,255,.38); background: rgba(139,124,255,.09); }
+  .icon-button:disabled { opacity: .55; cursor: wait; }
+  .refresh-glyph { display: inline-block; font-size: 14px; line-height: 1; }
+  .icon-button.is-loading .refresh-glyph { animation: orbitSpin .8s linear infinite; }
+  .motion-control { margin-left: auto; }
+  .header-select { width: auto; min-width: 136px; margin-left: auto; padding: 7px 10px; }
+  .event-toolbar { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+  .task-actions { gap: 13px; flex-wrap: wrap; }
+  .btn {
+    padding: 11px 17px; border-radius: 11px; color: #fff;
+    background: linear-gradient(115deg, #8573ff, #5f5ee8 55%, #3f9bcb);
+    box-shadow: 0 8px 24px rgba(106,94,238,.22), inset 0 1px rgba(255,255,255,.2);
+    text-transform: none; letter-spacing: .02em; transition: transform .16s, filter .16s, box-shadow .16s;
+  }
+  .btn:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.1); box-shadow: 0 12px 30px rgba(106,94,238,.32); }
+  .btn:disabled { opacity: .5; cursor: not-allowed; }
+  .btn-remove, .btn-rejoin { padding: 7px 10px; border-radius: 9px; font-size: 11px; transition: transform .15s, background .15s; }
+  .btn-remove { background: rgba(255,104,131,.08); border-color: rgba(255,104,131,.25); color: #ffabb9; }
+  .btn-rejoin { background: rgba(67,226,196,.08); border-color: rgba(67,226,196,.25); color: #8ef1db; }
+  .btn-remove:hover:not(:disabled), .btn-rejoin:hover:not(:disabled) { transform: translateY(-1px); background-color: rgba(255,255,255,.08); }
+  .hint { color: #7885a2; line-height: 1.55; }
+  .submit-result { border: 1px solid rgba(150,164,204,.12); border-radius: 11px; padding: 12px 14px; background: rgba(3,6,12,.34); color: #909bb5; }
+  #node-form { grid-template-columns: minmax(200px, 1fr) auto; align-items: end; }
+  #node-form > .hint, #node-form > .submit-result { grid-column: 1 / -1; }
+  #node-form .task-actions { padding-bottom: 1px; }
+  table { min-width: 580px; }
+  #node-table-wrap { overflow-x: auto; }
+  th { padding: 12px 16px; color: #74809d; border-bottom-color: rgba(152,165,205,.12); font-size: 9px; letter-spacing: .12em; text-transform: uppercase; }
+  td { padding: 13px 16px; border-bottom-color: rgba(152,165,205,.08); color: #dce0f1; }
+  tr:hover td { background: rgba(143,130,255,.045); }
+  .node-name { color: #eeeaff; font-weight: 600; }
+  .node-id-caption { margin-top: 3px; color: #68748f; font: 10px ui-monospace, Consolas, monospace; }
+  .badge { padding: 4px 9px; border-width: 1px; font-size: 10px; letter-spacing: .04em; text-transform: uppercase; }
+  .badge-alive { background: rgba(78,228,166,.08); color: #87edbd; border-color: rgba(78,228,166,.22); }
+  .badge-suspected { background: rgba(255,193,98,.08); color: #ffd08f; border-color: rgba(255,193,98,.23); }
+  .badge-dead { background: rgba(255,104,131,.08); color: #ff9baa; border-color: rgba(255,104,131,.23); }
+  .badge-left { background: rgba(141,153,181,.08); color: #b8c0d5; border-color: rgba(141,153,181,.18); }
+  .phi-track { background: rgba(164,175,209,.12); }
+  .ring-wrap { padding: 12px 24px 25px; display: grid; justify-items: center; }
+  #ring-svg { width: min(100%, 780px); height: auto; overflow: visible; }
+  .topology-legend { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px 18px; width: min(100%, 760px); margin: -3px auto 3px; padding: 10px 14px; border: 1px solid rgba(152,165,205,.1); border-radius: 12px; background: linear-gradient(100deg, rgba(139,124,255,.045), rgba(67,226,196,.035)); }
+  .topology-legend-item { display: inline-flex; align-items: center; gap: 7px; color: #a5afca; font-size: 10px; letter-spacing: .025em; }
+  .topology-legend-sample { width: 7px; height: 7px; border-radius: 50%; background: #67f3d1; box-shadow: 0 0 9px rgba(67,226,196,.75); }
+  .topology-legend-load { display: inline-block; width: 12px; height: 12px; border: 2px solid #9b8cff; border-right-color: rgba(139,151,184,.25); border-radius: 50%; transform: rotate(-35deg); }
+  .topology-legend-note { color: #73809d; font-size: 10px; }
+  .ring-orbit { animation-duration: 50s; stroke: rgba(139,124,255,.44) !important; }
+  .ring-task { fill: #67f3d1 !important; filter: drop-shadow(0 0 7px rgba(67,226,196,.9)); }
+  .ring-node-halo { animation-duration: 2.8s; }
+  .ring-transfer-path { fill: none; stroke: #b2a6ff; stroke-width: 2; stroke-dasharray: 7 7; opacity: .76; filter: drop-shadow(0 0 5px rgba(139,124,255,.45)); }
+  .ring-transfer-dot { fill: #fff !important; filter: drop-shadow(0 0 9px #65f4d5); }
+  .ring-flow-layer { pointer-events: none; }
+  .flow-strip { display: flex; align-items: center; gap: 12px; width: min(100%, 920px); margin: 15px auto 0; padding: 12px 15px; border: 1px solid rgba(141,132,255,.17); border-radius: 12px; background: linear-gradient(100deg, rgba(105,88,223,.08), rgba(40,182,164,.055)); }
+  .flow-live { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 7px; color: #a99cff; font-size: 9px; font-weight: 700; letter-spacing: .16em; }
+  .flow-live::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #a99cff; box-shadow: 0 0 10px #a99cff; animation: livePulse 1.2s infinite; }
+  #flow-status { color: #c7cbe0; font-size: 12px; line-height: 1.5; }
+  .flow-trail { fill: none; stroke: #6fead0; stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 2 7; opacity: .78; marker-end: url(#ring-arrow); }
+  .flow-dot { fill: #f5ffff; filter: drop-shadow(0 0 8px #63f3d4); }
+  .flow-label { fill: #d6d2ff; font-size: 9px; font-weight: 600; paint-order: stroke; stroke: #0b1020; stroke-width: 4px; stroke-linejoin: round; }
+  .events { max-height: 360px; }
+  .event-row { grid-template-columns: 125px 145px 130px minmax(200px, 1fr); gap: 14px; padding: 12px 18px; border-bottom-color: rgba(152,165,205,.08); }
+  .event-type { border-radius: 999px; padding: 4px 8px; font-size: 9px; letter-spacing: .03em; }
+  .event-node { color: #b6aaff; }
+  .event-details { line-height: 1.5; }
+  .type-NODE_START, .type-NODE_JOIN, .type-NODE_RECOVERED { background: rgba(78,228,166,.08); color: #87edbd; }
+  .type-NODE_LEAVE, .type-NODE_SUSPECTED { background: rgba(255,193,98,.08); color: #ffd08f; }
+  .type-NODE_DEAD { background: rgba(255,104,131,.08); color: #ff9baa; }
+  .type-TASK_SUBMIT { background: rgba(91,170,255,.1); color: #a8d4ff; }
+  .type-TASK_REASSIGN, .type-TASK_REASSIGN_SUMMARY { background: rgba(67,226,196,.08); color: #8ef1db; }
+  .empty { color: #7a86a2; }
+  @keyframes livePulse { 50% { opacity: .45; transform: scale(.82); } }
+  @keyframes flowEnter { from { opacity: 0; } to { opacity: 1; } }
+  @media (max-width: 900px) {
+    header { align-items: flex-start; gap: 14px; }
+    .header-right { align-items: flex-end; flex-direction: column; gap: 8px; }
+    .top-nav { display: none; }
+    .grid-2 { grid-template-columns: 1fr; }
+    #node-form { grid-template-columns: 1fr; }
+    #node-form > * { grid-column: 1 !important; }
+    .event-row { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 560px) {
+    header { padding: 13px 16px; }
+    .brand-caption { display: none; }
+    header h1 { font-size: 15px; }
+    header h1 span, header .meta { font-size: 10px; }
+    .live-pill { font-size: 9px; padding: 6px 8px; }
+    .hero { padding: 23px 20px; }
+    .hero-kpis { gap: 7px; }
+    .kpi { min-height: 68px; padding: 11px; }
+    .kpi .value { font-size: 20px; }
+    .flow-strip { align-items: flex-start; flex-direction: column; gap: 6px; }
+    .task-id-row { grid-template-columns: 1fr; }
+    .topology-legend { justify-content: flex-start; gap: 9px 13px; padding: 10px 12px; }
+    .table-toolbar { flex-wrap: wrap; padding: 12px; }
+    .node-search { flex-basis: calc(100% - 125px); }
+    .toolbar-select { flex-basis: 115px; }
+    .table-result-count { width: 100%; text-align: right; }
+    .event-result-count { display: none; }
+    .header-select { min-width: 118px; font-size: 9px; }
+    .motion-control { font-size: 0; padding: 7px 9px; }
+    .motion-control .motion-glyph { font-size: 12px; }
+    .refresh-button .refresh-label { display: none; }
+    .event-row { grid-template-columns: 1fr; }
+  }
+
+  /* Patchbay Exchange: light operator surfaces, dark live-routing field. */
+  :root {
+    color-scheme: light;
+    --bg: #f2f1eb;
+    --panel: #fffefa;
+    --panel-2: #f6f6f1;
+    --border: #d9e0de;
+    --text: #172630;
+    --muted: #657680;
+    --accent: #087f78;
+    --accent-2: #20b7a4;
+    --ok: #16865e;
+    --warn: #ad741c;
+    --dead: #bd514b;
+  }
+  html { scroll-behavior: smooth; background: var(--bg); }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    letter-spacing: 0;
+  }
+  body::before { display: none; }
+  header {
+    min-height: 72px;
+    padding: 12px clamp(16px, 2.4vw, 36px);
+    gap: 18px;
+    background: #101b25;
+    border-bottom: 1px solid #243440;
+    box-shadow: 0 8px 22px rgba(15, 29, 39, .14);
+    backdrop-filter: none;
+  }
+  .brand-lockup { gap: 11px; flex: 0 0 auto; }
+  .brand-mark {
+    width: 40px; height: 40px; border-radius: 12px;
+    border: 1px solid rgba(89, 218, 197, .46);
+    background: linear-gradient(145deg, #183a42, #172b35);
+    color: #e8fffa; box-shadow: none;
+  }
+  header h1 { color: #f4f8f6; font-size: 17px; }
+  header h1 span { color: #72d8c7; font-size: 12px; }
+  .brand-caption { color: #8b9ba2; font-size: 9px; letter-spacing: .16em; }
+  .top-nav { gap: 2px; }
+  .top-nav a { padding: 8px 9px; color: #b4c0c4; font-size: 11px; }
+  .top-nav a:hover, .top-nav a:focus-visible { color: #f4fffc; border-color: rgba(86, 225, 201, .24); background: rgba(52, 196, 176, .1); }
+  .header-right { gap: 11px; flex: 0 1 auto; }
+  header .meta { color: #aebbc0; font-size: 10px; white-space: nowrap; }
+  header .meta b { color: #eff5f2; }
+  .live-pill { padding: 7px 10px; border-color: rgba(75, 211, 158, .3); background: rgba(32, 139, 97, .14); color: #a1f0ca; font-size: 10px; white-space: nowrap; }
+  .live-pill.offline { color: #ffe0a4; }
+  .live-dot { background: #56e3a6; box-shadow: 0 0 0 3px rgba(86, 227, 166, .14); animation: none; }
+  .meta-separator { background: #33444d; }
+  .icon-button { border-color: #41535e; background: rgba(255,255,255,.045); color: #d7e6e3; }
+  .icon-button:hover:not(:disabled) { border-color: #5ac8b7; background: rgba(46,174,157,.13); }
+  .dashboard-main { width: min(1680px, 100%); margin: 0 auto; padding: 18px clamp(14px, 2.2vw, 32px) 38px; gap: 15px; }
+  .card {
+    position: relative;
+    color: var(--text);
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    box-shadow: 0 6px 18px rgba(26, 43, 48, .055);
+    backdrop-filter: none;
+    animation-duration: .34s;
+  }
+  .card::after { display: none; }
+  .card-header {
+    display: flex; align-items: center; gap: 10px;
+    min-height: 59px; padding: 11px 14px;
+    color: var(--text); border-bottom: 1px solid var(--border);
+    letter-spacing: 0; text-transform: none; font-size: 12px;
+  }
+  .card-header > div:nth-child(2) { min-width: 0; }
+  .card-header h2 { color: #172a34; font: 600 13px 'Space Grotesk', 'IBM Plex Sans', sans-serif; letter-spacing: -.015em; }
+  .card-header p { margin-top: 3px; color: #58686f; font-size: 11px; font-weight: 400; line-height: 1.35; }
+  .section-mark { display: grid; place-items: center; flex: 0 0 25px; height: 25px; border: 1px solid #d9e5e1; border-radius: 8px; background: #eff7f3; color: #0c7166; font: 600 10px ui-monospace, Consolas, monospace; }
+  .card-header .dot { width: 7px; height: 7px; background: var(--accent); box-shadow: none; }
+  .overview-strip { display: grid; grid-template-columns: minmax(240px, 1.1fr) minmax(480px, 1.9fr); gap: 20px; align-items: center; padding: 12px 18px; border: 1px solid #253c45; border-radius: 12px; background: #10202a; color: #eef7f4; box-shadow: 0 10px 26px rgba(11,28,37,.12); }
+  .overview-strip.card::after { background: linear-gradient(90deg, transparent, rgba(82,220,196,.2), transparent); }
+  .overview-copy { min-width: 0; }
+  .eyebrow { margin-bottom: 4px; color: #72c9b8; font: 600 9px ui-monospace, Consolas, monospace; letter-spacing: .17em; }
+  .overview-title-row { display: flex; align-items: baseline; flex-wrap: wrap; gap: 5px 12px; }
+  .overview-title-row h2 { color: #f1f7f5; font: 600 clamp(17px, 1.7vw, 21px) 'Space Grotesk', 'IBM Plex Sans', sans-serif; letter-spacing: -.04em; }
+  .overview-title-row p { color: #a1b4b7; font-size: 11px; line-height: 1.4; }
+  .legend { margin-top: 7px; gap: 6px; }
+  .legend span { padding: 3px 8px; border-color: #344950; background: #142932; color: #c2cfce; font-size: 10px; }
+  .legend .ok { color: #147b58; border-color: #bce2d1; background: #ecf8f1; }
+  .legend .warn { color: #936319; border-color: #eed7a8; background: #fff7e6; }
+  .legend .dead { color: #a5433f; border-color: #efc4c1; background: #fff1ef; }
+  .hero-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border: 1px solid #2c424b; border-radius: 9px; background: #13252e; overflow: hidden; }
+  .kpi { min-height: 52px; padding: 8px 11px; border: 0; border-right: 1px solid #2c424b; border-radius: 0; background: transparent; }
+  .kpi:last-child { border-right: 0; }
+  .kpi .label { color: #90a6aa; font-size: 10px; letter-spacing: .08em; }
+  .kpi .value { margin-top: 3px; color: #f1f7f4; font: 600 17px 'Space Grotesk', 'IBM Plex Sans', sans-serif; }
+  .workspace-grid { display: grid; grid-template-columns: minmax(280px, .9fr) minmax(500px, 1.75fr) minmax(300px, .95fr); grid-template-areas: 'nodes topology rail'; align-items: start; gap: 14px; }
+  #overview, #nodes, #workloads, #add-node, #topology, #activity { scroll-margin-top: 88px; }
+  #nodes { grid-area: nodes; }
+  #topology { grid-area: topology; }
+  #activity { grid-area: auto; }
+  .control-rail { grid-area: rail; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .node-panel, .topology-panel, .workload-panel, .add-node-panel, .activity-panel { min-width: 0; }
+  .node-panel .card-header .table-result-count { margin-left: auto; }
+  .table-toolbar { gap: 7px; padding: 10px 10px; border-bottom: 1px solid #e6ebe8; }
+  .node-search { display: flex; align-items: center; gap: 5px; min-width: 0; padding-left: 8px; border: 1px solid #d8e0de; border-radius: 8px; background: #fff; color: #6b7b83; }
+  .node-search > span:not(.sr-only) { font-size: 17px; line-height: 1; }
+  .node-search input { width: 100%; min-width: 0; min-height: 33px; padding: 6px 6px; border: 0; outline: 0; background: transparent; color: #172630; font: inherit; font-size: 11px; }
+  .node-search:focus-within { border-color: #178c7e; box-shadow: 0 0 0 3px rgba(18, 130, 117, .1); }
+  .node-search input::placeholder { color: #87959a; }
+  .toolbar-select, .header-select { min-height: 34px; padding: 6px 8px; border: 1px solid #d8e0de; border-radius: 8px; outline: 0; background: #fff; color: #283942; font: inherit; font-size: 11px; }
+  .toolbar-select { flex: 0 0 94px; }
+  .toolbar-select:focus, .header-select:focus, .task-form select:focus { border-color: #178c7e; box-shadow: 0 0 0 3px rgba(18, 130, 117, .1); }
+  .table-result-count, .event-result-count { color: #56666d; font-size: 11px; }
+  #node-table-wrap { overflow-x: auto; }
+  table { width: 100%; min-width: 0; table-layout: auto; }
+  th { padding: 9px 6px; color: #58676e; border-bottom: 1px solid #e1e7e4; font-size: 10px; letter-spacing: .08em; }
+  td { padding: 8px 6px; color: #24343c; border-bottom: 1px solid #ebefed; font-size: 11px; }
+  tr:last-child td { border-bottom: 0; }
+  tr:hover td { background: #f2f8f5; }
+  .node-name { color: #1a3039; font-size: 11px; font-weight: 600; overflow-wrap: anywhere; }
+  .node-id-caption { margin-top: 2px; color: #66757b; font: 10px ui-monospace, Consolas, monospace; white-space: nowrap; }
+  #node-table-wrap th:nth-child(1), #node-table-wrap td:nth-child(1) { width: 36%; }
+  #node-table-wrap th:nth-child(2), #node-table-wrap td:nth-child(2) { width: 32%; }
+  #node-table-wrap th:nth-child(3), #node-table-wrap td:nth-child(3) { width: 32%; }
+  .node-meta { display: flex; align-items: center; gap: 5px; margin-top: 3px; }
+  .load-count { margin-bottom: 3px; color: #33474d; font-size: 10px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .action-cell { padding-right: 3px; padding-left: 3px; }
+  .action-cell > div { gap: 3px !important; }
+  .badge { padding: 3px 5px; border-width: 1px; font-size: 10px; letter-spacing: .03em; }
+  .badge-alive { background: #ebf7f0; color: #137452; border-color: #cce9d9; }
+  .badge-suspected { background: #fff7e7; color: #936319; border-color: #efddba; }
+  .badge-dead { background: #fff1ef; color: #a5433f; border-color: #efceca; }
+  .badge-left { background: #f1f3f2; color: #6d7c82; border-color: #dce2e0; }
+  .phi-bar { gap: 4px; }
+  .phi-track { width: 38px; height: 5px; background: #e3eae7; }
+  .phi-bar span { color: #596a70 !important; font-size: 10px !important; }
+  .phi-low { background: #1a9a72; }
+  .phi-mid { background: #c18a2e; }
+  .phi-high { background: #c95750; }
+  .btn-remove, .btn-rejoin { min-height: 24px; padding: 4px 5px; border-radius: 6px; font-size: 10px; line-height: 1.2; white-space: nowrap; }
+  .btn-remove { border-color: #eac8c6; background: #fff3f1; color: #a94742; }
+  .btn-rejoin { border-color: #c5e7df; background: #edf8f5; color: #0b7a70; }
+  .filter-empty { color: #53656c; padding: 20px 12px; font-size: 11px; }
+  .topology-panel { overflow: hidden; border-color: #1d3440; background: #0d1b26; color: #ecf4f2; box-shadow: 0 12px 28px rgba(11, 28, 37, .16); }
+  .topology-panel .card-header { border-bottom-color: #20343e; color: #ecf4f2; }
+  .topology-panel .card-header h2 { color: #f1f8f6; font-size: 14px; }
+  .topology-panel .card-header p { color: #aabdc0; }
+  .topology-panel .section-mark { border-color: #31514f; background: #173637; color: #8fe9d6; }
+  .topology-title { min-width: 0; flex: 1 1 auto; }
+  .topology-header-tools { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+  .topology-view-label { color: #bccbca; font-size: 11px; }
+  .topology-view-toggle { display: inline-flex; gap: 2px; padding: 2px; border: 1px solid #3a525a; border-radius: 8px; background: #0a1720; }
+  .topology-view-toggle button { min-height: 28px; padding: 4px 9px; border: 0; border-radius: 6px; background: transparent; color: #bbccca; font: 600 11px 'Space Grotesk', 'IBM Plex Sans', sans-serif; cursor: pointer; transition: color .15s ease, background .15s ease; }
+  .topology-view-toggle button:hover { color: #fff; }
+  .topology-view-toggle button[aria-pressed="true"] { background: #08786e; color: #fff; box-shadow: inset 0 0 0 1px rgba(100, 240, 214, .25); }
+  .topology-view-toggle button:focus-visible { outline: 2px solid #73e8d0; outline-offset: 2px; }
+  .motion-control { margin-left: 0; padding: 6px 8px; font-size: 10px; }
+  .motion-control[hidden], .topology-table-view[hidden], .ring-wrap[hidden] { display: none !important; }
+  .ring-wrap { display: grid; justify-items: stretch; gap: 8px; padding: 7px 12px 12px; }
+  #ring-svg { display: block; width: 100%; height: auto; max-height: min(68vh, 640px); overflow: visible; }
+  #ring-svg text { font-family: 'IBM Plex Sans', sans-serif; }
+  .ring-orbit { stroke: #32b8a9 !important; opacity: .42; }
+  .ring-task { fill: #66f1d8 !important; filter: drop-shadow(0 0 5px rgba(62, 238, 211, .84)); }
+  .ring-node-halo { fill: rgba(74, 234, 203, .52); }
+  .ring-total-halo { fill: rgba(34, 195, 166, .08); stroke: rgba(52, 220, 188, .34); stroke-width: 1; animation: ringTotalBreath 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .ring-total-core { stroke: #20c8aa; stroke-width: 2; filter: drop-shadow(0 0 15px rgba(26, 190, 164, .26)); }
+  .ring-total-label { fill: #bed0cf; font-size: 12px; font-weight: 500; }
+  .ring-total-value { fill: #fff; font: 700 27px 'Space Grotesk', 'IBM Plex Sans', sans-serif; font-variant-numeric: tabular-nums; }
+  .ring-total-caption { fill: #aabdbd; font-size: 11px; }
+  .ring-node-label { paint-order: stroke; stroke: #0d1b26; stroke-width: 3px; stroke-linejoin: round; }
+  @keyframes ringTotalBreath { 0%, 100% { opacity: .42; transform: scale(.94); } 50% { opacity: .88; transform: scale(1.04); } }
+  .ring-load-track { stroke: rgba(138, 168, 174, .32); }
+  .ring-load-progress { filter: drop-shadow(0 0 4px currentColor); }
+  .ring-transfer-path { stroke: #42d9c7; }
+  .ring-transfer-dot { fill: #f4fffc !important; filter: drop-shadow(0 0 7px #35e5cf); }
+  .flow-trail { stroke: #4be7d0; marker-end: url(#ring-arrow); filter: drop-shadow(0 0 4px rgba(75, 231, 208, .48)); }
+  .flow-dot { fill: #f0fffb; filter: drop-shadow(0 0 7px #4be7d0); }
+  .flow-label { fill: #c4fff1; stroke: #10232d; }
+  .topology-legend { width: 100%; margin: 0; padding: 8px 10px; border-color: #29404a; border-radius: 9px; background: rgba(239, 250, 247, .035); justify-content: flex-start; }
+  .topology-legend-item { color: #c2d0d1; font-size: 10px; }
+  .topology-legend-sample { background: #5be8d0; box-shadow: 0 0 8px rgba(91, 232, 208, .72); }
+  .topology-legend-load { border-color: #51dfc6; border-right-color: rgba(139, 171, 175, .32); }
+  .topology-legend-note { color: #9aadb0; font-size: 10px; }
+  .flow-strip { width: 100%; margin-top: 0; padding: 9px 11px; border-color: #29424b; border-radius: 9px; background: #142832; }
+  .flow-live { color: #65e7d2; font-size: 10px; }
+  .flow-live::before { background: #5ce7ce; box-shadow: 0 0 0 3px rgba(92, 231, 206, .12); animation: none; }
+  #flow-status { color: #d4e4e1; font-size: 11px; }
+  .topology-table-view { min-width: 0; padding: 8px 12px 14px; }
+  .topology-table-view table { width: 100%; min-width: 0; table-layout: fixed; }
+  .topology-table-view th { padding: 10px 8px; border-color: #29404a; color: #9eb2b4; font-size: 10px; }
+  .topology-table-view td { padding: 11px 8px; border-color: #233a43; color: #dce9e6; font-size: 11px; vertical-align: middle; }
+  .topology-table-view tr:hover td { background: #142f38; }
+  .topology-table-view th:nth-child(1) { width: 34%; }
+  .topology-table-view th:nth-child(2) { width: 16%; }
+  .topology-table-view th:nth-child(3) { width: 22%; }
+  .topology-table-node { min-width: 0; }
+  .topology-table-node strong { display: block; color: #eff8f5; overflow-wrap: anywhere; }
+  .topology-table-node small { display: block; margin-top: 2px; color: #a4b6b7; font: 10px ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
+  .topology-table-load { display: grid; grid-template-columns: minmax(34px, 1fr) auto; align-items: center; gap: 7px; }
+  .topology-table-track { height: 6px; overflow: hidden; border-radius: 99px; background: #293e47; }
+  .topology-table-track span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #0d9a87, #5ce7ce); }
+  .topology-table-percent { color: #c5d6d3; font-size: 10px; font-variant-numeric: tabular-nums; }
+  .control-rail .card-header { min-height: 53px; padding: 9px 11px; }
+  .control-rail .section-mark { flex-basis: 23px; height: 23px; border-radius: 7px; font-size: 10px; }
+  .task-form { padding: 12px; gap: 9px; }
+  .task-form label { margin-bottom: 5px; color: #4e6068; font-size: 10px; letter-spacing: .1em; }
+  .task-form input, .task-form textarea, .task-form select {
+    width: 100%; min-width: 0; padding: 9px 10px; border: 1px solid #d4dedb; border-radius: 8px;
+    background: #fff; color: #1b2d35; font: inherit; font-size: 11px; outline: 0;
+    transition: border-color .16s ease, box-shadow .16s ease, background .16s ease;
+  }
+  .task-form input:focus, .task-form textarea:focus { border-color: #148679; box-shadow: 0 0 0 3px rgba(18,130,117,.1); background: #fff; }
+  .task-form input::placeholder, .task-form textarea::placeholder { color: #8a999d; }
+  .task-form textarea { min-height: 62px; resize: vertical; }
+  .quantity-label-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .quantity-label-row .hint { font-size: 10px; }
+  .quantity-presets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-bottom: 6px; }
+  .quantity-presets button { min-height: 31px; border: 1px solid #cbd8d5; border-radius: 7px; background: #fff; color: #31464b; font: 600 11px 'Space Grotesk', sans-serif; cursor: pointer; transition: background .14s ease, border-color .14s ease, transform .14s ease; }
+  .quantity-presets button:hover { border-color: #138779; background: #eff8f5; transform: translateY(-1px); }
+  .quantity-presets button[aria-pressed="true"] { border-color: #0b8277; background: #e3f6f1; color: #086f66; box-shadow: inset 0 0 0 1px rgba(8,127,120,.12); }
+  .task-form select { min-height: 34px; }
+  .task-form .btn { width: 100%; min-height: 38px; padding: 9px 12px; border-radius: 8px; background: linear-gradient(105deg, #08766d, #08786e); box-shadow: 0 5px 12px rgba(12, 128, 118, .16); color: #fff; font-size: 11px; font-weight: 600; }
+  .task-form .btn:hover:not(:disabled) { background: linear-gradient(105deg, #066a63, #076f66); box-shadow: 0 7px 15px rgba(12, 128, 118, .22); }
+  .task-form .btn:focus-visible, .quantity-presets button:focus-visible, .btn-remove:focus-visible, .btn-rejoin:focus-visible, .icon-button:focus-visible { outline: 3px solid rgba(16, 137, 122, .34); outline-offset: 2px; }
+  .form-note { font-size: 10px; }
+  .hint { color: #596a70; line-height: 1.45; }
+  .batch-progress { gap: 7px; padding: 9px 10px; border: 1px solid #d8e5e0; border-radius: 8px; background: #f4faf7; }
+  .batch-progress-head { color: #52656b; font-size: 10px; }
+  .batch-progress-value { color: #087f78; }
+  .batch-progress-track { height: 7px; background: #dbe9e4; }
+  .batch-progress-fill { background: linear-gradient(90deg, #0c8b7c, #38ccb2); box-shadow: 0 0 10px rgba(40, 183, 158, .2); }
+  .submit-result { padding: 9px 10px; border: 1px solid #e0e7e4; border-radius: 8px; background: #f7f8f4; color: #526268; font-size: 10px; line-height: 1.5; overflow-wrap: anywhere; }
+  .submit-result strong { color: #20353d; }
+  .submit-result .ok, .submit-result.ok { color: #116847; }
+  .submit-result .err, .submit-result.err { color: #a5433f; }
+  .node-add-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 7px; }
+  .node-add-row .btn { width: auto; min-width: 54px; }
+  .node-add-panel .task-form { gap: 8px; }
+  .node-add-panel .submit-result { padding: 7px 9px; }
+  #activity { overflow: hidden; border-color: #e0e5e2; background: #fffefa; color: #263840; box-shadow: 0 8px 20px rgba(11, 28, 37, .08); }
+  #activity .card-header { border-bottom-color: #e5eae7; }
+  #activity .card-header h2 { color: #172a34; }
+  #activity .card-header p { color: #58686f; }
+  #activity .section-mark { border-color: #d9e5e1; background: #eff7f3; color: #0c7166; }
+  #activity .event-result-count { color: #56666d; }
+  #activity .header-select { border-color: #d8e0de; background: #fff; color: #283942; }
+  .events { max-height: 230px; overflow-y: auto; scrollbar-color: #b9c9c5 transparent; }
+  .event-row { grid-template-columns: 78px 140px 120px minmax(200px, 1fr); gap: 8px; padding: 8px 12px; border-bottom-color: #e7ece9; color: #48585f; font-size: 11px; align-items: start; }
+  .event-columns { position: sticky; top: 0; z-index: 1; background: #f4f7f3; color: #58676e !important; font-size: 10px !important; }
+  #activity .event-time { color: #596970; }
+  #activity .event-node { color: #087b72; }
+  #activity .event-details { color: #4e6067; }
+  #activity .type-NODE_START, #activity .type-NODE_JOIN, #activity .type-NODE_RECOVERED { background: #e7f6ee; color: #16724f; }
+  #activity .type-NODE_LEAVE, #activity .type-NODE_SUSPECTED { background: #fff5e3; color: #8e631b; }
+  #activity .type-NODE_DEAD { background: #fff0ee; color: #a74741; }
+  #activity .type-TASK_SUBMIT { background: #e9f2fb; color: #3a6891; }
+  #activity .type-TASK_REASSIGN, #activity .type-TASK_REASSIGN_SUMMARY { background: #e5f6f2; color: #0c796e; }
+  #activity .type-default { background: #f0f3f1; color: #68777d; }
+  .control-rail #activity .events { max-height: 312px; }
+  .control-rail #activity .card-header { flex-wrap: wrap; }
+  .control-rail #activity .card-header h2 { white-space: nowrap; }
+  .control-rail #activity .event-toolbar { flex: 1 1 100%; width: 100%; margin-left: 31px; justify-content: space-between; }
+  .control-rail #activity .header-select { min-width: 124px; }
+  .control-rail #activity .event-columns { display: none; }
+  .control-rail #activity .event-row { grid-template-columns: 55px 78px minmax(0, 1fr); gap: 5px; padding: 8px 10px; font-size: 11px; }
+  .control-rail #activity .event-node { display: none; }
+  .control-rail #activity .event-details { grid-column: 3; overflow-wrap: anywhere; }
+  .event-time { color: #718087; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .event-type { border-radius: 5px; padding: 3px 4px; font-size: 10px; line-height: 1.15; overflow-wrap: anywhere; }
+  .event-node { color: #087b72; font-size: 11px; overflow-wrap: anywhere; }
+  .event-details { color: #4e6067; line-height: 1.4; overflow-wrap: anywhere; }
+  .type-NODE_START, .type-NODE_JOIN, .type-NODE_RECOVERED { background: #e7f6ee; color: #16724f; }
+  .type-NODE_LEAVE, .type-NODE_SUSPECTED { background: #fff5e3; color: #8e631b; }
+  .type-NODE_DEAD { background: #fff0ee; color: #a74741; }
+  .type-TASK_SUBMIT { background: #e9f2fb; color: #3a6891; }
+  .type-TASK_REASSIGN, .type-TASK_REASSIGN_SUMMARY { background: #e5f6f2; color: #0c796e; }
+  .type-default { background: #f0f3f1; color: #68777d; }
+  .empty { padding: 18px; color: #586a70; font-size: 11px; }
+  .topology-node-ledger { display: none; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+  #topology[data-motion-paused="true"] .ring-node-halo,
+  #topology[data-motion-paused="true"] .ring-total-halo,
+  #topology[data-motion-paused="true"] .ring-orbit,
+  #topology[data-motion-paused="true"] .workload-flight,
+  #topology[data-motion-paused="true"] .flow-live::before { animation-play-state: paused !important; }
+  #topology[data-motion-paused="true"] .workload-flight animateMotion { display: none; }
+  @media (max-width: 1240px) {
+    .workspace-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'topology' 'nodes' 'rail'; }
+    .overview-strip { grid-template-columns: minmax(220px, .9fr) minmax(420px, 1.7fr); }
+    .control-rail { gap: 10px; }
+  }
+  @media (max-width: 900px) {
+    header { align-items: center; flex-wrap: wrap; gap: 8px 14px; }
+    .top-nav { display: flex; order: 3; width: 100%; overflow-x: auto; }
+    .header-right { margin-left: auto; flex-direction: row; align-items: center; }
+    .workspace-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'topology' 'nodes' 'rail'; }
+    .control-rail { display: flex; flex-direction: column; align-items: stretch; }
+    .overview-strip { grid-template-columns: 1fr; gap: 12px; }
+    .control-rail #activity { grid-column: auto; }
+  }
+  @media (max-width: 620px) {
+    header { padding: 11px 13px; }
+    .brand-mark { width: 34px; height: 34px; border-radius: 10px; }
+    header h1 { font-size: 15px; }
+    header h1 span { font-size: 10px; }
+    .header-right { gap: 7px; }
+    header .meta { display: none; }
+    .top-nav { gap: 1px; }
+    .top-nav a { padding: 7px 8px; font-size: 11px; }
+    .dashboard-main { padding: 12px 10px 24px; gap: 11px; }
+    .overview-strip { padding: 12px; }
+    .overview-title-row { display: block; }
+    .overview-title-row p { margin-top: 4px; }
+    .hero-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .kpi:nth-child(2) { border-right: 0; }
+    .kpi:nth-child(-n + 2) { border-bottom: 1px solid #e1e6e3; }
+    .card-header { padding: 10px 11px; }
+    .control-rail { grid-template-columns: 1fr; }
+    .table-toolbar { align-items: stretch; flex-wrap: nowrap; }
+    .toolbar-select { flex-basis: 102px; }
+    th { padding: 8px 5px; }
+    td { padding: 8px 5px; }
+    .node-id-caption { display: none; }
+    .phi-track { width: 30px; }
+    .btn-remove, .btn-rejoin { min-height: 24px; font-size: 10px; padding: 4px 5px; }
+    .topology-panel .card-header { flex-wrap: wrap; }
+    .topology-title { flex: 1 1 calc(100% - 44px); }
+    .topology-header-tools { flex: 1 1 100%; margin-left: 33px; justify-content: space-between; }
+    .motion-control { margin-left: auto; }
+    .ring-wrap { padding: 3px 7px 9px; }
+    #ring-svg .ring-node-label { display: none; }
+    .topology-node-ledger { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; width: 100%; padding: 0 2px 2px; }
+    .topology-node-ledger-item { min-width: 0; padding: 7px 8px; border: 1px solid #29434b; border-radius: 8px; background: #10232c; }
+    .topology-node-ledger-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+    .topology-node-ledger-name { min-width: 0; color: #dce9e6; font-size: 11px; font-weight: 600; overflow-wrap: anywhere; }
+    .topology-node-ledger-count { flex: 0 0 auto; color: #8debd6; font-size: 11px; font-variant-numeric: tabular-nums; }
+    .topology-node-ledger-meter { height: 4px; margin-top: 5px; overflow: hidden; border-radius: 9px; background: #263b44; }
+    .topology-node-ledger-meter span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #21ad9b, #5ce7ce); }
+    .topology-legend { gap: 7px 11px; padding: 7px; }
+    .topology-legend-item { font-size: 10px; }
+    .flow-strip { align-items: center; flex-direction: row; gap: 8px; padding: 8px; }
+    #flow-status { font-size: 10px; }
+    .activity-panel .card-header { flex-wrap: wrap; }
+    .event-toolbar { width: 100%; margin-left: 33px; }
+    .event-result-count { margin-right: auto; }
+    .events { max-height: 320px; }
+    .event-columns { display: none; }
+    .event-row { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 8px; padding: 9px 10px; }
+    .event-time { grid-column: 1; grid-row: 1; }
+    .event-row > div:nth-child(2) { grid-column: 2; grid-row: 1; }
+    .event-node { grid-column: 1 / -1; grid-row: 2; }
+    .event-details { grid-column: 1 / -1; grid-row: 3; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+  }
 </style>
 </head>
 <body>
 
 <header>
-  <h1>D²OS Cluster Dashboard</h1>
-  <div class="meta">Node: <span id="self-id">—</span> &nbsp;|&nbsp; Last updated: <span id="last-updated">—</span></div>
-</header>
-
-<main>
-  <div class="card stagger-1">
-    <div class="hero">
-      <div>
-        <div class="hero-title">Cluster Telemetry</div>
-        <div class="hero-sub">Live membership, failure detection, and task ownership across the peer-to-peer ring. This view updates every 3 seconds.</div>
-        <div class="legend">
-          <span class="ok">Alive</span>
-          <span class="warn">Suspected</span>
-          <span class="dead">Dead</span>
-        </div>
-      </div>
-      <div class="hero-kpis">
-        <div class="kpi">
-          <div class="label">Nodes</div>
-          <div class="value" id="sb-nodes">—</div>
-        </div>
-        <div class="kpi">
-          <div class="label">Alive</div>
-          <div class="value" id="sb-alive">—</div>
-        </div>
-        <div class="kpi">
-          <div class="label">Total Tasks</div>
-          <div class="value" id="sb-tasks">—</div>
-        </div>
-        <div class="kpi">
-          <div class="label">Refresh</div>
-          <div class="value">3s</div>
-        </div>
-      </div>
+  <div class="brand-lockup">
+    <div class="brand-mark">D²</div>
+    <div>
+      <div class="brand-wordmark"><h1>D2OS <span>Control Plane</span></h1></div>
+      <div class="brand-caption">DISTRIBUTED SYSTEMS / LIVE MONITOR</div>
     </div>
   </div>
+  <nav class="top-nav" aria-label="Dashboard sections">
+    <a href="#overview">Overview</a>
+    <a href="#nodes">Nodes</a>
+    <a href="#workloads">Workloads</a>
+    <a href="#topology">Topology</a>
+    <a href="#activity">Activity</a>
+  </nav>
+  <div class="header-right">
+    <span class="live-pill" id="connection-status" role="status" aria-live="polite"><span class="live-dot"></span><span id="connection-label">Connecting…</span></span>
+    <button type="button" class="icon-button refresh-button" id="refresh-button" aria-label="Refresh dashboard">
+      <span class="refresh-glyph" aria-hidden="true">↻</span><span class="refresh-label">Refresh</span>
+    </button>
+    <div class="meta">Control node <b id="self-id">—</b><span class="meta-separator"></span>Updated <b id="last-updated">—</b></div>
+  </div>
+</header>
 
-  <div class="grid-2">
-    <!-- Node table -->
-    <div class="card stagger-2">
-      <div class="card-header"><div class="dot"></div>Cluster Nodes</div>
+<main class="dashboard-main">
+  <section class="card overview-strip stagger-1" id="overview" aria-label="Cluster overview">
+    <div class="overview-copy">
+      <div class="eyebrow">D²OS / CLUSTER OVERVIEW</div>
+      <div class="overview-title-row">
+        <h2>Workloads in motion</h2>
+        <p>Follow ownership across the live ring, then act from the same view.</p>
+      </div>
+      <div class="legend" aria-label="Node health legend">
+        <span class="ok">Alive</span><span class="warn">Suspected</span><span class="dead">Dead</span>
+      </div>
+    </div>
+    <div class="hero-kpis">
+      <div class="kpi"><div class="label">Known nodes</div><div class="value" id="sb-nodes">—</div></div>
+      <div class="kpi"><div class="label">Alive now</div><div class="value" id="sb-alive">—</div></div>
+      <div class="kpi"><div class="label">Workloads</div><div class="value" id="sb-tasks">—</div></div>
+      <div class="kpi"><div class="label">Refresh cadence</div><div class="value">3 sec</div></div>
+    </div>
+  </section>
+
+  <div class="workspace-grid">
+    <section class="card node-panel stagger-2" id="nodes" aria-labelledby="nodes-title">
+      <div class="card-header"><div class="section-mark" aria-hidden="true">01</div><div><h2 id="nodes-title">Node roster</h2><p>Membership, health, and owned workloads</p></div><span class="table-result-count" id="node-result-count">— nodes</span></div>
+      <div class="table-toolbar">
+        <label class="node-search"><span class="sr-only">Search nodes by name or ID</span><span aria-hidden="true">⌕</span><input type="search" id="node-search" placeholder="Search nodes…" autocomplete="off" /></label>
+        <select id="node-status-filter" class="toolbar-select" aria-label="Filter nodes by status">
+          <option value="all">All statuses</option><option value="alive">Alive only</option><option value="inactive">Inactive only</option>
+        </select>
+      </div>
       <div id="node-table-wrap">
         <table>
-          <thead>
-            <tr>
-              <th>Node ID</th>
-              <th>Address</th>
-              <th>Status</th>
-              <th>φ Value</th>
-              <th>Tasks</th>
-            </tr>
-          </thead>
+          <thead><tr><th>Node</th><th>Workload &amp; health</th><th>Actions</th></tr></thead>
           <tbody id="node-tbody"></tbody>
         </table>
       </div>
-    </div>
+      <div class="filter-empty" id="node-filter-empty" hidden>No nodes match these filters.</div>
+    </section>
 
-    <!-- Task submit -->
-    <div class="card stagger-2">
-      <div class="card-header"><div class="dot"></div>Submit Task</div>
-      <form class="task-form" id="task-form">
-        <div>
-          <label for="task-id">Task ID</label>
-          <input id="task-id" name="task-id" placeholder="demo-1" required />
+    <section class="card topology-panel stagger-3" id="topology" aria-labelledby="topology-title">
+      <div class="card-header topology-heading">
+        <div class="section-mark" aria-hidden="true">02</div>
+        <div class="topology-title"><h2 id="topology-title">Workload topology</h2><p>Live ownership and task movement across active nodes</p></div>
+        <div class="topology-header-tools">
+          <span class="topology-view-label">View</span>
+          <div class="topology-view-toggle" role="group" aria-label="Choose topology view">
+            <button type="button" data-topology-view="topology" aria-pressed="true">Topology</button>
+            <button type="button" data-topology-view="table" aria-pressed="false">Table</button>
+          </div>
+          <button class="icon-button motion-control" id="motion-toggle" type="button" aria-pressed="false"><span class="motion-glyph" aria-hidden="true">Ⅱ</span><span class="motion-label">Pause motion</span></button>
         </div>
-        <div>
-          <label for="task-payload">Payload (plain text)</label>
-          <textarea id="task-payload" name="task-payload" placeholder="hello from dashboard"></textarea>
-        </div>
-        <div class="task-actions">
-          <button class="btn" id="task-submit" type="submit">Submit Task</button>
-          <span class="hint">POST /api/tasks</span>
-        </div>
-        <div class="submit-result" id="task-result">Awaiting submission.</div>
-      </form>
-    </div>
-  </div>
-
-  <!-- Hash ring -->
-  <div class="card stagger-3">
-    <div class="card-header"><div class="dot"></div>Hash Ring</div>
-    <div class="ring-wrap">
-      <svg id="ring-svg" width="320" height="320" viewBox="0 0 320 320"></svg>
-    </div>
-  </div>
-
-  <!-- Event log -->
-  <div class="card stagger-4">
-    <div class="card-header"><div class="dot"></div>Event Log</div>
-    <div class="events">
-      <div class="event-row" style="font-weight:600;font-size:12px;color:#64748b;border-bottom:1px solid #2d3148;">
-        <div>Timestamp</div><div>Type</div><div>Node</div><div>Details</div>
       </div>
-      <div id="event-list"></div>
-    </div>
+      <div class="ring-wrap" id="topology-ring-view">
+        <svg id="ring-svg" width="760" height="620" viewBox="0 0 760 620" role="img" aria-label="Animated workload movement between active cluster nodes"></svg>
+        <div class="topology-node-ledger" id="topology-node-ledger" aria-label="Exact workload counts by active node"></div>
+        <div class="topology-legend" aria-label="Topology legend">
+          <span class="topology-legend-item"><i class="topology-legend-sample"></i>Workload samples</span>
+          <span class="topology-legend-item"><i class="topology-legend-load"></i>Relative load</span>
+          <span class="topology-legend-note">Exact counts shown at each node</span>
+        </div>
+        <div class="flow-strip"><span class="flow-live">LIVE FLOW</span><span id="flow-status">Workloads are balanced. Transfers will appear here as the ring changes.</span></div>
+      </div>
+      <div class="topology-table-view" id="topology-table-view" hidden>
+        <table aria-label="Current active node workload ownership">
+          <thead><tr><th>Node</th><th>State</th><th>Workloads</th><th>Relative load</th></tr></thead>
+          <tbody id="topology-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <aside class="control-rail" aria-label="Cluster controls and activity">
+      <section class="card workload-panel stagger-2" id="workloads" aria-labelledby="workloads-title">
+        <div class="card-header"><div class="section-mark" aria-hidden="true">03</div><div><h2 id="workloads-title">Batch workload</h2><p>Distribute tasks across the active ring</p></div></div>
+        <form class="task-form" id="task-form">
+          <div>
+            <label for="task-id">Batch name</label>
+            <input id="task-id" name="task-id" placeholder="e.g. demo-run" required />
+          </div>
+          <div class="quantity-control">
+            <div class="quantity-label-row"><label for="task-count">Workload quantity</label><span class="hint">Up to 500</span></div>
+            <div class="quantity-presets" role="group" aria-label="Choose a common workload quantity">
+              <button type="button" data-task-count="10" aria-pressed="true">10</button>
+              <button type="button" data-task-count="50" aria-pressed="false">50</button>
+              <button type="button" data-task-count="100" aria-pressed="false">100</button>
+            </div>
+            <select id="task-count" name="task-count" aria-label="Workload quantity, including larger batch sizes">
+              <option value="1">1 workload</option><option value="10" selected>10 workloads</option><option value="50">50 workloads</option><option value="100">100 workloads</option><option value="250">250 workloads</option><option value="500">500 workloads</option>
+            </select>
+          </div>
+          <div>
+            <label for="task-payload">Workload payload</label>
+            <textarea id="task-payload" name="task-payload" placeholder="hello from dashboard"></textarea>
+          </div>
+          <button class="btn" id="task-submit" type="submit">Submit 10 Workloads</button>
+          <div class="hint form-note">Each task gets a unique numbered ID, for example demo-run-a1b2-001.</div>
+          <div class="batch-progress" id="batch-progress" hidden role="progressbar" aria-label="Batch submission progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="batch-progress-head"><span id="batch-progress-label">Preparing workloads</span><span class="batch-progress-value" id="batch-progress-value">0 / 0 · 0%</span></div>
+            <div class="batch-progress-track"><div class="batch-progress-fill" id="batch-progress-fill"></div></div>
+          </div>
+          <div class="submit-result" id="task-result" aria-live="polite">Awaiting submission.</div>
+        </form>
+      </section>
+
+      <section class="card add-node-panel stagger-2" id="add-node" aria-labelledby="add-node-title">
+        <div class="card-header"><div class="section-mark" aria-hidden="true">04</div><div><h2 id="add-node-title">Add a node</h2><p id="node-count">— / 10 active</p></div></div>
+        <form class="task-form" id="node-form">
+          <label class="sr-only" for="node-name">New node name</label>
+          <div class="node-add-row"><input id="node-name" name="node-name" placeholder="Name your node…" required maxlength="64" autocomplete="off" /><button class="btn" id="node-add" type="submit">Add</button></div>
+          <div class="hint">Spaces are allowed. Up to 10 active nodes.</div>
+          <div class="submit-result" id="node-result" aria-live="polite">No node changes requested.</div>
+        </form>
+      </section>
+      <section class="card activity-panel stagger-4" id="activity" aria-labelledby="activity-title">
+        <div class="card-header"><div class="section-mark" aria-hidden="true">05</div><div><h2 id="activity-title">Recent events</h2><p>Membership and workload activity</p></div><div class="event-toolbar"><span class="event-result-count" id="event-result-count">— events</span><select id="event-filter" class="header-select" aria-label="Filter event log"><option value="all">All activity</option><option value="workloads">Workloads</option><option value="nodes">Node changes</option></select></div></div>
+        <div class="events">
+          <div class="event-row event-columns" aria-hidden="true"><div>Time</div><div>Type</div><div>Node</div><div>Details</div></div>
+          <div id="event-list"></div>
+        </div>
+      </section>
+    </aside>
   </div>
 </main>
 
@@ -314,8 +973,14 @@
 const API = '';
 
 function statusBadge(status) {
-  const cls = status === 'alive' ? 'badge-alive' : status === 'suspected' ? 'badge-suspected' : 'badge-dead';
+	const cls = status === 'alive' ? 'badge-alive' : status === 'suspected' ? 'badge-suspected' : status === 'left' ? 'badge-left' : 'badge-dead';
   return `<span class="badge ${cls}">${status}</span>`;
+}
+
+function escapeHTML(value) {
+  return String(value ?? '').replace(/[&<>"']/g, ch => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+  })[ch]);
 }
 
 function phiBar(phi) {
@@ -327,66 +992,351 @@ function phiBar(phi) {
   </div>`;
 }
 
-function drawRing(nodes) {
-  const svg = document.getElementById('ring-svg');
+let latestClusterNodes = [];
+let latestOwnedTasks = [];
+let previousTaskOwners = {};
+let previousRingPositions = {};
+let currentRingPositions = {};
+let transferQueue = [];
+let activeTransfers = 0;
+let transferPump = null;
+let eventHistoryLoaded = false;
+let refreshPromise = null;
+let motionPaused = false;
+const seenSubmitEvents = new Set();
+const pageOpenedAt = Date.now();
+
+function ensureRingBase(root) {
+  let base = document.getElementById('ring-base');
+  if (base && base.ownerSVGElement === root) return base;
+  root.innerHTML = '';
+  const ns = 'http://www.w3.org/2000/svg';
+  const defs = document.createElementNS(ns, 'defs');
+  const marker = document.createElementNS(ns, 'marker');
+  marker.setAttribute('id', 'ring-arrow');
+  marker.setAttribute('viewBox', '0 0 10 10');
+  marker.setAttribute('refX', '8'); marker.setAttribute('refY', '5');
+  marker.setAttribute('markerWidth', '5'); marker.setAttribute('markerHeight', '5');
+  marker.setAttribute('orient', 'auto-start-reverse');
+  const arrow = document.createElementNS(ns, 'path');
+  arrow.setAttribute('d', 'M 0 0 L 10 5 L 0 10 z');
+  arrow.setAttribute('fill', '#4be7d0');
+  marker.appendChild(arrow); defs.appendChild(marker); root.appendChild(defs);
+  const coreGradient = document.createElementNS(ns, 'radialGradient');
+  coreGradient.setAttribute('id', 'ring-core-gradient');
+  coreGradient.setAttribute('cx', '38%'); coreGradient.setAttribute('cy', '32%');
+  const coreHighlight = document.createElementNS(ns, 'stop');
+  coreHighlight.setAttribute('offset', '0%'); coreHighlight.setAttribute('stop-color', '#184b48');
+  const coreBase = document.createElementNS(ns, 'stop');
+  coreBase.setAttribute('offset', '100%'); coreBase.setAttribute('stop-color', '#10232d');
+  coreGradient.appendChild(coreHighlight); coreGradient.appendChild(coreBase); defs.appendChild(coreGradient);
+  base = document.createElementNS(ns, 'g'); base.setAttribute('id', 'ring-base'); root.appendChild(base);
+  const flows = document.createElementNS(ns, 'g'); flows.setAttribute('id', 'ring-flows'); flows.setAttribute('class', 'ring-flow-layer'); root.appendChild(flows);
+  return base;
+}
+
+function setTopologyView(view) {
+  const showTable = view === 'table';
+  document.getElementById('topology-ring-view').hidden = showTable;
+  document.getElementById('topology-table-view').hidden = !showTable;
+  document.getElementById('motion-toggle').hidden = showTable;
+  document.querySelectorAll('[data-topology-view]').forEach(button => {
+    button.setAttribute('aria-pressed', String(button.dataset.topologyView === view));
+  });
+}
+
+function displayNodeName(nodeId) {
+  const node = latestClusterNodes.find(item => item.node_id === nodeId);
+  return (node && node.display_name) || nodeId;
+}
+
+function startTransfer(transfer) {
+  const root = document.getElementById('ring-svg');
+  ensureRingBase(root);
+  const layer = document.getElementById('ring-flows');
+  const ns = 'http://www.w3.org/2000/svg';
+  const from = transfer.from || currentRingPositions[transfer.fromId] || previousRingPositions[transfer.fromId];
+  const to = transfer.to || currentRingPositions[transfer.toId] || previousRingPositions[transfer.toId];
+  if (!from || !to) return false;
+  const cx = 380, cy = 310;
+  const controlX = cx + (from.x + to.x - 2 * cx) * .16;
+  const controlY = cy + (from.y + to.y - 2 * cy) * .16;
+  const pathData = `M ${from.x} ${from.y} Q ${controlX} ${controlY} ${to.x} ${to.y}`;
+  const flight = document.createElementNS(ns, 'g');
+  flight.setAttribute('class', 'workload-flight');
+  const trail = document.createElementNS(ns, 'path');
+  trail.setAttribute('d', pathData); trail.setAttribute('class', 'flow-trail');
+  const title = document.createElementNS(ns, 'title');
+  title.textContent = `${transfer.taskId}: ${displayNodeName(transfer.fromId)} → ${displayNodeName(transfer.toId)}`;
+  trail.appendChild(title); flight.appendChild(trail);
+  const dot = document.createElementNS(ns, 'circle');
+  dot.setAttribute('cx', from.x); dot.setAttribute('cy', from.y); dot.setAttribute('r', '5'); dot.setAttribute('class', 'flow-dot');
+  const motion = document.createElementNS(ns, 'animateMotion');
+  motion.setAttribute('path', pathData); motion.setAttribute('dur', '2.1s'); motion.setAttribute('fill', 'freeze');
+  dot.appendChild(motion); flight.appendChild(dot);
+  const label = document.createElementNS(ns, 'text');
+  label.setAttribute('x', controlX); label.setAttribute('y', controlY - 9); label.setAttribute('text-anchor', 'middle'); label.setAttribute('class', 'flow-label');
+  label.textContent = `${displayNodeName(transfer.fromId)} → ${displayNodeName(transfer.toId)}`;
+  flight.appendChild(label); layer.appendChild(flight);
+  activeTransfers++;
+  document.getElementById('flow-status').textContent = `${transfer.taskId} · ${displayNodeName(transfer.fromId)} → ${displayNodeName(transfer.toId)} · ${transferQueue.length + activeTransfers} moving`;
+  window.setTimeout(() => {
+    flight.remove(); activeTransfers = Math.max(0, activeTransfers - 1);
+    if (transferQueue.length === 0 && activeTransfers === 0) {
+      document.getElementById('flow-status').textContent = 'Workloads balanced across the active nodes.';
+    }
+  }, 2350);
+  return true;
+}
+
+function enqueueTransfer(taskId, fromId, toId, from, to) {
+  if (fromId === toId) return;
+  transferQueue.push({
+    taskId,
+    fromId,
+    toId,
+    from: from ? { ...from } : null,
+    to: to ? { ...to } : null,
+  });
+  document.getElementById('flow-status').textContent = `${transferQueue.length + activeTransfers} workload${transferQueue.length + activeTransfers === 1 ? '' : 's'} moving through the ring…`;
+  if (transferPump !== null) return;
+  transferPump = window.setInterval(() => {
+    if (transferQueue.length > 0 && activeTransfers < 8) {
+      if (startTransfer(transferQueue[0])) transferQueue.shift();
+    }
+    if (transferQueue.length === 0 && activeTransfers === 0) {
+      window.clearInterval(transferPump);
+      transferPump = null;
+    }
+  }, 220);
+}
+
+function recordSubmitFlow(event) {
+  const key = `${event.timestamp}|${event.node_id}|${event.details}`;
+  if (seenSubmitEvents.has(key)) return;
+  seenSubmitEvents.add(key);
+  const details = String(event.details || '');
+  const separator = ' assigned to ';
+  const splitAt = details.lastIndexOf(separator);
+  if (!details.startsWith('task ') || splitAt < 5) return;
+  const taskId = details.slice(5, splitAt);
+  const ownerId = details.slice(splitAt + separator.length).trim();
+  enqueueTransfer(
+    taskId,
+    event.node_id,
+    ownerId,
+    currentRingPositions[event.node_id] || previousRingPositions[event.node_id],
+    currentRingPositions[ownerId] || previousRingPositions[ownerId],
+  );
+}
+
+function drawRing(nodes, tasks = []) {
+  const root = document.getElementById('ring-svg');
+  const svg = ensureRingBase(root);
+  const ns = 'http://www.w3.org/2000/svg';
   svg.innerHTML = '';
-  const cx = 160, cy = 160, r = 120;
+  const cx = 380, cy = 310, radius = 220;
+  const activeNodes = (nodes || []).filter(n => n.status === 'alive').sort((a, b) => a.node_id.localeCompare(b.node_id, undefined, { numeric: true }));
+  const activeIDs = new Set(activeNodes.map(n => n.node_id));
+  const activeTasks = (tasks || []).filter(t => activeIDs.has(t.owner_node_id));
+  const positions = {};
+  const taskCounts = {};
+  const observedTaskCounts = {};
+  const currentOwners = {};
+  activeNodes.forEach(node => {
+    const reportedCount = Number(node.task_count);
+    taskCounts[node.node_id] = Number.isFinite(reportedCount) ? Math.max(0, reportedCount) : 0;
+  });
+  activeTasks.forEach(task => {
+    observedTaskCounts[task.owner_node_id] = (observedTaskCounts[task.owner_node_id] || 0) + 1;
+    currentOwners[task.task_id] = task.owner_node_id;
+  });
+  activeNodes.forEach(node => {
+    taskCounts[node.node_id] = Math.max(taskCounts[node.node_id] || 0, observedTaskCounts[node.node_id] || 0);
+  });
+  const maxNodeLoad = Math.max(0, ...Object.values(taskCounts));
+  const totalWorkloads = Object.values(taskCounts).reduce((sum, count) => sum + count, 0);
+  root.setAttribute('aria-label', `Live topology with ${activeNodes.length} active nodes and ${totalWorkloads.toLocaleString()} workloads. Animated task samples show ownership changes.`);
 
-  // Ring circle
-  const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-  circle.setAttribute('cx', cx); circle.setAttribute('cy', cy);
-  circle.setAttribute('r', r); circle.setAttribute('fill', 'none');
-  circle.setAttribute('stroke', '#2d3148'); circle.setAttribute('stroke-width', '1.5');
-  svg.appendChild(circle);
+  const topologyTableBody = document.getElementById('topology-table-body');
+  if (topologyTableBody) {
+    topologyTableBody.innerHTML = activeNodes.length === 0
+      ? '<tr><td colspan="4" class="topology-table-empty">No active nodes are currently in the ring.</td></tr>'
+      : activeNodes.map(node => {
+        const name = node.display_name || node.node_id;
+        const count = taskCounts[node.node_id] || 0;
+        const relativeLoad = maxNodeLoad ? Math.round((count / maxNodeLoad) * 100) : 0;
+        return `<tr>
+          <td><div class="topology-table-node"><strong>${escapeHTML(name)}</strong><small>${escapeHTML(node.node_id)}</small></div></td>
+          <td>${statusBadge(node.status)}</td>
+          <td class="topology-table-count">${count.toLocaleString()}</td>
+          <td><div class="topology-table-load"><div class="topology-table-track" aria-hidden="true"><span style="width:${relativeLoad}%"></span></div><span class="topology-table-percent">${relativeLoad}%</span></div></td>
+        </tr>`;
+      }).join('');
+  }
 
-  if (!nodes || nodes.length === 0) return;
+  const orbit = document.createElementNS(ns, 'circle');
+  orbit.setAttribute('cx', cx); orbit.setAttribute('cy', cy);
+  orbit.setAttribute('r', radius); orbit.setAttribute('fill', 'none');
+  orbit.setAttribute('stroke', '#26374b'); orbit.setAttribute('stroke-width', '1.5');
+  svg.appendChild(orbit);
+  const orbitDots = document.createElementNS(ns, 'circle');
+  orbitDots.setAttribute('cx', cx); orbitDots.setAttribute('cy', cy);
+  orbitDots.setAttribute('r', radius); orbitDots.setAttribute('fill', 'none');
+  orbitDots.setAttribute('stroke', '#2dd4bf'); orbitDots.setAttribute('stroke-opacity', '0.22');
+  orbitDots.setAttribute('stroke-width', '2'); orbitDots.setAttribute('stroke-dasharray', '1 12');
+  orbitDots.setAttribute('class', 'ring-orbit');
+  svg.appendChild(orbitDots);
 
-  const colors = { alive: '#4ade80', suspected: '#fb923c', dead: '#f87171' };
-  nodes.forEach((n, i) => {
-    const angle = (i / nodes.length) * 2 * Math.PI - Math.PI / 2;
-    const x = cx + r * Math.cos(angle);
-    const y = cy + r * Math.sin(angle);
-    const color = colors[n.status] || '#64748b';
-
-    // Node dot
-    const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-    dot.setAttribute('cx', x); dot.setAttribute('cy', y);
-    dot.setAttribute('r', 10); dot.setAttribute('fill', color);
-    dot.setAttribute('fill-opacity', '0.15');
-    dot.setAttribute('stroke', color); dot.setAttribute('stroke-width', '2');
-    svg.appendChild(dot);
-
-    // Label
-    const lx = cx + (r + 24) * Math.cos(angle);
-    const ly = cy + (r + 24) * Math.sin(angle);
-    const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-    label.setAttribute('x', lx); label.setAttribute('y', ly);
-    label.setAttribute('text-anchor', 'middle');
-    label.setAttribute('dominant-baseline', 'central');
-    label.setAttribute('fill', color);
-    label.setAttribute('font-size', '11');
-    label.setAttribute('font-weight', '600');
-    label.textContent = n.node_id;
-    svg.appendChild(label);
-
-    // Line from center
-    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-    line.setAttribute('x1', cx); line.setAttribute('y1', cy);
-    line.setAttribute('x2', x); line.setAttribute('y2', y);
-    line.setAttribute('stroke', color); line.setAttribute('stroke-opacity', '0.15');
-    line.setAttribute('stroke-width', '1');
-    svg.insertBefore(line, dot);
+  activeNodes.forEach((node, index) => {
+    // Build positions from the active-node order so missing/default API ring
+    // positions can never stack every node on top of one another.
+    const angle = (index / Math.max(activeNodes.length, 1)) * 2 * Math.PI - Math.PI / 2;
+    positions[node.node_id] = { x: cx + radius * Math.cos(angle), y: cy + radius * Math.sin(angle) };
   });
 
-  // Center label
-  const center = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-  center.setAttribute('x', cx); center.setAttribute('y', cy);
-  center.setAttribute('text-anchor', 'middle');
-  center.setAttribute('dominant-baseline', 'central');
-  center.setAttribute('fill', '#64748b');
-  center.setAttribute('font-size', '12');
-  center.textContent = `${nodes.length} node${nodes.length !== 1 ? 's' : ''}`;
-  svg.appendChild(center);
+  activeTasks.forEach(task => {
+    const previousOwner = previousTaskOwners[task.task_id];
+    const from = previousRingPositions[previousOwner];
+    const to = positions[task.owner_node_id];
+    if (!previousOwner || previousOwner === task.owner_node_id || !from || !to) return;
+    enqueueTransfer(task.task_id, previousOwner, task.owner_node_id, from, to);
+  });
+
+  if (activeNodes.length === 0) {
+    const empty = document.createElementNS(ns, 'text');
+    empty.setAttribute('x', cx); empty.setAttribute('y', cy);
+    empty.setAttribute('text-anchor', 'middle'); empty.setAttribute('fill', '#94a3b8');
+    empty.textContent = 'No active nodes';
+    svg.appendChild(empty);
+  }
+
+  const nodeLedger = document.getElementById('topology-node-ledger');
+  if (nodeLedger) {
+    nodeLedger.innerHTML = activeNodes.map(node => {
+      const nodeName = node.display_name || node.node_id;
+      const count = taskCounts[node.node_id] || 0;
+      const relativeLoad = maxNodeLoad ? Math.round((count / maxNodeLoad) * 100) : 0;
+      return `<div class="topology-node-ledger-item" title="${escapeHTML(nodeName)} (${escapeHTML(node.node_id)})">
+        <div class="topology-node-ledger-head"><span class="topology-node-ledger-name">${escapeHTML(nodeName)}</span><strong class="topology-node-ledger-count">${count.toLocaleString()} tasks</strong></div>
+        <div class="topology-node-ledger-meter" aria-hidden="true"><span style="width:${relativeLoad}%"></span></div>
+      </div>`;
+    }).join('');
+  }
+
+  activeNodes.forEach((node, index) => {
+    const angle = (index / Math.max(activeNodes.length, 1)) * 2 * Math.PI - Math.PI / 2;
+    const point = positions[node.node_id];
+    const color = '#51d9bd';
+    const count = taskCounts[node.node_id] || 0;
+    const loadRatio = maxNodeLoad ? count / maxNodeLoad : 0;
+    const loadColor = count === 0 ? '#46516b' : loadRatio >= 0.7 ? '#43e2c4' : loadRatio >= 0.35 ? '#9b8cff' : '#7ea8ff';
+    const spoke = document.createElementNS(ns, 'line');
+    spoke.setAttribute('x1', cx); spoke.setAttribute('y1', cy);
+    spoke.setAttribute('x2', point.x); spoke.setAttribute('y2', point.y);
+    spoke.setAttribute('stroke', color); spoke.setAttribute('stroke-opacity', '0.12');
+    svg.appendChild(spoke);
+
+    const loadTrack = document.createElementNS(ns, 'circle');
+    loadTrack.setAttribute('cx', point.x); loadTrack.setAttribute('cy', point.y);
+    loadTrack.setAttribute('r', '23'); loadTrack.setAttribute('class', 'ring-load-track');
+    svg.appendChild(loadTrack);
+    if (count > 0) {
+      const loadProgress = document.createElementNS(ns, 'circle');
+      const circumference = 2 * Math.PI * 23;
+      loadProgress.setAttribute('cx', point.x); loadProgress.setAttribute('cy', point.y);
+      loadProgress.setAttribute('r', '23'); loadProgress.setAttribute('class', 'ring-load-progress');
+      loadProgress.setAttribute('stroke', loadColor);
+      loadProgress.setAttribute('stroke-dasharray', `${(circumference * loadRatio).toFixed(1)} ${circumference.toFixed(1)}`);
+      loadProgress.setAttribute('stroke-dashoffset', (circumference * 0.25).toFixed(1));
+      loadProgress.style.color = loadColor;
+      const loadTitle = document.createElementNS(ns, 'title');
+      loadTitle.textContent = `${node.display_name || node.node_id}: ${count} workloads · ${Math.round(loadRatio * 100)}% of busiest active node`;
+      loadProgress.appendChild(loadTitle);
+      svg.appendChild(loadProgress);
+    }
+
+    const halo = document.createElementNS(ns, 'circle');
+    halo.setAttribute('cx', point.x); halo.setAttribute('cy', point.y);
+    halo.setAttribute('r', '15'); halo.setAttribute('fill', color);
+    halo.setAttribute('class', 'ring-node-halo');
+    svg.appendChild(halo);
+    const dot = document.createElementNS(ns, 'circle');
+    dot.setAttribute('cx', point.x); dot.setAttribute('cy', point.y);
+    dot.setAttribute('r', '8'); dot.setAttribute('fill', '#10251d');
+    dot.setAttribute('stroke', color); dot.setAttribute('stroke-width', '2.5');
+    svg.appendChild(dot);
+
+    const label = document.createElementNS(ns, 'text');
+    label.setAttribute('class', 'ring-node-label');
+    label.setAttribute('x', cx + (radius + 49) * Math.cos(angle));
+    label.setAttribute('y', cy + (radius + 49) * Math.sin(angle));
+    label.setAttribute('text-anchor', 'middle'); label.setAttribute('dominant-baseline', 'central');
+    label.setAttribute('fill', '#d8dcf4'); label.setAttribute('font-size', '13');
+    label.setAttribute('font-weight', '600');
+    const nodeName = node.display_name || node.node_id;
+    label.textContent = `${nodeName.length > 16 ? `${nodeName.slice(0, 14)}…` : nodeName} · ${count.toLocaleString()}`;
+    const nodeTitle = document.createElementNS(ns, 'title');
+    nodeTitle.textContent = `${nodeName} (${node.node_id}) · ${count} workloads`;
+    label.appendChild(nodeTitle);
+    svg.appendChild(label);
+  });
+
+  activeNodes.forEach(node => {
+    const ownedTasks = activeTasks.filter(task => task.owner_node_id === node.node_id);
+    const point = positions[node.node_id];
+    if (!point || ownedTasks.length === 0) return;
+
+    // Give every loaded node a visible cluster, while sampling large queues so
+    // the SVG stays responsive even when hundreds of workloads are assigned.
+    const markerCount = Math.min(34, ownedTasks.length, Math.max(1, Math.ceil(Math.sqrt(ownedTasks.length) * 2.2)));
+    for (let slot = 0; slot < markerCount; slot++) {
+      const sampleIndex = Math.min(ownedTasks.length - 1, Math.floor((slot + 0.5) * ownedTasks.length / markerCount));
+      const task = ownedTasks[sampleIndex];
+      const angle = slot * 2.399 + 0.35;
+      const distance = 29 + Math.floor(slot / 12) * 4;
+      const token = document.createElementNS(ns, 'circle');
+      token.setAttribute('cx', point.x + Math.cos(angle) * distance);
+      token.setAttribute('cy', point.y + Math.sin(angle) * distance);
+      token.setAttribute('r', '3.2'); token.setAttribute('fill', '#67f3d1');
+      token.setAttribute('class', 'ring-task');
+      const title = document.createElementNS(ns, 'title');
+      title.textContent = `${task.task_id} → ${node.display_name || node.node_id} (${ownedTasks.length} total workloads)`;
+      token.appendChild(title);
+      svg.appendChild(token);
+    }
+  });
+
+  const centerHalo = document.createElementNS(ns, 'circle');
+  centerHalo.setAttribute('cx', cx); centerHalo.setAttribute('cy', cy);
+  centerHalo.setAttribute('r', '72'); centerHalo.setAttribute('class', 'ring-total-halo');
+  svg.appendChild(centerHalo);
+  const centerCore = document.createElementNS(ns, 'circle');
+  centerCore.setAttribute('cx', cx); centerCore.setAttribute('cy', cy);
+  centerCore.setAttribute('r', '62'); centerCore.setAttribute('class', 'ring-total-core');
+  centerCore.setAttribute('fill', 'url(#ring-core-gradient)');
+  svg.appendChild(centerCore);
+  const centerLabel = document.createElementNS(ns, 'text');
+  centerLabel.setAttribute('x', cx); centerLabel.setAttribute('y', cy - 18);
+  centerLabel.setAttribute('text-anchor', 'middle'); centerLabel.setAttribute('class', 'ring-total-label');
+  centerLabel.textContent = 'Total';
+  svg.appendChild(centerLabel);
+  const centerTotalValue = document.createElementNS(ns, 'text');
+  centerTotalValue.setAttribute('x', cx); centerTotalValue.setAttribute('y', cy + 10);
+  centerTotalValue.setAttribute('text-anchor', 'middle'); centerTotalValue.setAttribute('class', 'ring-total-value');
+  centerTotalValue.textContent = totalWorkloads.toLocaleString();
+  svg.appendChild(centerTotalValue);
+  const centerUnit = document.createElementNS(ns, 'text');
+  centerUnit.setAttribute('x', cx); centerUnit.setAttribute('y', cy + 34);
+  centerUnit.setAttribute('text-anchor', 'middle'); centerUnit.setAttribute('class', 'ring-total-caption');
+  centerUnit.textContent = 'Workloads';
+  svg.appendChild(centerUnit);
+
+  // Keep the last position of a removed node briefly so a task can animate
+  // from that position when its new owner appears on the next refresh.
+  previousTaskOwners = { ...previousTaskOwners, ...currentOwners };
+  previousRingPositions = { ...previousRingPositions, ...positions };
+  currentRingPositions = positions;
 }
 
 function formatTime(ts) {
@@ -404,39 +1354,121 @@ function eventTypeClass(type) {
     NODE_RECOVERED: 'type-NODE_RECOVERED',
     TASK_SUBMIT: 'type-TASK_SUBMIT',
     TASK_REASSIGN: 'type-TASK_REASSIGN',
+    TASK_REASSIGN_SUMMARY: 'type-TASK_REASSIGN_SUMMARY',
   };
   return map[type] || 'type-default';
+}
+
+function setConnectionStatus(connected) {
+  const pill = document.getElementById('connection-status');
+  pill.classList.toggle('offline', !connected);
+  document.getElementById('connection-label').textContent = connected ? 'Live cluster' : 'API offline';
+}
+
+function applyNodeFilters() {
+  const search = document.getElementById('node-search').value.trim().toLocaleLowerCase();
+  const statusFilter = document.getElementById('node-status-filter').value;
+  const rows = [...document.querySelectorAll('#node-tbody tr')];
+  let visible = 0;
+  rows.forEach(row => {
+    const matchesSearch = !search || row.dataset.nodeSearch.includes(search);
+    const status = row.dataset.nodeStatus;
+    const matchesStatus = statusFilter === 'all'
+      || (statusFilter === 'alive' && status === 'alive')
+      || (statusFilter === 'inactive' && status !== 'alive');
+    row.hidden = !(matchesSearch && matchesStatus);
+    if (!row.hidden) visible++;
+  });
+  document.getElementById('node-result-count').textContent = `${visible} of ${rows.length} nodes`;
+  document.getElementById('node-filter-empty').hidden = visible !== 0;
+}
+
+function applyEventFilter() {
+  const filter = document.getElementById('event-filter').value;
+  const rows = [...document.querySelectorAll('#event-list .event-row')];
+  let visible = 0;
+  rows.forEach(row => {
+    const isWorkload = row.dataset.eventType.startsWith('TASK_');
+    const matches = filter === 'all' || (filter === 'workloads' && isWorkload) || (filter === 'nodes' && !isWorkload);
+    row.hidden = !matches;
+    if (matches) visible++;
+  });
+  document.getElementById('event-result-count').textContent = `${visible} of ${rows.length} events`;
 }
 
 async function fetchCluster() {
   try {
     const res = await fetch(`${API}/api/cluster`);
+    if (!res.ok) throw new Error(`cluster API returned ${res.status}`);
     const data = await res.json();
+    setConnectionStatus(true);
     document.getElementById('self-id').textContent = data.self_id || '—';
 
     const tbody = document.getElementById('node-tbody');
     tbody.innerHTML = '';
-    let alive = 0, tasks = 0;
-    (data.nodes || []).forEach(n => {
-      if (n.status === 'alive') alive++;
-      tasks += n.task_count || 0;
+    const nodes = data.nodes || [];
+    const alive = nodes.filter(n => n.status === 'alive').length;
+    let tasks = 0;
+    nodes.forEach(n => {
+      const workloadCount = Math.max(0, Number(n.task_count) || 0);
+      const displayName = n.display_name || n.node_id;
+      const nodeIDCaption = displayName === n.node_id ? '' : `<div class="node-id-caption">${escapeHTML(n.node_id)}</div>`;
+      tasks += workloadCount;
       const tr = document.createElement('tr');
+      tr.dataset.nodeStatus = n.status;
+      tr.dataset.nodeSearch = `${displayName} ${n.node_id}`.toLocaleLowerCase();
       tr.innerHTML = `
-        <td style="font-family:monospace;color:#7c9ef8;">${n.node_id}</td>
-        <td style="color:#64748b;font-size:13px;">${n.address}</td>
-        <td>${statusBadge(n.status)}</td>
-        <td>${phiBar(n.phi_value || 0)}</td>
-        <td style="color:#94a3b8;">${n.task_count || 0}</td>
+        <td class="node-cell"><div class="node-name">${escapeHTML(displayName)}</div>${nodeIDCaption}<div class="node-meta">${statusBadge(n.status)}</div></td>
+        <td class="load-cell"><div class="load-count">${workloadCount.toLocaleString()} tasks</div>${phiBar(n.phi_value || 0)}</td>
+        <td class="action-cell"></td>
       `;
+      const actionCell = tr.lastElementChild;
+      if (n.status === 'alive') {
+        const actions = document.createElement('div');
+        actions.style.display = 'flex';
+        actions.style.gap = '6px';
+        actionCell.appendChild(actions);
+        const removeButton = document.createElement('button');
+        removeButton.type = 'button';
+        removeButton.className = 'btn-remove';
+        removeButton.dataset.removeNode = n.node_id;
+        removeButton.textContent = 'Remove';
+        removeButton.disabled = alive <= 3;
+        removeButton.title = alive <= 3 ? 'At least 3 active nodes must remain' : 'Remove node from cluster membership';
+        actions.appendChild(removeButton);
+        const syncButton = document.createElement('button');
+        syncButton.type = 'button';
+        syncButton.className = 'btn-rejoin';
+        syncButton.dataset.rejoinNode = n.node_id;
+        syncButton.textContent = 'Sync';
+        syncButton.title = 'Restore this node’s workloads from cluster replicas';
+        actions.appendChild(syncButton);
+      } else if (['left', 'dead', 'suspected'].includes(n.status)) {
+        const rejoinButton = document.createElement('button');
+        rejoinButton.type = 'button';
+        rejoinButton.className = 'btn-rejoin';
+        rejoinButton.dataset.rejoinNode = n.node_id;
+        rejoinButton.textContent = 'Rejoin';
+        rejoinButton.title = 'Start the node if needed, then rejoin it to the task ring';
+        actionCell.appendChild(rejoinButton);
+      } else {
+        actionCell.textContent = n.is_self ? (n.status === 'left' ? 'Dashboard only' : 'This node') : '—';
+        actionCell.className = 'hint';
+      }
       tbody.appendChild(tr);
     });
 
-    drawRing(data.nodes || []);
-    document.getElementById('sb-nodes').textContent = (data.nodes || []).length;
+    latestClusterNodes = nodes;
+    drawRing(latestClusterNodes, latestOwnedTasks);
+    applyNodeFilters();
+    document.getElementById('node-count').textContent = `${alive} / 10 active`;
+    document.getElementById('node-add').disabled = alive >= 10;
+    document.getElementById('sb-nodes').textContent = nodes.length;
     document.getElementById('sb-alive').textContent = alive;
-    document.getElementById('sb-tasks').textContent = tasks;
+    document.getElementById('sb-tasks').textContent = tasks.toLocaleString();
     document.getElementById('last-updated').textContent = new Date().toLocaleTimeString();
   } catch(e) {
+    setConnectionStatus(false);
     console.error('cluster fetch failed', e);
   }
 }
@@ -444,32 +1476,71 @@ async function fetchCluster() {
 async function fetchEvents() {
   try {
     const res = await fetch(`${API}/api/events`);
+    if (!res.ok) throw new Error(`events API returned ${res.status}`);
     const events = await res.json();
+    if (!eventHistoryLoaded) {
+      (events || []).filter(e => e.type === 'TASK_SUBMIT').forEach(event => {
+        const eventAt = new Date(event.timestamp).getTime();
+        if (Number.isFinite(eventAt) && eventAt >= pageOpenedAt) recordSubmitFlow(event);
+        else seenSubmitEvents.add(`${event.timestamp}|${event.node_id}|${event.details}`);
+      });
+      eventHistoryLoaded = true;
+    } else {
+      (events || []).slice().reverse().forEach(event => {
+        if (event.type === 'TASK_SUBMIT') recordSubmitFlow(event);
+      });
+    }
     const list = document.getElementById('event-list');
     list.innerHTML = '';
     if (!events || events.length === 0) {
       list.innerHTML = '<div class="empty">No events yet</div>';
+      applyEventFilter();
       return;
     }
     events.forEach(e => {
       const row = document.createElement('div');
       row.className = 'event-row';
+      row.dataset.eventType = String(e.type || '').toUpperCase();
       row.innerHTML = `
         <div class="event-time">${formatTime(e.timestamp)}</div>
-        <div><span class="event-type ${eventTypeClass(e.type)}">${e.type}</span></div>
-        <div class="event-node">${e.node_id}</div>
-        <div class="event-details">${e.details}</div>
+        <div><span class="event-type ${eventTypeClass(e.type)}">${escapeHTML(e.type)}</span></div>
+        <div class="event-node">${escapeHTML(displayNodeName(e.node_id))}</div>
+        <div class="event-details">${escapeHTML(e.details)}</div>
       `;
       list.appendChild(row);
     });
+    applyEventFilter();
   } catch(e) {
     console.error('events fetch failed', e);
   }
 }
 
-function refresh() {
-  fetchCluster();
-  fetchEvents();
+async function fetchTaskOwnership() {
+  try {
+    const res = await fetch(`${API}/api/tasks`);
+    if (!res.ok) return;
+    const data = await res.json();
+    latestOwnedTasks = data.tasks || [];
+    drawRing(latestClusterNodes, latestOwnedTasks);
+  } catch (e) {
+    console.error('task ownership fetch failed', e);
+  }
+}
+
+function refresh(manual = false) {
+  if (refreshPromise) return refreshPromise;
+  const button = document.getElementById('refresh-button');
+  if (manual) {
+    button.classList.add('is-loading');
+    button.disabled = true;
+  }
+  refreshPromise = Promise.allSettled([fetchCluster(), fetchEvents(), fetchTaskOwnership()])
+    .finally(() => {
+      button.classList.remove('is-loading');
+      button.disabled = false;
+      refreshPromise = null;
+    });
+  return refreshPromise;
 }
 
 function setResult(message, ok) {
@@ -477,6 +1548,26 @@ function setResult(message, ok) {
   el.innerHTML = ok
     ? `<span class="ok">${message}</span>`
     : `<span class="err">${message}</span>`;
+}
+
+function updateBatchProgress(completed, total, label) {
+  const progress = document.getElementById('batch-progress');
+  const percent = total ? Math.round(completed / total * 100) : 0;
+  progress.hidden = false;
+  progress.setAttribute('aria-valuenow', String(percent));
+  document.getElementById('batch-progress-label').textContent = label;
+  document.getElementById('batch-progress-value').textContent = `${completed} / ${total} · ${percent}%`;
+  document.getElementById('batch-progress-fill').style.width = `${percent}%`;
+}
+
+function syncTaskQuantityControls() {
+  const select = document.getElementById('task-count');
+  const count = Number(select.value) || 1;
+  document.querySelectorAll('[data-task-count]').forEach(button => {
+    button.setAttribute('aria-pressed', String(Number(button.dataset.taskCount) === count));
+  });
+  const submitButton = document.getElementById('task-submit');
+  if (!submitButton.disabled) submitButton.textContent = `Submit ${count} Workload${count === 1 ? '' : 's'}`;
 }
 
 async function postTask(taskId, payload) {
@@ -494,55 +1585,219 @@ async function postTask(taskId, payload) {
 async function submitTask(e) {
   e.preventDefault();
   const submitBtn = document.getElementById('task-submit');
-  const taskId = document.getElementById('task-id').value.trim();
+  const taskPrefix = document.getElementById('task-id').value.trim();
   const payload = document.getElementById('task-payload').value.trim();
-  if (!taskId) {
-    setResult('Task ID is required.', false);
+  const taskCount = Math.max(1, Math.min(500, Math.floor(Number(document.getElementById('task-count').value) || 1)));
+  if (!taskPrefix) {
+    setResult('Workload ID or batch prefix is required.', false);
     return;
   }
 
   submitBtn.disabled = true;
-  setResult('Submitting task...', true);
+  submitBtn.textContent = `Submitting 0/${taskCount}…`;
+  setResult(`Preparing ${taskCount} workload${taskCount === 1 ? '' : 's'}…`, true);
+  updateBatchProgress(0, taskCount, 'Preparing workload batch');
   try {
-    const baseId = taskId;
-    const maxRetries = 12;
-    let attemptId = baseId;
-    for (let i = 0; i <= maxRetries; i++) {
-      if (i > 0) {
-        setResult(`Owner mismatch, retrying with ${attemptId}...`, true);
-      }
-      const result = await postTask(attemptId, payload);
-      if (result.ok) {
-        const data = result.data;
-        setResult(
-          `Task <strong>${data.task_id}</strong> assigned to <strong>${data.owner_node_id}</strong>. Lease: ${data.lease_expires_unix_ms}`,
-          true,
-        );
-        document.getElementById('task-id').value = '';
-        document.getElementById('task-payload').value = '';
-        refresh();
-        return;
-      }
+    const batchTag = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+    const digits = Math.max(3, String(taskCount).length);
+    const taskIDs = Array.from({ length: taskCount }, (_, index) => taskCount === 1
+      ? taskPrefix
+      : `${taskPrefix}-${batchTag}-${String(index + 1).padStart(digits, '0')}`);
+    const results = new Array(taskCount);
+    const failures = [];
+    let nextIndex = 0;
+    let completed = 0;
 
-      if (result.errorText && result.errorText.includes('submit failed: node-') && i < maxRetries) {
-        const rand = Math.random().toString(36).slice(2, 6);
-        attemptId = `${baseId}-${rand}`;
-        continue;
-      }
+    async function submitWorker() {
+      while (nextIndex < taskIDs.length) {
+        const index = nextIndex++;
+        const originalID = taskIDs[index];
+        let attemptID = originalID;
+        let result;
+        for (let retry = 0; retry <= 12; retry++) {
+          try {
+            result = await postTask(attemptID, payload);
+          } catch (error) {
+            result = { ok: false, errorText: String(error) };
+          }
+          if (result.ok || !result.errorText?.includes('submit failed: node-') || retry === 12) break;
+          attemptID = `${originalID}-${Math.random().toString(36).slice(2, 6)}`;
+        }
 
-      setResult(`Submit failed: ${result.errorText || 'unknown error'}`, false);
-      return;
+        if (result?.ok) {
+          results[index] = result.data;
+        } else {
+          failures.push({ taskID: originalID, error: result?.errorText || 'unknown error' });
+        }
+        completed++;
+        submitBtn.textContent = `Submitting ${completed}/${taskCount}…`;
+        setResult(`Submitting workloads… ${completed}/${taskCount} complete`, true);
+        updateBatchProgress(completed, taskCount, `Submitting workload batch · ${failures.length} failed`);
+      }
+    }
+
+    // A small concurrency limit keeps the browser responsive while allowing
+    // large batches to finish far faster than one request at a time.
+    await Promise.all(Array.from({ length: Math.min(8, taskCount) }, () => submitWorker()));
+
+    const successful = results.filter(Boolean);
+    const ownerCounts = successful.reduce((counts, task) => {
+      counts[task.owner_node_id] = (counts[task.owner_node_id] || 0) + 1;
+      return counts;
+    }, {});
+    const ownerSummary = Object.entries(ownerCounts)
+      .sort((a, b) => a[0].localeCompare(b[0]))
+      .map(([ownerID, count]) => `<strong>${escapeHTML(displayNodeName(ownerID))}</strong> ${count}`)
+      .join(' · ');
+    let summary = `Submitted <strong>${successful.length}/${taskCount}</strong> workloads.`;
+    if (ownerSummary) summary += `<br>Distribution: ${ownerSummary}`;
+    if (failures.length) {
+      const examples = failures.slice(0, 3).map(failure =>
+        `${escapeHTML(failure.taskID)} (${escapeHTML(failure.error.slice(0, 120))})`).join('<br>');
+      summary += `<br>Failed ${failures.length}: ${examples}`;
+    }
+    updateBatchProgress(taskCount, taskCount, failures.length ? `Finished with ${failures.length} error${failures.length === 1 ? '' : 's'}` : 'Submission complete');
+    setResult(summary, failures.length === 0);
+    if (successful.length > 0) {
+      refresh();
+    }
+    if (successful.length === taskCount) {
+      document.getElementById('task-id').value = '';
+      document.getElementById('task-payload').value = '';
     }
   } catch (err) {
-    setResult(`Submit failed: ${err}`, false);
+    setResult(`Submit failed: ${escapeHTML(err)}`, false);
   } finally {
     submitBtn.disabled = false;
+    syncTaskQuantityControls();
   }
 }
 
+function setNodeResult(message, ok) {
+  const el = document.getElementById('node-result');
+  el.textContent = message;
+  el.classList.toggle('ok', ok);
+  el.classList.toggle('err', !ok);
+}
+
+async function addNode(e) {
+  e.preventDefault();
+  const button = document.getElementById('node-add');
+  const displayName = document.getElementById('node-name').value.trim();
+  button.disabled = true;
+  setNodeResult('Finding the next ready worker and joining it…', true);
+  try {
+    const res = await fetch(`${API}/api/nodes`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ display_name: displayName }),
+    });
+    if (!res.ok) {
+      setNodeResult(`Add failed: ${await res.text()}`, false);
+      return;
+    }
+    const data = await res.json();
+    setNodeResult(`${data.display_name || displayName} added as ${data.node_id}. Workloads are moving to the updated ring.`, true);
+    document.getElementById('node-form').reset();
+    refresh();
+  } catch (err) {
+    setNodeResult(`Add failed: ${err}`, false);
+  } finally {
+    button.disabled = false;
+  }
+}
+
+async function rejoinNode(nodeId) {
+  setNodeResult(`Restoring ${displayNodeName(nodeId)} from the cluster…`, true);
+  try {
+    const res = await fetch(`${API}/api/nodes`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ node_id: nodeId, force: true }),
+    });
+    if (!res.ok) {
+      setNodeResult(`Rejoin failed: ${await res.text()}`, false);
+      return;
+    }
+    const data = await res.json();
+    setNodeResult(`${displayNodeName(data.node_id)} is syncing. Its workloads will be restored or rebalanced across the active ring.`, true);
+    refresh();
+  } catch (err) {
+    setNodeResult(`Rejoin failed: ${err}`, false);
+  }
+}
+
+async function removeNode(nodeId) {
+  const label = displayNodeName(nodeId);
+  const detail = nodeId === document.getElementById('self-id').textContent
+    ? 'The dashboard will stay available on this node.'
+    : 'Its container will keep running.';
+  if (!window.confirm(`Remove ${label} from cluster membership? ${detail}`)) return;
+  setNodeResult(`Moving ${label} out of the active ring…`, true);
+  try {
+    const res = await fetch(`${API}/api/nodes/${encodeURIComponent(nodeId)}`, { method: 'DELETE' });
+    if (!res.ok) {
+      setNodeResult(`Remove failed: ${await res.text()}`, false);
+      return;
+    }
+    const data = await res.json();
+    setNodeResult(`${data.node_id} leave requested. Active nodes: ${data.active_nodes}/${data.max_nodes}.`, true);
+    refresh();
+  } catch (err) {
+    setNodeResult(`Remove failed: ${err}`, false);
+  }
+}
+
+document.getElementById('refresh-button').addEventListener('click', () => refresh(true));
+document.getElementById('node-search').addEventListener('input', applyNodeFilters);
+document.getElementById('node-status-filter').addEventListener('change', applyNodeFilters);
+document.getElementById('event-filter').addEventListener('change', applyEventFilter);
+document.getElementById('task-count').addEventListener('change', syncTaskQuantityControls);
+document.querySelectorAll('[data-topology-view]').forEach(button => {
+  button.addEventListener('click', () => setTopologyView(button.dataset.topologyView));
+});
+setTopologyView('topology');
+document.querySelectorAll('[data-task-count]').forEach(button => {
+  button.addEventListener('click', () => {
+    document.getElementById('task-count').value = button.dataset.taskCount;
+    syncTaskQuantityControls();
+  });
+});
+document.getElementById('motion-toggle').addEventListener('click', () => {
+  motionPaused = !motionPaused;
+  const topology = document.getElementById('topology');
+  const svg = document.getElementById('ring-svg');
+  const button = document.getElementById('motion-toggle');
+  topology.dataset.motionPaused = String(motionPaused);
+  button.setAttribute('aria-pressed', String(motionPaused));
+  button.querySelector('.motion-glyph').textContent = motionPaused ? '▶' : 'Ⅱ';
+  button.querySelector('.motion-label').textContent = motionPaused ? 'Resume motion' : 'Pause motion';
+  if (motionPaused) svg.pauseAnimations?.();
+  else svg.unpauseAnimations?.();
+});
+
+if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  motionPaused = true;
+  document.getElementById('topology').dataset.motionPaused = 'true';
+  document.getElementById('motion-toggle').setAttribute('aria-pressed', 'true');
+  document.querySelector('#motion-toggle .motion-glyph').textContent = '▶';
+  document.querySelector('#motion-toggle .motion-label').textContent = 'Resume motion';
+}
+
+syncTaskQuantityControls();
 refresh();
 setInterval(refresh, 3000);
 document.getElementById('task-form').addEventListener('submit', submitTask);
+document.getElementById('node-form').addEventListener('submit', addNode);
+document.getElementById('node-tbody').addEventListener('click', e => {
+  const removeButton = e.target.closest('[data-remove-node]');
+  if (removeButton) {
+    removeNode(removeButton.dataset.removeNode);
+    return;
+  }
+  const rejoinButton = e.target.closest('[data-rejoin-node]');
+  if (rejoinButton) rejoinNode(rejoinButton.dataset.rejoinNode);
+});
 </script>
 </body>
 </html>

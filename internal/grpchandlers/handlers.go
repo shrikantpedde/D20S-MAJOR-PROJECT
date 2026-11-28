@@ -31,6 +31,7 @@ type GossipHandler struct {
 	detector   *failuredetector.Detector
 	selfID     string
 	logger     *zap.Logger
+	applyEntry func(membership.MembershipEntry, string)
 }
 
 // NewGossipHandler creates a new GossipHandler.
@@ -48,6 +49,20 @@ func NewGossipHandler(
 		selfID:     selfID,
 		logger:     logger,
 	}
+}
+
+// SetMembershipApplyCallback routes local recovery transitions through the same
+// ring and workload updates used when a Raft membership entry is committed.
+func (h *GossipHandler) SetMembershipApplyCallback(apply func(membership.MembershipEntry, string)) {
+	h.applyEntry = apply
+}
+
+func (h *GossipHandler) applyMembershipEntry(entry membership.MembershipEntry, source string) {
+	if h.applyEntry != nil {
+		h.applyEntry(entry, source)
+		return
+	}
+	h.membership.ApplyCommit(entry)
 }
 
 // ExchangeState handles bidirectional gossip streaming.
@@ -77,6 +92,11 @@ func (h *GossipHandler) ExchangeState(stream gossippb.GossipService_ExchangeStat
 			switch ns.Status {
 			case gossippb.NodeStatus_ALIVE:
 				if ns.NodeId == msg.NodeId {
+					// An explicit LEAVE must not be undone by a stale or still-running
+					// peer's next gossip packet. A later committed JOIN can re-enable it.
+					if cur, ok := h.membership.GetNode(ns.NodeId); ok && cur.Left {
+						continue
+					}
 					// If this exact peer is sending us live gossip after a transient
 					// outage, allow local revival from DEAD immediately so we do not
 					// keep forwarding/visibility stuck on stale dead state.
@@ -85,12 +105,19 @@ func (h *GossipHandler) ExchangeState(stream gossippb.GossipService_ExchangeStat
 							zap.String("node_id", ns.NodeId),
 							zap.String("address", ns.Address),
 						)
-						h.membership.ApplyCommit(membership.MembershipEntry{
+						entry := membership.MembershipEntry{
 							NodeID:      ns.NodeId,
 							Address:     ns.Address,
 							Event:       "JOIN",
 							TimestampMs: time.Now().UnixMilli(),
-						})
+						}
+						if err := h.membership.AddNode(ns.NodeId, ns.Address); err != nil {
+							h.logger.Warn("recovery JOIN propose failed; applying local JOIN fallback",
+								zap.String("node_id", ns.NodeId),
+								zap.Error(err),
+							)
+							h.applyMembershipEntry(entry, "gossip-fallback")
+						}
 						continue
 					}
 
@@ -102,12 +129,12 @@ func (h *GossipHandler) ExchangeState(stream gossippb.GossipService_ExchangeStat
 							zap.String("address", ns.Address),
 							zap.Error(err),
 						)
-						h.membership.ApplyCommit(membership.MembershipEntry{
+						h.applyMembershipEntry(membership.MembershipEntry{
 							NodeID:      ns.NodeId,
 							Address:     ns.Address,
 							Event:       "JOIN",
 							TimestampMs: time.Now().UnixMilli(),
-						})
+						}, "gossip-fallback")
 					}
 				}
 			case gossippb.NodeStatus_DEAD:
@@ -209,7 +236,11 @@ type TaskHandler struct {
 	selfID     string
 	logger     *zap.Logger
 	peerAddrs  []string
+	replicate  TaskReplicator
 }
+
+// TaskReplicator distributes payload backups and the latest owner lease.
+type TaskReplicator func(taskID string, payload []byte, ownerID string, expiresAtUnixNano int64, nonce uint64)
 
 // NewTaskHandler creates a new TaskHandler.
 func NewTaskHandler(
@@ -228,6 +259,11 @@ func NewTaskHandler(
 		logger:     logger,
 		peerAddrs:  peerAddrs,
 	}
+}
+
+// SetTaskReplicator installs the callback used to keep task payload replicas.
+func (h *TaskHandler) SetTaskReplicator(replicate TaskReplicator) {
+	h.replicate = replicate
 }
 
 func (h *TaskHandler) resolveOwnerAddress(ownerID string) (string, bool) {
@@ -276,6 +312,11 @@ func (h *TaskHandler) SubmitTask(ctx context.Context, req *taskpb.Task) (*taskpb
 	lease, err := h.taskMgr.Submit(req.TaskId, req.Payload)
 	if err != nil {
 		if ownerID, ok := taskmanager.ExtractOwner(err); ok {
+			if h.replicate != nil {
+				if lease, payload, found := h.taskMgr.TaskRecord(req.TaskId); found {
+					h.replicate(req.TaskId, payload, ownerID, lease.ExpiresAt.UnixNano(), lease.Nonce)
+				}
+			}
 			if ownerID == h.selfID {
 				return nil, status.Error(codes.Internal, "owner resolved to self but local submit failed")
 			}
@@ -291,6 +332,9 @@ func (h *TaskHandler) SubmitTask(ctx context.Context, req *taskpb.Task) (*taskpb
 			return h.forwardSubmit(ctx, target, req)
 		}
 		return nil, status.Errorf(codes.Internal, "submit failed: %v", err)
+	}
+	if h.replicate != nil {
+		h.replicate(req.TaskId, req.Payload, lease.OwnerNodeID, lease.ExpiresAt.UnixNano(), lease.Nonce)
 	}
 
 	h.logger.Info("task submitted",
@@ -329,16 +373,20 @@ func (h *TaskHandler) GetClusterState(ctx context.Context, req *taskpb.ClusterSt
 	infos := make([]*taskpb.NodeInfo, 0, len(nodes))
 	for _, n := range nodes {
 		statusStr := n.Status.String()
-		// Detector view can be fresher than membership on transient commit lag.
-		// Never downgrade a committed DEAD from membership, but allow detector to
-		// override stale ALIVE to SUSPECTED/DEAD for observability.
-		detStatus := h.detector.Status(n.ID)
-		if n.Status != failuredetector.StatusDead {
-			switch detStatus {
-			case failuredetector.StatusDead:
-				statusStr = failuredetector.StatusDead.String()
-			case failuredetector.StatusSuspected:
-				statusStr = failuredetector.StatusSuspected.String()
+		if n.Left {
+			statusStr = "left"
+		} else {
+			// Detector view can be fresher than membership on transient commit lag.
+			// Never downgrade a committed DEAD from membership, but allow detector to
+			// override stale ALIVE to SUSPECTED/DEAD for observability.
+			detStatus := h.detector.Status(n.ID)
+			if n.Status != failuredetector.StatusDead {
+				switch detStatus {
+				case failuredetector.StatusDead:
+					statusStr = failuredetector.StatusDead.String()
+				case failuredetector.StatusSuspected:
+					statusStr = failuredetector.StatusSuspected.String()
+				}
 			}
 		}
 

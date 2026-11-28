@@ -1,7 +1,9 @@
 package main
 
 import (
+	"bytes"
 	"context"
+	"encoding/json"
 	"fmt"
 	"hash/fnv"
 	"net"
@@ -76,6 +78,7 @@ func main() {
 		}
 		applyMembershipEntry(membership.MembershipEntry{
 			NodeID:      entry.NodeID,
+			DisplayName: entry.DisplayName,
 			Address:     entry.Address,
 			Event:       entry.Event,
 			TimestampMs: entry.TimestampMs,
@@ -105,6 +108,22 @@ func main() {
 		registry.GossipRoundsCounter().WithLabelValues(cfg.Node.ID).Inc()
 	})
 	gossipEngine.UpdatePeers(cfg.Node.Peers)
+	refreshGossipPeers := func() {
+		peerSet := make(map[string]struct{})
+		for _, peer := range cfg.Node.Peers {
+			peerID := nodeIDFromPeerAddress(peer)
+			if node, ok := membershipManager.GetNode(peerID); ok && node.Left {
+				continue
+			}
+			peerSet[peer] = struct{}{}
+		}
+		peers := make([]string, 0, len(peerSet))
+		for peer := range peerSet {
+			peers = append(peers, peer)
+		}
+		sort.Strings(peers)
+		gossipEngine.UpdatePeers(peers)
+	}
 	gossipEngine.SetMessageBuilder(func() *gossippb.GossipMessage {
 		nodes := membershipManager.AllNodes()
 		states := make([]*gossippb.NodeState, 0, len(nodes))
@@ -129,12 +148,93 @@ func main() {
 		ClockSkewTolerance: cfg.Lease.ClockSkewTolerance,
 		LoadThreshold:      cfg.HashRing.LoadThreshold,
 	}, ring, &membershipAdapter{manager: membershipManager})
+	var rebalanceMu sync.Mutex
+	rebalanceTasks := func(rejoinedNodeID string) {
+		rebalanceMu.Lock()
+		defer rebalanceMu.Unlock()
+		if taskMgr == nil {
+			return
+		}
+		activeNodes := membershipManager.GetAliveNodes()
+		coordinators := make([]membership.NodeInfo, 0, len(activeNodes))
+		for _, node := range activeNodes {
+			if node.ID != rejoinedNodeID {
+				coordinators = append(coordinators, node)
+			}
+		}
+		if len(coordinators) == 0 {
+			return
+		}
+		sort.Slice(coordinators, func(i, j int) bool { return coordinators[i].ID < coordinators[j].ID })
+		// Replicas on every node can observe the same ring change. Pick one
+		// pre-existing active node as coordinator so a rejoining node can recover
+		// its workload from a healthy replica.
+		if coordinators[0].ID != cfg.Node.ID {
+			return
+		}
+		moved := 0
+		for _, plan := range taskMgr.PlanRebalance(rejoinedNodeID) {
+			var lease taskmanager.Lease
+			var ok bool
+			if plan.OwnerNodeID == cfg.Node.ID {
+				lease, ok = taskMgr.SetTaskOwner(plan.TaskID, cfg.Node.ID, 0, 0)
+			} else {
+				address, found := resolveTaskNodeAddress(plan.OwnerNodeID, membershipManager, cfg.Node.Peers)
+				if !found {
+					logger.Warn("task rebalancing target address unknown",
+						zap.String("task_id", plan.TaskID),
+						zap.String("owner_id", plan.OwnerNodeID),
+					)
+					continue
+				}
+				ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+				receipt, err := submitTaskToNode(ctx, address, plan.TaskID, plan.Payload)
+				cancel()
+				if err != nil {
+					logger.Warn("task rebalancing transfer failed",
+						zap.String("task_id", plan.TaskID),
+						zap.String("owner_id", plan.OwnerNodeID),
+						zap.Error(err),
+					)
+					continue
+				}
+				lease, ok = taskMgr.SetTaskOwner(
+					plan.TaskID,
+					receipt.OwnerNodeId,
+					receipt.LeaseExpiresUnixMs*int64(time.Millisecond),
+					receipt.Nonce,
+				)
+			}
+			if !ok || (lease.OwnerNodeID == plan.PreviousOwner && !plan.RestoreOwner) {
+				continue
+			}
+			moved++
+			details := fmt.Sprintf("task %s reassigned to %s", plan.TaskID, lease.OwnerNodeID)
+			if plan.RestoreOwner {
+				details = fmt.Sprintf("task %s restored on rejoined node %s", plan.TaskID, lease.OwnerNodeID)
+			}
+			events.Add("TASK_REASSIGN", plan.PreviousOwner, details)
+			replicateTaskToPeers(membershipManager, cfg.Node.ID, cfg.Node.Peers, apihandler.TaskReplicaRequest{
+				TaskID:               plan.TaskID,
+				Payload:              plan.Payload,
+				OwnerNodeID:          lease.OwnerNodeID,
+				LeaseExpiresUnixNano: lease.ExpiresAt.UnixNano(),
+				Nonce:                lease.Nonce,
+			})
+		}
+		if moved > 0 {
+			registry.ReassignmentsCounter().WithLabelValues(cfg.Node.ID).Add(float64(moved))
+			registry.TaskCountGauge().WithLabelValues(cfg.Node.ID).Set(float64(taskMgr.TaskCount()))
+			events.Add("TASK_REASSIGN_SUMMARY", cfg.Node.ID, fmt.Sprintf("rebalanced %d workloads across the active ring", moved))
+		}
+	}
 
 	applyMembershipEntry = func(entry membership.MembershipEntry, source string) {
 		if membershipManager == nil {
 			return
 		}
 		membershipManager.ApplyCommit(entry)
+		refreshGossipPeers()
 		logger.Info("membership entry applied",
 			zap.String("source", source),
 			zap.String("local_node_id", cfg.Node.ID),
@@ -148,29 +248,17 @@ func main() {
 			ring.AddNode(entry.NodeID, 1.0)
 			registry.NodeStatusGauge().WithLabelValues(cfg.Node.ID, entry.NodeID).Set(statusMetricValue(failuredetector.StatusAlive))
 			events.Add("NODE_JOIN", entry.NodeID, fmt.Sprintf("node joined at %s", entry.Address))
+			go rebalanceTasks(entry.NodeID)
 		case "LEAVE":
 			ring.RemoveNode(entry.NodeID)
 			registry.NodeStatusGauge().WithLabelValues(cfg.Node.ID, entry.NodeID).Set(statusMetricValue(failuredetector.StatusSuspected))
 			events.Add("NODE_LEAVE", entry.NodeID, "node left cluster")
+			go rebalanceTasks("")
 		case "DEAD":
 			ring.RemoveNode(entry.NodeID)
 			registry.NodeStatusGauge().WithLabelValues(cfg.Node.ID, entry.NodeID).Set(statusMetricValue(failuredetector.StatusDead))
 			events.Add("NODE_DEAD", entry.NodeID, "node marked dead")
-			if taskMgr != nil {
-				reassigned := taskMgr.TransferTasks(entry.NodeID)
-				registry.ReassignmentsCounter().WithLabelValues(cfg.Node.ID).Add(float64(len(reassigned)))
-				registry.TaskCountGauge().WithLabelValues(cfg.Node.ID).Set(float64(taskMgr.TaskCount()))
-				if len(reassigned) > 0 {
-					for taskID, owner := range reassigned {
-						events.Add("TASK_REASSIGN", entry.NodeID, fmt.Sprintf("task %s reassigned to %s", taskID, owner))
-					}
-					events.Add("TASK_REASSIGN_SUMMARY", entry.NodeID, fmt.Sprintf("reassigned %d tasks", len(reassigned)))
-				}
-				logger.Info("dead-node task reassignment complete",
-					zap.String("dead_node_id", entry.NodeID),
-					zap.Int("reassigned_count", len(reassigned)),
-				)
-			}
+			go rebalanceTasks("")
 		}
 	}
 
@@ -202,9 +290,23 @@ func main() {
 	gossipHandler := grpchandlers.NewGossipHandler(
 		gossipEngine, membershipManager, detector, cfg.Node.ID, logger,
 	)
+	gossipHandler.SetMembershipApplyCallback(func(entry membership.MembershipEntry, source string) {
+		if applyMembershipEntry != nil {
+			applyMembershipEntry(entry, source)
+		}
+	})
 	taskHandler := grpchandlers.NewTaskHandler(
 		taskMgr, membershipManager, detector, cfg.Node.ID, logger, cfg.Node.Peers,
 	)
+	taskHandler.SetTaskReplicator(func(taskID string, payload []byte, ownerID string, expiresAtUnixNano int64, nonce uint64) {
+		replicateTaskToPeers(membershipManager, cfg.Node.ID, cfg.Node.Peers, apihandler.TaskReplicaRequest{
+			TaskID:               taskID,
+			Payload:              payload,
+			OwnerNodeID:          ownerID,
+			LeaseExpiresUnixNano: expiresAtUnixNano,
+			Nonce:                nonce,
+		})
+	})
 	membershipHandler := grpchandlers.NewMembershipHandler(
 		membershipManager, raftWrapper, cfg.Node.ID, logger,
 	)
@@ -379,6 +481,7 @@ type raftAdapter struct {
 func (a raftAdapter) Propose(entry membership.MembershipEntry) error {
 	return a.wrapper.Propose(raft.MembershipEntry{
 		NodeID:      entry.NodeID,
+		DisplayName: entry.DisplayName,
 		Address:     entry.Address,
 		Event:       entry.Event,
 		TimestampMs: entry.TimestampMs,
@@ -502,6 +605,95 @@ func nodeIDFromPeerAddress(addr string) string {
 	}
 	host = strings.TrimPrefix(host, "d2os-")
 	return host
+}
+
+func resolveTaskNodeAddress(nodeID string, manager *membership.Manager, configuredPeers []string) (string, bool) {
+	if node, ok := manager.GetNode(nodeID); ok && isRoutableGrpcAddress(node.Address) {
+		return node.Address, true
+	}
+	for _, address := range configuredPeers {
+		if nodeIDFromPeerAddress(address) == nodeID {
+			return address, true
+		}
+	}
+	return "", false
+}
+
+func isRoutableGrpcAddress(address string) bool {
+	host, _, err := net.SplitHostPort(address)
+	if err != nil || host == "" || strings.EqualFold(host, "localhost") {
+		return false
+	}
+	if ip := net.ParseIP(host); ip != nil {
+		return !ip.IsUnspecified() && !ip.IsLoopback()
+	}
+	return true
+}
+
+func submitTaskToNode(ctx context.Context, address, taskID string, payload []byte) (*taskpb.TaskReceipt, error) {
+	conn, err := grpc.DialContext(ctx, address,
+		grpc.WithTransportCredentials(insecure.NewCredentials()),
+		grpc.WithBlock(),
+	)
+	if err != nil {
+		return nil, err
+	}
+	defer conn.Close()
+	return taskpb.NewTaskServiceClient(conn).SubmitTask(ctx, &taskpb.Task{
+		TaskId:  taskID,
+		Payload: payload,
+	})
+}
+
+func replicateTaskToPeers(manager *membership.Manager, selfID string, configuredPeers []string, replica apihandler.TaskReplicaRequest) {
+	configuredByID := make(map[string]string, len(configuredPeers))
+	for _, address := range configuredPeers {
+		id := nodeIDFromPeerAddress(address)
+		if id != "" {
+			configuredByID[id] = address
+		}
+	}
+	addressByID := make(map[string]string)
+	for _, node := range manager.GetAliveNodes() {
+		if node.ID == selfID || node.ID == replica.OwnerNodeID {
+			continue
+		}
+		if isRoutableGrpcAddress(node.Address) {
+			addressByID[node.ID] = node.Address
+		} else if address := configuredByID[node.ID]; address != "" {
+			addressByID[node.ID] = address
+		}
+	}
+
+	body, err := json.Marshal(replica)
+	if err != nil {
+		return
+	}
+	client := &http.Client{Timeout: 900 * time.Millisecond}
+	var wg sync.WaitGroup
+	for _, address := range addressByID {
+		wg.Add(1)
+		go func(peerAddress string) {
+			defer wg.Done()
+			host, _, err := net.SplitHostPort(peerAddress)
+			if err != nil {
+				return
+			}
+			url := fmt.Sprintf("http://%s/api/tasks/replica", net.JoinHostPort(host, "8080"))
+			ctx, cancel := context.WithTimeout(context.Background(), 900*time.Millisecond)
+			defer cancel()
+			req, err := http.NewRequestWithContext(ctx, http.MethodPost, url, bytes.NewReader(body))
+			if err != nil {
+				return
+			}
+			req.Header.Set("Content-Type", "application/json")
+			resp, err := client.Do(req)
+			if err == nil {
+				_ = resp.Body.Close()
+			}
+		}(address)
+	}
+	wg.Wait()
 }
 
 type raftRPCTransport struct {

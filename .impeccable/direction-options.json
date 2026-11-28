@@ -1,0 +1,232 @@
+{
+  "title": "Choose the D²OS visual world",
+  "question": "Which mixed light-and-dark visual system should shape the dashboard? Every option preserves existing node, workload, and API behavior.",
+  "options": [
+    {
+      "id": "assigned",
+      "label": "Switchyard Order Board",
+      "kicker": "THE ROLL",
+      "lineage": "electrical switching orders and one-line diagrams",
+      "thesis": "A live switchyard schematic makes workload routes and node states readable at a glance.",
+      "palette": [
+        "#f2f1eb",
+        "#101d28",
+        "#217c78",
+        "#e3a54d",
+        "#c85f51"
+      ],
+      "materials": [
+        "engineering drawing stock",
+        "enamel relay face",
+        "single-pixel circuit rules"
+      ],
+      "viewport": "A dark topology bay anchors a light operator workspace; the node roster, batch controls, and event log remain readable work-order surfaces.",
+      "risk": "The utility analogy could imply physical hardware; D²OS labels and real cluster terms remain explicit.",
+      "raised": [
+        {
+          "from": "challenger-exposure",
+          "raise": "Load uses redundant signals: exact counts, sampled task markers, and a relative arc, never color alone."
+        },
+        {
+          "from": "challenger-consumer",
+          "raise": "One high-contrast accent marks actions; status colors remain semantic and consistent."
+        },
+        {
+          "from": "challenger-airline-wallet",
+          "raise": "Batch IDs and completion progress stay visible without inventing workload lifecycle states."
+        },
+        {
+          "from": "challenger-mascots",
+          "raise": "Focused nodes receive a clear selection state that works with keyboard and pointer."
+        },
+        {
+          "from": "challenger-timetable",
+          "raise": "Dense values keep a clear type scale and aligned, tabular counts."
+        }
+      ],
+      "comp": ".impeccable/mocks/decision/assigned.png"
+    },
+    {
+      "id": "model-pick",
+      "label": "Patchbay Exchange",
+      "kicker": "IMPECCABLE’S PICK",
+      "lineage": "telecommunications cross-connect patch bays",
+      "thesis": "A precise patch bay turns live ownership changes into routes you can follow.",
+      "palette": [
+        "#f4f2ea",
+        "#122431",
+        "#248e82",
+        "#d99a43"
+      ],
+      "materials": [
+        "numbered port tags",
+        "dark relay field",
+        "fine copper route strokes"
+      ],
+      "viewport": "The topology is a prominent patch field; a light port ledger carries node health and counts, with workload and node actions arranged as the operator's control strip.",
+      "risk": "A manual patching metaphor could suggest users move workloads themselves; motion and labels must show automatic distribution.",
+      "comp": ".impeccable/mocks/decision/model-pick.png"
+    },
+    {
+      "id": "challenger-exposure",
+      "label": "Exposure Record",
+      "verdict": "declined",
+      "lineage": "darkroom printer exposure records",
+      "thesis": "Layered exposure sheets turn relative load into texture and overlap.",
+      "palette": [
+        "#f2f0e9",
+        "#15191d",
+        "#bf557b"
+      ],
+      "materials": [
+        "backlit zones",
+        "tracing sheets",
+        "cross-hatching"
+      ],
+      "viewport": "A live topology field overlaid with load hatches and exact node annotations.",
+      "case": "The hatch system adds a visual vocabulary but is less direct than the assigned schematic for live node operations.",
+      "kept": "Encode load through more than hue; retain exact counts and a redundant visual mark.",
+      "risk": "Darkroom terminology is unfamiliar to cluster operators."
+    },
+    {
+      "id": "challenger-consumer",
+      "label": "Action-Only Controls",
+      "verdict": "declined",
+      "lineage": "consumer interface conventions",
+      "thesis": "Warm light panels reserve saturated color for actions that can be pressed.",
+      "palette": [
+        "#f5f3ec",
+        "#13212c",
+        "#177e78"
+      ],
+      "materials": [
+        "matte panel",
+        "soft sheet surface",
+        "one action accent"
+      ],
+      "viewport": "A familiar single-column dashboard with explicit controls and status labels.",
+      "case": "It improves affordance clarity but does not give topology and workload movement a distinct form.",
+      "kept": "Keep strong color attached to actionable controls and use literal labels.",
+      "risk": "The standard card stack would make the product feel interchangeable."
+    },
+    {
+      "id": "challenger-airline-wallet",
+      "label": "Workload Ticket Wallet",
+      "verdict": "declined",
+      "lineage": "jet-age ticket wallets and carbon-copy forms",
+      "thesis": "A numbered route ticket follows each batch across the cluster.",
+      "palette": [
+        "#f4f1e9",
+        "#172432",
+        "#c1483b",
+        "#5b4d87"
+      ],
+      "materials": [
+        "ticket stock",
+        "carbon figures",
+        "route arc"
+      ],
+      "viewport": "A batch handoff ledger sits beside the live topology with numbered workload IDs.",
+      "case": "It gives batches a clear identity but implies sequential journey states the system does not expose.",
+      "kept": "Expose generated batch IDs and an accurate completion count without adding fictional lifecycle stages.",
+      "risk": "The ticket metaphor could misstate how ownership and rebalancing work."
+    },
+    {
+      "id": "challenger-ruling-engine",
+      "label": "Annotated Reading Rail",
+      "verdict": "competitive",
+      "lineage": "reference-setting pages and precision ruling engines",
+      "thesis": "A keyed side rail keeps operational annotations attached to the data they explain.",
+      "palette": [
+        "#f3efe4",
+        "#17191b",
+        "#bd4437"
+      ],
+      "materials": [
+        "bone stock",
+        "iron-black rules",
+        "rubric marks"
+      ],
+      "viewport": "Dense node details and events align around one keyed rail, while a distinct dark topology zone remains the focal diagram.",
+      "case": "It gives exact health and workload data exceptional clarity, though the rail alone explains topology less directly than the assigned schematic.",
+      "risk": "The annotation system could become too formal for frequent operational use.",
+      "comp": ".impeccable/mocks/decision/challenger-ruling-engine.png",
+      "hero": "https://impeccable.style/worlds/cards/rw-centre-rail-reference-setting-hero.webp",
+      "board": "https://impeccable.style/worlds/cards/rw-centre-rail-reference-setting.webp"
+    },
+    {
+      "id": "challenger-mascots",
+      "label": "Character Roster",
+      "verdict": "declined",
+      "lineage": "ranked character-goods catalogs",
+      "thesis": "Nodes become a colorful roster with an animated token for each workload.",
+      "palette": [
+        "#f3f0e9",
+        "#182430",
+        "#4bbca7",
+        "#ef9b6b"
+      ],
+      "materials": [
+        "flat illustrated cells",
+        "soft roster tiles",
+        "color ribbons"
+      ],
+      "viewport": "An expressive roster sits beside a compact topology.",
+      "case": "The character language pulls attention away from the cluster's real health and workload data.",
+      "kept": "Give keyboard and pointer focus the same unmistakable active-node state.",
+      "risk": "A mascot interface would make operational status harder to scan."
+    },
+    {
+      "id": "challenger-timetable",
+      "label": "Timetable Slide Rack",
+      "verdict": "declined",
+      "lineage": "1970s pocket timetables and slide racks",
+      "thesis": "Compact route strips make every workload handoff feel like a scheduled connection.",
+      "palette": [
+        "#f1e7cb",
+        "#253540",
+        "#bb453b",
+        "#587d70"
+      ],
+      "materials": [
+        "tinted slide rails",
+        "ruled tables",
+        "signal marks"
+      ],
+      "viewport": "Rows of node and task data align along a guided route rail.",
+      "case": "The timetable makes dense data compact but suggests fixed schedules and weakens the live topology.",
+      "kept": "Keep exact values aligned with readable type steps at every screen size.",
+      "risk": "The slide-rack layout may imply planned arrival times the product does not provide."
+    }
+  ],
+  "reroll": {
+    "registers": [
+      "safer",
+      "bolder"
+    ]
+  },
+  "buildPath": {
+    "value": "comp",
+    "toggle": true
+  },
+  "canon": true,
+  "canonCard": {
+    "label": "The familiar control plane",
+    "thesis": "A conventional cluster dashboard, made exceptionally clear and reliable.",
+    "palette": [
+      "#f3f4f6",
+      "#111827",
+      "#187d79",
+      "#d97757"
+    ],
+    "materials": [
+      "neutral work surfaces",
+      "thin dividers",
+      "familiar status badges"
+    ],
+    "viewport": "A standard summary row leads to a node table, task form, topology panel, and event log.",
+    "risk": "It is easy to scan but could blend into any other infrastructure dashboard.",
+    "comp": ".impeccable/mocks/decision/canon.png"
+  },
+  "steer": true
+}
